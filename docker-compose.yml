@@ -1,0 +1,37 @@
+name: eventsync
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: eventsync-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eventsync
+      POSTGRES_PASSWORD: eventsync
+      POSTGRES_DB: eventsync
+    ports:
+      - '5433:5432'
+    volumes:
+      - eventsync-postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U eventsync -d eventsync']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: eventsync-redis
+    restart: unless-stopped
+    command: ['redis-server', '--save', '', '--appendonly', 'no']
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  eventsync-postgres-data:

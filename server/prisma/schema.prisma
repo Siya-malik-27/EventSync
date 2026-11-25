@@ -1,0 +1,290 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ORGANIZER
+  ADMIN
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  UNPUBLISHED
+  ARCHIVED
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  EXPIRED
+  CANCELLED
+  PAYMENT_REVIEW
+}
+
+enum BookingSeatStatus {
+  PENDING
+  CONFIRMED
+  RELEASED
+}
+
+enum PaymentStatus {
+  CREATED
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  REFUND_REQUIRED
+  REFUNDED
+}
+
+enum TicketStatus {
+  VALID
+  REDEEMED
+  VOID
+}
+
+enum WebhookStatus {
+  RECEIVED
+  PROCESSED
+  FAILED
+}
+
+model User {
+  id             String        @id @default(uuid()) @db.Uuid
+  name           String
+  email          String        @unique
+  passwordHash   String
+  role           Role          @default(CUSTOMER)
+  lastLoginAt    DateTime?     @db.Timestamptz(3)
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(3)
+  refreshTokens  RefreshToken[]
+  events         Event[]
+  bookings       Booking[]
+  ticketsRedeemed Ticket[]     @relation("TicketRedeemedBy")
+  paymentsReviewed Payment[]   @relation("PaymentReviewResolvedBy")
+  auditLogs      AuditLog[]
+
+  @@index([role])
+}
+
+model RefreshToken {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @db.Uuid
+  tokenHash         String    @unique
+  expiresAt         DateTime  @db.Timestamptz(3)
+  revokedAt         DateTime? @db.Timestamptz(3)
+  replacedByTokenId String?   @db.Uuid
+  createdAt         DateTime  @default(now()) @db.Timestamptz(3)
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+}
+
+model Event {
+  id               String        @id @default(uuid()) @db.Uuid
+  organizerId      String        @db.Uuid
+  title            String
+  description      String        @default("") @db.Text
+  category         String
+  venueName        String
+  address          String?
+  city             String
+  imageUrl         String?
+  startsAt         DateTime      @db.Timestamptz(3)
+  endsAt           DateTime?     @db.Timestamptz(3)
+  timezone         String        @default("Asia/Kolkata")
+  status           EventStatus   @default(DRAFT)
+  currency         String        @default("INR")
+  maxSeatsPerOrder Int           @default(6)
+  publishedAt      DateTime?     @db.Timestamptz(3)
+  createdAt        DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime      @updatedAt @db.Timestamptz(3)
+  organizer        User          @relation(fields: [organizerId], references: [id], onDelete: Restrict)
+  sections         SeatSection[]
+  seats            Seat[]
+  bookings         Booking[]
+  tickets          Ticket[]
+
+  @@index([status, startsAt])
+  @@index([organizerId])
+  @@index([category, startsAt])
+}
+
+model SeatSection {
+  id          String   @id @default(uuid()) @db.Uuid
+  eventId     String   @db.Uuid
+  name        String
+  priceMinor  Int
+  currency    String   @default("INR")
+  rowCount    Int
+  seatsPerRow Int
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  seats       Seat[]
+
+  @@unique([eventId, name])
+  @@index([eventId, sortOrder])
+}
+
+model Seat {
+  id          String          @id @default(uuid()) @db.Uuid
+  eventId     String          @db.Uuid
+  sectionId   String          @db.Uuid
+  rowLabel    String
+  seatNumber  Int
+  priceMinor  Int
+  currency    String          @default("INR")
+  createdAt   DateTime        @default(now()) @db.Timestamptz(3)
+  event       Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  section     SeatSection     @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  bookingSeats BookingSeat[]
+  allocation  SeatAllocation?
+  tickets     Ticket[]
+
+  @@unique([eventId, sectionId, rowLabel, seatNumber])
+  @@index([eventId])
+  @@index([sectionId])
+}
+
+model Booking {
+  id             String         @id @default(uuid()) @db.Uuid
+  reference      String         @unique
+  userId         String         @db.Uuid
+  eventId        String         @db.Uuid
+  holdId         String         @unique
+  idempotencyKey String?
+  status         BookingStatus  @default(PENDING_PAYMENT)
+  amountMinor    Int
+  currency       String         @default("INR")
+  expiresAt      DateTime       @db.Timestamptz(3)
+  confirmedAt    DateTime?      @db.Timestamptz(3)
+  createdAt      DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime       @updatedAt @db.Timestamptz(3)
+  user           User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  event          Event          @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  seats          BookingSeat[]
+  allocations    SeatAllocation[]
+  payments       Payment[]
+  tickets        Ticket[]
+
+  @@unique([userId, idempotencyKey])
+  @@index([status, expiresAt])
+  @@index([userId, createdAt])
+  @@index([eventId, status])
+}
+
+model BookingSeat {
+  id         String            @id @default(uuid()) @db.Uuid
+  bookingId  String            @db.Uuid
+  seatId     String            @db.Uuid
+  priceMinor Int
+  status     BookingSeatStatus @default(PENDING)
+  createdAt  DateTime          @default(now()) @db.Timestamptz(3)
+  booking    Booking           @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  seat       Seat              @relation(fields: [seatId], references: [id], onDelete: Restrict)
+
+  @@unique([bookingId, seatId])
+  @@index([seatId, status])
+}
+
+/// Durable seat claim. seatId is UNIQUE: PostgreSQL is the final authority
+/// against double booking, independent of Redis holds or socket state.
+model SeatAllocation {
+  id         String   @id @default(uuid()) @db.Uuid
+  seatId     String   @unique @db.Uuid
+  bookingId  String   @db.Uuid
+  priceMinor Int
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  seat       Seat     @relation(fields: [seatId], references: [id], onDelete: Restrict)
+  booking    Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+}
+
+model Payment {
+  id                String        @id @default(uuid()) @db.Uuid
+  bookingId         String        @unique @db.Uuid
+  provider          String        @default("razorpay")
+  providerOrderId   String        @unique
+  providerPaymentId String?       @unique
+  status            PaymentStatus @default(CREATED)
+  amountMinor       Int
+  currency          String        @default("INR")
+  method            String?
+  verifiedAt        DateTime?     @db.Timestamptz(3)
+  refundProviderId  String?       @unique
+  refundAmountMinor Int?
+  refundedAt        DateTime?     @db.Timestamptz(3)
+  reviewResolvedAt  DateTime?     @db.Timestamptz(3)
+  reviewResolvedById String?      @db.Uuid
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+  booking           Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  reviewResolvedBy  User?         @relation("PaymentReviewResolvedBy", fields: [reviewResolvedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([reviewResolvedAt])
+}
+
+model Ticket {
+  id           String       @id @default(uuid()) @db.Uuid
+  bookingId    String       @db.Uuid
+  seatId       String       @db.Uuid
+  eventId      String       @db.Uuid
+  qrVersion    Int          @default(1)
+  status       TicketStatus @default(VALID)
+  issuedAt     DateTime     @default(now()) @db.Timestamptz(3)
+  redeemedAt   DateTime?    @db.Timestamptz(3)
+  redeemedById String?      @db.Uuid
+  booking      Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  seat         Seat         @relation(fields: [seatId], references: [id], onDelete: Restrict)
+  event        Event        @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  redeemedBy   User?        @relation("TicketRedeemedBy", fields: [redeemedById], references: [id], onDelete: SetNull)
+
+  @@unique([bookingId, seatId])
+  @@index([eventId, status])
+  @@index([seatId])
+}
+
+model WebhookEvent {
+  id              String        @id @default(uuid()) @db.Uuid
+  provider        String        @default("razorpay")
+  providerEventId String        @unique
+  type            String
+  status          WebhookStatus @default(RECEIVED)
+  payloadHash     String?
+  attempts        Int           @default(0)
+  receivedAt      DateTime      @default(now()) @db.Timestamptz(3)
+  processedAt     DateTime?     @db.Timestamptz(3)
+  error           String?       @db.Text
+
+  @@index([status, receivedAt])
+}
+
+/// Append-only record of privileged actions. Metadata must never contain
+/// passwords, tokens, full webhook payloads, or other secrets.
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String
+  entityType String
+  entityId   String?  @db.Uuid
+  metadata   Json?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+}
