@@ -28,13 +28,7 @@ export function OrganizerEventCreatePage() {
       eyebrow="New draft"
       backTo="/organizer/events"
       backLabel="All events"
-      title={
-        <>
-          Start with a room
-          <br />
-          <span className="italic text-coral-600">worth filling.</span>
-        </>
-      }
+      title="Start with a room worth filling."
       description="A draft can stay unfinished. Add the story and logistics now, then shape the seat sections and publish when everything is ready."
     >
       <EventForm

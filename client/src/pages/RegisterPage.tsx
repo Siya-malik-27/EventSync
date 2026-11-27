@@ -50,7 +50,7 @@ export function RegisterPage() {
         <>
           Make room
           <br />
-          for <span className="italic text-coral-500">more.</span>
+          for more.
         </>
       }
       subtitle="One account for the events you almost missed and the ones you will not. It takes less than a minute."
@@ -59,11 +59,11 @@ export function RegisterPage() {
       quote="A good night out starts before the doors open."
       quoteAttribution="EventSync field notes"
       footer={
-        <p className="text-[12px] text-ivory-400">
+        <p className="text-[12px] text-ink-500">
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-medium text-ivory-100 underline decoration-coral-500/60 decoration-1 underline-offset-4 transition-colors hover:text-coral-400"
+            className="font-semibold text-ember-800 underline decoration-sun-400 decoration-2 underline-offset-4 transition-colors hover:text-ember-700"
           >
             Sign in
           </Link>
@@ -102,7 +102,7 @@ export function RegisterPage() {
         {serverError ? (
           <div
             role="alert"
-            className="border-l-2 border-danger-400 bg-danger-400/5 px-4 py-3 text-[12px] leading-5 text-danger-400"
+            className="rounded-xl border border-danger-500/25 bg-danger-100 px-4 py-3 text-[12px] leading-5 text-danger-600"
           >
             {serverError}
           </div>
@@ -114,7 +114,7 @@ export function RegisterPage() {
         </Button>
       </form>
 
-      <p className="mt-6 border-t border-ivory-100/10 pt-5 text-[10px] leading-5 text-ivory-400/60">
+      <p className="mt-6 border-t border-line pt-5 text-[10px] leading-5 text-ink-400">
         Accounts are free. Payments are test-mode only while EventSync is in development.
       </p>
     </AuthLayout>

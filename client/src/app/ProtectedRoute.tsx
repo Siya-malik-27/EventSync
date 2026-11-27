@@ -9,9 +9,9 @@ export function ProtectedRoute({ roles }: { roles?: UserRole[] }) {
   if (isLoading) {
     return (
       <div className="flex min-h-[60svh] items-center justify-center">
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory-400">
-          <span className="h-2 w-2 animate-pulse bg-coral-500" />
-          Restoring your session
+        <div className="flex items-center gap-3 text-[12px] font-medium text-ink-500">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-ember-700" />
+          Restoring your session…
         </div>
       </div>
     );

@@ -1,8 +1,41 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MapPin, Users } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, MapPin, Users } from 'lucide-react';
 import type { EventSummary } from '@eventsync/shared';
 import { cn } from '../../lib/cn';
 import { formatEventDate, formatEventDay, formatMoney } from './event-format';
+
+function EventImage({
+  event,
+  className,
+}: {
+  event: EventSummary;
+  className?: string;
+}) {
+  if (event.imageUrl) {
+    return (
+      <img
+        src={event.imageUrl}
+        alt={`${event.title} cover`}
+        loading="lazy"
+        className={cn('h-full w-full object-cover', className)}
+      />
+    );
+  }
+
+  return (
+    <div
+      className={cn(
+        'flex h-full w-full items-end bg-ember-900 p-5 text-white',
+        className,
+      )}
+    >
+      <div>
+        <p className="text-[11px] font-medium text-white/60">{event.category}</p>
+        <p className="mt-1 font-display text-lg font-bold leading-tight">{event.title}</p>
+      </div>
+    </div>
+  );
+}
 
 export function EventCard({
   event,
@@ -17,64 +50,45 @@ export function EventCard({
     return (
       <Link
         to={`/events/${event.id}`}
-        className="group relative isolate flex min-h-[430px] flex-col justify-end overflow-hidden border border-ivory-100/10 bg-ink-900 p-6 sm:p-8 md:col-span-2"
+        className="group relative isolate flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-ember-950 p-6 text-white shadow-[var(--shadow-float)] sm:p-8 md:col-span-2"
       >
-        {event.imageUrl ? (
-          <img
-            src={event.imageUrl}
-            alt={`${event.title} cover image`}
-            className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-          />
-        ) : null}
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink-950 via-ink-950/55 to-ink-950/10" />
+        <EventImage
+          event={event}
+          className="absolute inset-0 -z-20 transition duration-700 group-hover:scale-[1.03]"
+        />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/35 to-black/5" />
 
-        <div className="absolute left-5 top-5 flex items-stretch border border-ivory-100/20 bg-ink-950/80 backdrop-blur-sm sm:left-6 sm:top-6">
-          <div className="flex min-w-14 flex-col items-center justify-center bg-coral-500 px-3 py-2 text-ink-950">
-            <span className="font-display text-2xl leading-none">{day.day}</span>
-            <span className="mt-1 font-mono text-[8px] font-semibold tracking-[0.16em]">
-              {day.month}
-            </span>
-          </div>
-          <div className="flex flex-col justify-center px-3 py-2">
-            <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-ivory-400">
-              {event.category}
-            </span>
-            <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.12em] text-ivory-200">
-              {formatEventDate(event.startsAt, event.timezone)}
-            </span>
-          </div>
+        <div className="absolute left-6 top-6 flex items-center gap-2 sm:left-8 sm:top-8">
+          <span className="rounded-full bg-sun-400 px-3 py-1.5 text-[10px] font-bold text-ember-950">
+            Featured
+          </span>
+          <span className="rounded-full bg-black/35 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+            {event.category}
+          </span>
         </div>
 
         <div className="max-w-2xl">
-          <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-coral-400">
-            Featured room
+          <p className="flex items-center gap-2 text-[12px] font-medium text-white/80">
+            <CalendarDays size={14} />
+            {formatEventDate(event.startsAt, event.timezone)}
           </p>
-          <h2 className="mt-3 font-display text-4xl leading-[0.94] tracking-[-0.035em] text-ivory-100 sm:text-5xl">
+          <h3 className="mt-3 font-display text-[28px] font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-[38px]">
             {event.title}
-          </h2>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9px] uppercase tracking-[0.12em] text-ivory-300/85">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin size={12} />
-              {event.venueName}, {event.city}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Users size={12} />
-              {event.seatCount} seats
-            </span>
-          </div>
+          </h3>
+          <p className="mt-3 flex items-center gap-2 text-[13px] text-white/75">
+            <MapPin size={14} />
+            {event.venueName}, {event.city}
+          </p>
 
-          <div className="mt-6 flex items-end justify-between gap-4 border-t border-ivory-100/15 pt-4">
-            <div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-ivory-400">
-                From
-              </p>
-              <p className="mt-1 font-mono text-[15px] font-semibold tracking-[0.04em] text-ivory-100">
-                {formatMoney(event.minPriceMinor, event.currency)}
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-coral-400 transition-colors group-hover:text-coral-500">
-              View room
-              <ArrowUpRight size={14} />
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <span className="rounded-full bg-white px-4 py-2 text-[12px] font-bold text-ink-950">
+              From {formatMoney(event.minPriceMinor, event.currency)}
+            </span>
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-white">
+              View event
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/30 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight size={14} />
+              </span>
             </span>
           </div>
         </div>
@@ -85,55 +99,56 @@ export function EventCard({
   return (
     <Link
       to={`/events/${event.id}`}
-      className="group flex flex-col border border-ivory-100/10 bg-ink-900/60 transition-colors duration-300 hover:border-coral-500/40"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[var(--shadow-float)]"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-ink-900">
-        {event.imageUrl ? (
-          <img
-            src={event.imageUrl}
-            alt={`${event.title} cover image`}
-            className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"
-          />
-        ) : null}
-        <div className="absolute inset-0 bg-linear-to-t from-ink-950/75 via-transparent to-ink-950/10" />
-        <div className="absolute left-4 top-4 flex flex-col items-center bg-ivory-100 px-3 py-2 text-ink-950">
-          <span className="font-display text-2xl leading-none">{day.day}</span>
-          <span className="mt-1 font-mono text-[7px] font-semibold tracking-[0.16em]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-surface-soft">
+        <EventImage
+          event={event}
+          className="transition duration-700 group-hover:scale-[1.04]"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
+
+        <span className="absolute left-3 top-3 rounded-full bg-surface/95 px-2.5 py-1 text-[10px] font-semibold text-ink-800">
+          {event.category}
+        </span>
+
+        <div className="absolute bottom-3 right-3 flex flex-col items-center rounded-xl bg-surface px-2.5 py-2 text-center shadow-sm">
+          <span className="tabular text-[17px] font-bold leading-none text-ink-950">{day.day}</span>
+          <span className="mt-0.5 text-[9px] font-bold tracking-[0.08em] text-ink-500">
             {day.month}
           </span>
         </div>
-        <span className="absolute right-4 top-4 border border-ivory-100/20 bg-ink-950/65 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.16em] text-ivory-200 backdrop-blur-sm">
-          {event.category}
-        </span>
-        <p className="absolute bottom-4 left-4 right-4 font-mono text-[8px] uppercase tracking-[0.14em] text-ivory-300/80">
-          {formatEventDate(event.startsAt, event.timezone)}
-        </p>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-2xl leading-[1.02] tracking-[-0.025em] text-ivory-100">
+        <h3 className="font-display text-[18px] font-bold leading-snug tracking-[-0.025em] text-ink-950 transition-colors group-hover:text-ember-800">
           {event.title}
         </h3>
-        <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-ivory-400">
-          <MapPin size={11} />
-          {event.venueName}, {event.city}
+
+        <p className="mt-2 flex items-center gap-1.5 text-[12px] text-ink-500">
+          <MapPin size={13} className="shrink-0" />
+          <span className="truncate">
+            {event.venueName}, {event.city}
+          </span>
+        </p>
+        <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-ink-500">
+          <CalendarDays size={13} className="shrink-0" />
+          {formatEventDate(event.startsAt, event.timezone)}
         </p>
 
-        <div className="mt-auto flex items-end justify-between gap-4 border-t border-ivory-100/10 pt-4">
+        <div className="mt-auto flex items-end justify-between border-t border-line pt-4">
           <div>
-            <p className="font-mono text-[7px] uppercase tracking-[0.16em] text-ivory-400">From</p>
-            <p className="mt-1 font-mono text-[13px] font-semibold tracking-[0.04em] text-ivory-100">
+            <p className="text-[10px] font-medium text-ink-500">From</p>
+            <p className="tabular text-[15px] font-bold text-ink-950">
               {formatMoney(event.minPriceMinor, event.currency)}
             </p>
           </div>
-          <span
-            className={cn(
-              'inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.14em]',
-              event.seatCount > 0 ? 'text-coral-400' : 'text-ivory-400',
-            )}
-          >
-            {event.seatCount > 0 ? `${event.seatCount} seats` : 'Seats soon'}
-            <ArrowUpRight size={12} />
+          <div className="flex items-center gap-1.5 text-[11px] text-ink-500">
+            <Users size={13} />
+            {event.seatCount.toLocaleString('en-IN')} seats
+          </div>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-soft text-ink-700 transition-colors group-hover:bg-ember-900 group-hover:text-white">
+            <ArrowUpRight size={15} />
           </span>
         </div>
       </div>

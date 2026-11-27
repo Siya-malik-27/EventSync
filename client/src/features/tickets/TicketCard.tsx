@@ -6,9 +6,9 @@ import { cn } from '../../lib/cn';
 import { formatEventDateLong, formatMoney } from '../events/event-format';
 
 const ticketStatusStyles: Record<TicketStatus, string> = {
-  VALID: 'bg-coral-500 text-ink-950',
-  REDEEMED: 'bg-ink-950/75 text-ivory-100',
-  VOID: 'bg-danger-400 text-ink-950',
+  VALID: 'border-[#175b43]/15 bg-[#e2f3ea] text-[#175b43]',
+  REDEEMED: 'border-[#1b1714]/10 bg-[#f1ece3] text-[#6c6156]',
+  VOID: 'border-[#a12c24]/15 bg-[#fbe9e5] text-[#a12c24]',
 };
 
 const ticketStatusLabels: Record<TicketStatus, string> = {
@@ -37,19 +37,25 @@ export function TicketCard({
   }
 
   return (
-    <article className="border border-ink-950/10 bg-ivory-100 text-ink-950 shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
-      <div className="flex items-start justify-between gap-4 border-b border-ink-950/15 px-5 py-4 sm:px-6">
-        <div className="min-w-0">
-          <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-ink-950/50">
-            EventSync entry · {ticket.bookingReference}
-          </p>
-          <h3 className="mt-1.5 truncate font-display text-2xl leading-none tracking-[-0.03em]">
-            {ticket.event.title}
-          </h3>
+    <article
+      className={cn(
+        'ticket-cutouts relative overflow-hidden rounded-2xl bg-white text-[#1b1714] shadow-[0_24px_70px_-30px_rgba(27,23,20,0.5)] ring-1 ring-black/5',
+        large ? 'sm:rounded-3xl' : '',
+      )}
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-[#e8e1d5] px-5 py-3.5 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#a32a0b] text-[10px] font-extrabold text-[#ffd95c]">
+            ES
+          </span>
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold text-[#1b1714]">EventSync entry</p>
+            <p className="truncate text-[9px] text-[#867a6e]">{ticket.bookingReference}</p>
+          </div>
         </div>
         <span
           className={cn(
-            'shrink-0 px-2.5 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.16em]',
+            'shrink-0 rounded-full border px-2.5 py-1 text-[9px] font-bold',
             ticketStatusStyles[ticket.status],
           )}
         >
@@ -57,55 +63,72 @@ export function TicketCard({
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 px-5 py-4 sm:px-6">
-        <div>
-          <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45">Date</p>
-          <p className="mt-1 text-[11px] leading-5 text-ink-950/75">
-            {formatEventDateLong(ticket.event.startsAt, ticket.event.timezone)}
-          </p>
+      <div className={cn('px-5 sm:px-6', large ? 'pt-6' : 'pt-4')}>
+        <p className="text-[9px] font-semibold text-[#867a6e]">Your entry pass</p>
+        <h3
+          className={cn(
+            'mt-1.5 font-display font-extrabold leading-[1.05] tracking-[-0.035em]',
+            large ? 'text-[30px] sm:text-[34px]' : 'text-[24px]',
+          )}
+        >
+          {ticket.event.title}
+        </h3>
+
+        <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
+          <div>
+            <p className="text-[9px] font-medium text-[#867a6e]">Date</p>
+            <p className="mt-1 text-[11px] leading-5 font-medium">
+              {formatEventDateLong(ticket.event.startsAt, ticket.event.timezone)}
+            </p>
+          </div>
+          <div>
+            <p className="text-[9px] font-medium text-[#867a6e]">Seat</p>
+            <p className="mt-1 text-[12px] font-bold">
+              {ticket.seat.sectionName} · {ticket.seat.rowLabel}-{ticket.seat.seatNumber}
+            </p>
+            <p className="mt-0.5 text-[10px] text-[#867a6e]">
+              {formatMoney(ticket.seat.priceMinor, ticket.seat.currency)}
+            </p>
+          </div>
         </div>
-        <div>
-          <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45">
-            Seat
-          </p>
-          <p className="mt-1 font-mono text-[11px] font-semibold">
-            {ticket.seat.sectionName} · {ticket.seat.rowLabel}-{ticket.seat.seatNumber}
-          </p>
-          <p className="mt-1 font-mono text-[9px] text-ink-950/50">
-            {formatMoney(ticket.seat.priceMinor, ticket.seat.currency)}
-          </p>
+
+        <div className="mt-4 flex items-center gap-1.5 pb-4 text-[10px] text-[#6c6156]">
+          <MapPin size={11} className="shrink-0 text-[#a32a0b]" />
+          <span className="truncate">
+            {ticket.event.venueName}, {ticket.event.city}
+          </span>
         </div>
       </div>
 
-      <div className="ticket-cutouts border-y border-dashed border-ink-950/25 px-5 py-5 sm:px-6">
+      <div className="border-y border-dashed border-[#d3c9ba] px-5 py-5 sm:px-6">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-          <div className="shrink-0 border border-ink-950/15 bg-white p-2">
+          <div className="shrink-0 rounded-xl border border-[#e8e1d5] bg-white p-2">
             <QRCodeSVG
               value={ticket.qrPayload}
-              size={large ? 196 : 152}
+              size={large ? 188 : 144}
               level="M"
               marginSize={1}
               bgColor="#ffffff"
-              fgColor="#0b0a09"
+              fgColor="#1b1714"
               title={`Entry QR for ${ticket.event.title}`}
             />
           </div>
           <div className="min-w-0">
-            <p className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/50">
+            <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#a32a0b]">
               <ScanLine size={12} />
               Signed entry code
             </p>
-            <p className="mt-2 break-all font-mono text-[9px] leading-4 text-ink-950/60">
+            <p className="mt-2 break-all text-[9px] leading-4 text-[#867a6e]">
               {ticket.qrToken.slice(0, 42)}…
             </p>
-            <p className="mt-3 text-[10px] leading-4 text-ink-950/55">
+            <p className="mt-2.5 text-[10px] leading-4 text-[#6c6156]">
               The door verifies this online and redeems it once. Screenshots work, duplicates do
               not.
             </p>
             <button
               type="button"
               onClick={() => void copyToken()}
-              className="mt-3 inline-flex items-center gap-1.5 border border-ink-950/20 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/65 transition-colors hover:border-coral-500 hover:text-coral-600"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#d3c9ba] px-3 py-1.5 text-[9px] font-semibold text-[#53493f] transition-colors hover:border-[#a32a0b] hover:text-[#a32a0b]"
             >
               <Copy size={11} />
               {copied ? 'Copied' : 'Copy entry code'}
@@ -115,15 +138,12 @@ export function TicketCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 sm:px-6">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/45">
-          <MapPin size={11} />
-          {ticket.event.venueName}, {ticket.event.city}
-        </span>
-        <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/40">
+        <span className="text-[9px] font-medium text-[#867a6e]">
           {ticket.status === 'REDEEMED' && ticket.redeemedAt
             ? `Redeemed ${new Date(ticket.redeemedAt).toLocaleString('en-IN')}`
             : `QR v${ticket.qrVersion} · Test mode`}
         </span>
+        <span className="text-[9px] font-semibold text-[#a32a0b]">One seat · one scan</span>
       </div>
     </article>
   );

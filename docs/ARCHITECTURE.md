@@ -1,6 +1,6 @@
 # EventSync — Architecture & Data Integrity
 
-> **Status:** M1 (Foundation + Authentication), M2 (Event Management + Discovery), M3 (Real-Time Seat Booking), M4 (Payments + QR Tickets), and M5 (Dashboards, Admin/Audit, Hardening, Deployment) are implemented and verified locally on 19–25 November 2026. Real Razorpay test-mode checkout and refunds are implemented but were not exercised without user-supplied `rzp_test_...` keys; the local mock adapter was used.
+> **Status:** M1 (Foundation + Authentication), M2 (Event Management + Discovery), M3 (Real-Time Seat Booking), M4 (Payments + QR Tickets), and M5 (Dashboards, Admin/Audit, Hardening, Deployment) are implemented and verified locally on 19–25 November 2026. A frontend-only redesign followed on 26–27 November 2026 (light-first ember/sun design system, persistent dark mode, responsive customer/organizer/admin surfaces). Real Razorpay test-mode checkout and refunds are implemented but were not exercised without user-supplied `rzp_test_...` keys; the local mock adapter was used.
 > This document describes the implemented architecture and clearly marks operational limits.
 
 ## 1. System design
@@ -64,6 +64,15 @@ Modules use thin controllers, domain services, and Prisma repositories/queries. 
 | Realtime | Socket.IO | Rooms, reconnects, multi-instance adapter support |
 | Payments | Razorpay test mode | Server-created orders, signature verification, webhooks; local mock adapter when test keys are absent |
 | Tests | Vitest + Supertest | Fast integration tests against real PostgreSQL and Redis |
+
+### 3.1 Frontend design system
+
+- **Tokens:** Tailwind CSS v4 `@theme` custom properties in `client/src/styles/globals.css`. Light-first warm sand canvas, white surfaces, warm near-black ink, a vibrant vermilion **ember** primary, and a golden **sun** accent. Support colors are reserved for status (success, warning, danger).
+- **Dark mode:** the same token names are overridden under `:root[data-theme='dark']`. An inline script in `client/index.html` applies the stored or system theme before first paint; `ThemeToggle` updates `data-theme` and persists the choice in `localStorage` under `eventsync-theme`.
+- **Typography:** Plus Jakarta Sans for display, Inter for body/UI. No decorative serif or monospace families.
+- **Composition:** shared primitives (`Button`, `Field`, `Paper*` form controls, status badges, `EventCard`) plus route-level lazy loading. Customer pages are photography-led; organizer and admin pages use structured sidebars, KPI cards, real charts, and searchable tables.
+- **Accessibility and responsiveness:** visible focus rings, text-plus-color status labels, skip link, reduced-motion support, and 375px / 768px / 1440px verification. The customer ticket pass keeps fixed light colors in both themes so it reads as a physical ticket.
+- **Boundaries:** the redesign is frontend-only. APIs, Prisma models, auth, Redis holds, Socket.IO, payment verification, and QR logic are unchanged.
 
 ## 4. Data model
 

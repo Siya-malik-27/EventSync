@@ -1,4 +1,4 @@
-> **Product specification — M1–M5 are implemented and verified locally (19–25 November 2026).**
+> **Product specification — M1–M5 are implemented and verified locally (19–25 November 2026).** A frontend-only redesign followed on 26–27 November 2026 (light-first ember/sun design system, persistent dark mode, responsive customer/organizer/admin surfaces).
 
 # EventSync — Product Requirements (PRD)
 
@@ -39,7 +39,7 @@ Rules:
 - Zod request validation, structured errors, request IDs.
 - Redis-backed auth rate limiting.
 - Health/liveness and readiness endpoints.
-- Cinematic charcoal/ivory/coral app shell, landing page, auth pages, account page.
+- Light-first, responsive app shell with a vibrant ember/sun palette, Plus Jakarta Sans and Inter typography, and a persistent light/dark theme.
 - Integration tests for auth, RBAC, rate limiting, health, and database constraints.
 
 ### Event management and discovery (M2)
@@ -56,7 +56,7 @@ Rules:
 - Public detail at `/events/:id` with venue, timezone-aware time, description, sections, and price range.
 - Published-only visibility: drafts, unpublished events, and archived events return `404` publicly.
 - Organizer ownership is enforced in queries; another organizer receives `404`, not another organizer's event.
-- Cinematic customer pages and warm paper-theme organizer pages, including a live publish checklist.
+- Photography-led customer pages and structured organizer dashboards, including a live publish checklist.
 
 ### Seat selection and holds (M3)
 
@@ -173,7 +173,7 @@ Verified locally on 25 November 2026 for M5: 18 test files and 92 integration te
 - Organizer dashboard and per-event analytics are implemented in M5 and scoped to the owning organizer.
 - Admin overview, user role management, event moderation, booking inspection/cancellation, and the payment-review queue are implemented in M5.
 - Every privileged action is audited. Refund closure requires provider-confirmed payment capture and a processed provider refund with matching payment, amount, and currency.
-- Organizer and admin screens use the warm paper theme; route-level lazy loading keeps customer entry chunks lean.
+- Organizer and admin screens use structured sticky sidebars with KPI cards, real charts, and searchable tables; route-level lazy loading keeps customer entry chunks lean.
 - Deployment assets, CI, smoke/load checks, and dependency audit are in place.
 
 ## 5. Primary user journey
@@ -229,15 +229,17 @@ All M4 items above were exercised in the 21 November 2026 automated and browser 
 
 ## 8. Visual requirements
 
-Premium cinematic customer experience:
+Premium, commercially credible event marketplace with a light-first default:
 
-- Warm near-black surfaces, ivory typography, coral-orange accents.
-- Fraunces display type, Manrope UI type, JetBrains Mono for dates, prices, and ticket data.
-- Event photography with dark scrims, film-grain texture, editorial asymmetry, 4:5 posters, ticket perforation motifs.
-- Interactive seat map presented like a stage blueprint.
-- Organizer tools use a warm paper light theme with ledger-like tables.
+- Warm sand canvas, white surfaces, warm near-black ink, a vibrant vermilion **ember** primary, and a golden **sun** accent. The same custom properties power a persistent dark theme.
+- Plus Jakarta Sans for display and Inter for body/UI. No decorative serif or monospace typography.
+- Event photography leads discovery and detail pages; editorial hierarchy, restrained rounding, and ticket perforation motifs only on entry passes.
+- Interactive seat map presented as a professional venue blueprint with clear available, held, sold, and selected states.
+- Organizer and admin tools use structured sidebars, KPI cards, real charts, and searchable tables in the same design language as the customer site.
+- Persistent theme toggle in the header; theme preference stored in `localStorage` under `eventsync-theme`.
 - Avoid purple/blue gradients, glassmorphism, generic bento grids, floating blobs, centered template heroes, and ubiquitous SaaS dashboards.
 - Motion is restrained (180–300ms), meaningful, and respects `prefers-reduced-motion`.
+- Every page is verified at 375px, 768px, and 1440px in light mode, with key pages checked in dark mode.
 
 ## 9. Out of scope for the MVP
 

@@ -2,10 +2,10 @@ import type { EventStatus } from '@eventsync/shared';
 import { cn } from '../../lib/cn';
 
 const styles: Record<EventStatus, string> = {
-  DRAFT: 'border-ink-950/20 bg-ink-950/5 text-ink-950/60',
-  PUBLISHED: 'border-coral-500 bg-coral-500 text-ink-950',
-  UNPUBLISHED: 'border-amber-500/70 bg-amber-500/10 text-ink-950/70',
-  ARCHIVED: 'border-ink-950 bg-ink-950 text-ivory-100',
+  DRAFT: 'border-line bg-surface-soft text-ink-500',
+  PUBLISHED: 'border-ember-900 bg-ember-900 text-white',
+  UNPUBLISHED: 'border-amber-500/25 bg-amber-100 text-amber-600',
+  ARCHIVED: 'border-line-strong bg-surface-strong text-ink-700',
 };
 
 const labels: Record<EventStatus, string> = {
@@ -25,7 +25,7 @@ export function EventStatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center border px-2 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.16em]',
+        'inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold',
         styles[status],
         className,
       )}

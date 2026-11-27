@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { RefreshCw, Search, ShieldCheck } from 'lucide-react';
 import type { AdminUserSummary, UserRole } from '@eventsync/shared';
 import { PaperNotice } from '../components/paper/PaperNotice';
+import { buttonStyles } from '../components/ui/button-styles';
 import { AdminLayout } from '../features/admin/AdminLayout';
 import { changeUserRole, listAdminUsers } from '../features/admin/admin-api';
 import { useAuth } from '../features/auth/useAuth';
@@ -16,9 +17,9 @@ const roleLabels: Record<UserRole, string> = {
 };
 
 const roleStyles: Record<UserRole, string> = {
-  CUSTOMER: 'border-ink-950/20 bg-ink-950/5 text-ink-950/60',
-  ORGANIZER: 'border-coral-500/50 bg-coral-500/10 text-coral-600',
-  ADMIN: 'border-ink-950 bg-ink-950 text-ivory-100',
+  CUSTOMER: 'border-line-strong bg-surface-soft text-ink-600',
+  ORGANIZER: 'border-ember-700/20 bg-ember-50 text-ember-800',
+  ADMIN: 'border-ember-900 bg-ember-900 text-white',
 };
 
 const PAGE_SIZE = 25;
@@ -65,9 +66,7 @@ export function AdminUsersPage() {
       } catch (caught) {
         if (active) {
           setError(
-            caught instanceof ApiError
-              ? caught.message
-              : 'Could not load users right now.',
+            caught instanceof ApiError ? caught.message : 'Could not load users right now.',
           );
         }
       } finally {
@@ -126,236 +125,234 @@ export function AdminUsersPage() {
 
   return (
     <AdminLayout
-      title={
-        <>
-          People, with
-          <br />
-          <span className="italic text-coral-600">clear permissions.</span>
-        </>
-      }
+      eyebrow="Accounts"
+      title="People, with clear permissions."
       description="Change a role only when it is genuinely needed. Every change is audited and revokes that account's refresh sessions so old privileges cannot linger."
     >
       {notice ? (
-        <PaperNotice tone={notice.tone} className="mb-6">
+        <PaperNotice tone={notice.tone} className="mb-5">
           {notice.text}
         </PaperNotice>
       ) : null}
 
       <form
         onSubmit={applySearch}
-        className="grid gap-4 border-y border-ink-950/15 py-4 sm:grid-cols-[minmax(0,1fr)_200px_auto] sm:items-end"
+        className="rounded-2xl border border-line bg-surface p-4 shadow-[var(--shadow-card)] sm:p-5"
         role="search"
       >
-        <div>
-          <label
-            htmlFor="admin-user-search"
-            className="block font-mono text-[9px] uppercase tracking-[0.18em] text-ink-950/55"
-          >
-            Search name or email
-          </label>
-          <div className="mt-2 flex items-center gap-2 border-b border-ink-950/20 focus-within:border-coral-500">
-            <Search size={13} className="shrink-0 text-ink-950/35" aria-hidden="true" />
-            <input
-              id="admin-user-search"
-              type="search"
-              value={searchInput}
-              onChange={(event) => setSearchInput(event.target.value)}
-              placeholder="e.g. asha or organizer@eventsync.dev"
-              className="w-full bg-transparent py-2.5 text-[13px] text-ink-950 outline-none placeholder:text-ink-950/30"
-            />
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_200px_auto] sm:items-end">
+          <div>
+            <label htmlFor="admin-user-search" className="field-label">
+              Search name or email
+            </label>
+            <div className="relative">
+              <Search
+                size={14}
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400"
+                aria-hidden="true"
+              />
+              <input
+                id="admin-user-search"
+                type="search"
+                value={searchInput}
+                onChange={(event) => setSearchInput(event.target.value)}
+                placeholder="e.g. asha or organizer@eventsync.dev"
+                className="field-input pl-9"
+              />
+            </div>
           </div>
-        </div>
 
-        <div>
-          <label
-            htmlFor="admin-user-role"
-            className="block font-mono text-[9px] uppercase tracking-[0.18em] text-ink-950/55"
-          >
-            Role filter
-          </label>
-          <select
-            id="admin-user-role"
-            value={role}
-            onChange={(event) => {
-              setRole(event.target.value as '' | UserRole);
-              setOffset(0);
-            }}
-            className="mt-2 w-full border-b border-ink-950/20 bg-transparent py-2.5 text-[13px] text-ink-950 outline-none focus:border-coral-500"
-          >
-            <option value="">All roles</option>
-            <option value="CUSTOMER">Customer</option>
-            <option value="ORGANIZER">Organizer</option>
-            <option value="ADMIN">Admin</option>
-          </select>
-        </div>
+          <div>
+            <label htmlFor="admin-user-role" className="field-label">
+              Role filter
+            </label>
+            <select
+              id="admin-user-role"
+              value={role}
+              onChange={(event) => {
+                setRole(event.target.value as '' | UserRole);
+                setOffset(0);
+              }}
+              className="field-input"
+            >
+              <option value="">All roles</option>
+              <option value="CUSTOMER">Customer</option>
+              <option value="ORGANIZER">Organizer</option>
+              <option value="ADMIN">Admin</option>
+            </select>
+          </div>
 
-        <button
-          type="submit"
-          className="h-10 border border-ink-950 bg-ink-950 px-5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ivory-100 transition-colors hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500"
-        >
-          Apply search
-        </button>
+          <button type="submit" className={buttonStyles({ size: 'md' })}>
+            Apply search
+          </button>
+        </div>
       </form>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-ink-950/15 pb-3">
-        <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink-950/50">
-          {loading ? 'Loading users' : `${total} ${total === 1 ? 'account' : 'accounts'}`}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[12px] font-semibold text-ink-700">
+          {loading ? 'Loading users…' : `${total} ${total === 1 ? 'account' : 'accounts'}`}
         </p>
-        <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/35">
+        <p className="text-[10px] text-ink-400">
           Showing {rangeStart}–{rangeEnd}
         </p>
       </div>
 
       {error ? (
-        <PaperNotice tone="error" className="mt-6">
+        <PaperNotice tone="error" className="mt-3">
           <p>{error}</p>
           <button
             type="button"
             onClick={() => setReloadKey((key) => key + 1)}
-            className="mt-3 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] underline decoration-coral-500 underline-offset-4"
+            className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold underline underline-offset-4"
           >
             <RefreshCw size={11} />
             Try again
           </button>
         </PaperNotice>
       ) : loading ? (
-        <div className="mt-5 space-y-2" aria-hidden="true">
+        <div className="mt-3 space-y-2" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((row) => (
-            <div key={row} className="h-16 animate-pulse bg-ink-950/5" />
+            <div key={row} className="h-16 animate-pulse rounded-xl border border-line bg-surface-soft" />
           ))}
         </div>
       ) : users.length === 0 ? (
-        <div className="mt-6 border border-dashed border-ink-950/20 px-6 py-14 text-center">
-          <p className="font-display text-3xl tracking-[-0.03em]">No accounts match.</p>
-          <p className="mt-3 text-[13px] text-ink-950/55">
+        <div className="mt-3 rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-14 text-center">
+          <p className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink-950">
+            No accounts match.
+          </p>
+          <p className="mt-2 text-[12px] text-ink-500">
             Try a broader search or clear the role filter.
           </p>
         </div>
       ) : (
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[900px] border-collapse text-left">
-            <caption className="sr-only">
-              Platform accounts with role, activity counts, and last sign-in
-            </caption>
-            <thead>
-              <tr className="border-b border-ink-950/15">
-                {['Account', 'Role', 'Activity', 'Last sign-in', 'Joined', 'Change role'].map(
-                  (heading) => (
-                    <th
-                      key={heading}
-                      scope="col"
-                      className="py-2 pr-4 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-ink-950/40"
-                    >
-                      {heading}
-                    </th>
-                  ),
-                )}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-ink-950/10">
-              {users.map((user) => {
-                const draftRole = roleDrafts[user.id] ?? user.role;
-                const isSelf = currentUser?.id === user.id;
-                const selfDemotion = isSelf && draftRole !== 'ADMIN';
-                const changed = draftRole !== user.role;
-                const busy = busyId === user.id;
-
-                return (
-                  <tr key={user.id} className="align-middle">
-                    <td className="py-3 pr-4">
-                      <p className="text-[12px] font-medium text-ink-950">
-                        {user.name}
-                        {isSelf ? (
-                          <span className="ml-2 font-mono text-[7px] uppercase tracking-[0.14em] text-coral-600">
-                            You
-                          </span>
-                        ) : null}
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-ink-950/45">{user.email}</p>
-                    </td>
-                    <td className="py-3 pr-4">
-                      <span
-                        className={cn(
-                          'inline-flex border px-2 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.14em]',
-                          roleStyles[user.role],
-                        )}
+        <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)]">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[900px] border-collapse text-left">
+              <caption className="sr-only">
+                Platform accounts with role, activity counts, and last sign-in
+              </caption>
+              <thead>
+                <tr className="border-b border-line">
+                  {['Account', 'Role', 'Activity', 'Last sign-in', 'Joined', 'Change role'].map(
+                    (heading) => (
+                      <th
+                        key={heading}
+                        scope="col"
+                        className="px-3 py-2.5 text-[9px] font-semibold text-ink-400 first:pl-5 last:pr-5"
                       >
-                        {roleLabels[user.role]}
-                      </span>
-                    </td>
-                    <td className="py-3 pr-4 font-mono text-[9px] leading-5 text-ink-950/55">
-                      {user.counts.eventsOwned} events
-                      <br />
-                      {user.counts.bookingsMade} bookings
-                    </td>
-                    <td className="py-3 pr-4 font-mono text-[9px] leading-5 text-ink-950/45">
-                      {user.lastLoginAt ? formatDateTime(user.lastLoginAt) : 'Never'}
-                    </td>
-                    <td className="py-3 pr-4 font-mono text-[9px] uppercase tracking-[0.06em] text-ink-950/40">
-                      {formatUpdatedAt(user.createdAt)}
-                    </td>
-                    <td className="py-3">
-                      <div className="flex items-center gap-2">
-                        <label htmlFor={`role-${user.id}`} className="sr-only">
-                          Role for {user.name}
-                        </label>
-                        <select
-                          id={`role-${user.id}`}
-                          value={draftRole}
-                          disabled={busy}
-                          onChange={(event) =>
-                            setRoleDrafts((current) => ({
-                              ...current,
-                              [user.id]: event.target.value as UserRole,
-                            }))
-                          }
-                          className="h-9 border border-ink-950/20 bg-transparent px-2 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-950 outline-none focus:border-coral-500 disabled:opacity-50"
-                        >
-                          <option value="CUSTOMER">Customer</option>
-                          <option value="ORGANIZER">Organizer</option>
-                          <option value="ADMIN">Admin</option>
-                        </select>
-                        <button
-                          type="button"
-                          onClick={() => void saveRole(user)}
-                          disabled={!changed || busy || selfDemotion}
-                          title={
-                            selfDemotion
-                              ? 'You cannot remove your own admin access.'
-                              : changed
-                                ? 'Save this role change'
-                                : 'Choose a different role first'
-                          }
-                          className="inline-flex h-9 items-center gap-1.5 border border-ink-950/25 px-3 font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-ink-950 transition-colors hover:border-coral-500 hover:text-coral-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500 disabled:cursor-not-allowed disabled:opacity-35"
-                        >
-                          <ShieldCheck size={11} />
-                          {busy ? 'Saving' : 'Save'}
-                        </button>
-                      </div>
-                      {selfDemotion ? (
-                        <p className="mt-1 font-mono text-[7px] uppercase tracking-[0.1em] text-coral-600">
-                          Self-demotion blocked
+                        {heading}
+                      </th>
+                    ),
+                  )}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {users.map((user) => {
+                  const draftRole = roleDrafts[user.id] ?? user.role;
+                  const isSelf = currentUser?.id === user.id;
+                  const selfDemotion = isSelf && draftRole !== 'ADMIN';
+                  const changed = draftRole !== user.role;
+                  const busy = busyId === user.id;
+
+                  return (
+                    <tr key={user.id} className="align-middle transition-colors hover:bg-surface-soft/50">
+                      <td className="px-3 py-3.5 first:pl-5">
+                        <p className="text-[12px] font-medium text-ink-900">
+                          {user.name}
+                          {isSelf ? (
+                            <span className="ml-2 rounded-full bg-sun-400 px-2 py-0.5 text-[9px] font-semibold text-ember-950">
+                              You
+                            </span>
+                          ) : null}
                         </p>
-                      ) : null}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                        <p className="mt-0.5 text-[10px] text-ink-400">{user.email}</p>
+                      </td>
+                      <td className="px-3 py-3.5">
+                        <span
+                          className={cn(
+                            'inline-flex rounded-full border px-2.5 py-1 text-[10px] font-semibold',
+                            roleStyles[user.role],
+                          )}
+                        >
+                          {roleLabels[user.role]}
+                        </span>
+                      </td>
+                      <td className="tabular px-3 py-3.5 text-[10px] leading-5 text-ink-500">
+                        {user.counts.eventsOwned} events
+                        <br />
+                        {user.counts.bookingsMade} bookings
+                      </td>
+                      <td className="px-3 py-3.5 text-[10px] text-ink-500">
+                        {user.lastLoginAt ? formatDateTime(user.lastLoginAt) : 'Never'}
+                      </td>
+                      <td className="px-3 py-3.5 text-[10px] text-ink-400">
+                        {formatUpdatedAt(user.createdAt)}
+                      </td>
+                      <td className="px-3 py-3.5 last:pr-5">
+                        <div className="flex items-center gap-2">
+                          <label htmlFor={`role-${user.id}`} className="sr-only">
+                            Role for {user.name}
+                          </label>
+                          <select
+                            id={`role-${user.id}`}
+                            value={draftRole}
+                            disabled={busy}
+                            onChange={(event) =>
+                              setRoleDrafts((current) => ({
+                                ...current,
+                                [user.id]: event.target.value as UserRole,
+                              }))
+                            }
+                            className="h-9 rounded-lg border border-line-strong bg-surface px-2 text-[11px] text-ink-800 outline-none transition focus:border-ember-700 disabled:opacity-50"
+                          >
+                            <option value="CUSTOMER">Customer</option>
+                            <option value="ORGANIZER">Organizer</option>
+                            <option value="ADMIN">Admin</option>
+                          </select>
+                          <button
+                            type="button"
+                            onClick={() => void saveRole(user)}
+                            disabled={!changed || busy || selfDemotion}
+                            title={
+                              selfDemotion
+                                ? 'You cannot remove your own admin access.'
+                                : changed
+                                  ? 'Save this role change'
+                                  : 'Choose a different role first'
+                            }
+                            className={buttonStyles({
+                              variant: 'secondary',
+                              size: 'sm',
+                              className: 'h-9',
+                            })}
+                          >
+                            <ShieldCheck size={11} />
+                            {busy ? 'Saving' : 'Save'}
+                          </button>
+                        </div>
+                        {selfDemotion ? (
+                          <p className="mt-1 text-[9px] text-danger-500">Self-demotion blocked</p>
+                        ) : null}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
-      <div className="mt-6 flex items-center justify-between gap-3 border-t border-ink-950/15 pt-4">
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
         <button
           type="button"
           onClick={() => setOffset((current) => Math.max(0, current - PAGE_SIZE))}
           disabled={offset === 0 || loading}
-          className="h-9 border border-ink-950/25 px-4 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:border-coral-500 hover:text-coral-600 disabled:cursor-not-allowed disabled:opacity-35"
+          className={buttonStyles({ variant: 'secondary', size: 'sm' })}
         >
           Previous
         </button>
-        <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/35">
+        <p className="text-[10px] text-ink-400">
           Page {Math.floor(offset / PAGE_SIZE) + 1} of{' '}
           {Math.max(1, Math.ceil(total / PAGE_SIZE))}
         </p>
@@ -363,7 +360,7 @@ export function AdminUsersPage() {
           type="button"
           onClick={() => setOffset((current) => current + PAGE_SIZE)}
           disabled={offset + PAGE_SIZE >= total || loading}
-          className="h-9 border border-ink-950/25 px-4 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:border-coral-500 hover:text-coral-600 disabled:cursor-not-allowed disabled:opacity-35"
+          className={buttonStyles({ variant: 'secondary', size: 'sm' })}
         >
           Next
         </button>

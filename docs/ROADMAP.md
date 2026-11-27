@@ -1,6 +1,6 @@
 # EventSync — Implementation Roadmap
 
-> Five release-gated milestones. **M1–M5 are implemented and verified locally on 19–25 November 2026; the recorded results are below.** No milestone is marked complete without passing checks and a manual acceptance demo. The repository is committed locally; nothing was pushed or deployed to public hosting.
+> Five release-gated milestones. **M1–M5 are implemented and verified locally on 19–25 November 2026; the recorded results are below.** A frontend-only redesign followed on 26–27 November 2026, replacing the original visual system with a light-first ember/sun theme and persistent dark mode while leaving APIs and domain behavior unchanged. No milestone is marked complete without passing checks and a manual acceptance demo. The repository is committed locally; nothing was pushed or deployed to public hosting.
 
 ## Execution rules
 
@@ -24,6 +24,7 @@ Every milestone must leave the application runnable from a clean checkout, with 
 | M3 — Real-Time Seat Booking | Implemented and verified locally (20 Nov 2026) |
 | M4 — Payments + QR Tickets | Implemented and verified locally (21 Nov 2026); real Razorpay test mode unverified without keys |
 | M5 — Dashboards + Testing + Deployment | Implemented and verified locally (25 Nov 2026); production containers validated locally, real Razorpay test mode unverified without keys, no public hosting deployment |
+| Frontend redesign (post-M5) | Implemented and verified locally (26–27 Nov 2026); frontend-only, APIs and data model unchanged |
 
 ## M1 — Foundation + Authentication
 
@@ -44,7 +45,7 @@ Every milestone must leave the application runnable from a clean checkout, with 
 - RBAC middleware and admin-only user list.
 - Zod validation, request IDs, error envelope, structured logs, rate limiting.
 - Health/readiness checks; graceful shutdown.
-- Design foundation: charcoal/ivory/coral tokens, Fraunces/Manrope/JetBrains Mono, film grain, app shell, cinematic landing, split-screen auth pages, account page.
+- Design foundation (original M1 system, later superseded by the 26 Nov 2026 redesign): charcoal/ivory/coral tokens, Fraunces/Manrope/JetBrains Mono, film grain, app shell, landing page, split-screen auth pages, account page.
 - Local quality gates: lint, typecheck, test, build.
 
 ### Checkpoints
@@ -83,7 +84,7 @@ Tests must cover: health, registration, duplicate email, validation, login, curr
 
 Live API smoke test: registration `201 CUSTOMER`; `/me` `200`; admin login `200`; admin user list `200`; customer on the admin route `403 FORBIDDEN`; refresh `200`; reused refresh token `401 REFRESH_TOKEN_REUSED`; logout `204`.
 
-Live UI smoke test: landing page rendered with the intended fonts and charcoal theme; hero image loaded; no horizontal overflow at the tested desktop viewport. Customer login reached `/account`; reload restored the session through the refresh cookie; no tokens were stored in `localStorage` or `sessionStorage`; the refresh cookie was not visible to JavaScript. Logout landed on `/` and stayed logged out after reload.
+Live UI smoke test: landing page rendered with the fonts and theme in use at the time; hero image loaded; no horizontal overflow at the tested desktop viewport. Customer login reached `/account`; reload restored the session through the refresh cookie; no tokens were stored in `localStorage` or `sessionStorage`; the refresh cookie was not visible to JavaScript. Logout landed on `/` and stayed logged out after reload.
 
 The UI check was manual at a desktop viewport. Mobile layouts are implemented but were not separately screenshot-verified in this run.
 
@@ -97,7 +98,7 @@ The UI check was manual at a desktop viewport. Mobile layouts are implemented bu
 - Lint, typecheck, tests, and build pass locally.
 - No secrets committed.
 
-All items above were exercised in the 19 November 2026 run. Commit/tag is not applicable because this workspace has not been initialized as a Git repository.
+All items above were exercised in the 19 November 2026 run. The repository was initialized later; the current workspace is committed locally.
 
 ## M2 — Event Management + UI
 
@@ -114,7 +115,7 @@ All items above were exercised in the 19 November 2026 run. Commit/tag is not ap
 - Public discovery with search, category, city, date filters, and cursor pagination.
 - Public event detail with venue, timezone, description, image, sections, and price range.
 - Seed 8 published events, 1 draft, and 612 seats across varied categories and cities.
-- Cinematic discovery landing and detail pages; organizer list/create/manage pages in the warm paper theme.
+- Discovery landing and detail pages; organizer list/create/manage pages. (Visual design later replaced by the 26 Nov 2026 redesign.)
 
 ### Tests
 
@@ -158,7 +159,7 @@ Live organizer smoke flow: the draft appeared in the organizer list, the publish
 - Seat inventory is valid and API-priced.
 - Discovery and detail pages are responsive and match the design direction.
 
-All functional items above were exercised in the 20 November 2026 run. The UI checks were manual at a desktop viewport; mobile layouts are implemented but were not separately screenshot-verified in this run. Commit/tag is not applicable because this workspace is not a Git repository.
+All functional items above were exercised in the 20 November 2026 run. The UI checks were manual at a desktop viewport; mobile layouts are implemented but were not separately screenshot-verified in this run. The repository was initialized later; the current workspace is committed locally.
 
 ## M3 — Real-Time Seat Booking
 
@@ -212,7 +213,7 @@ The expiry test temporarily started the API with the minimum supported 30-second
 - No personal data in socket payloads.
 - M3 ends at a valid hold; no payment yet.
 
-All functional items above were exercised in the 20 November 2026 run. Keyboard focus moved seat-to-seat with Tab, Space activated the focused seat, and the coral focus ring was visible. Desktop checks used the live accessibility tree and DOM because the in-app screenshot tool reported no visible tab. Mobile layouts are implemented but were not separately verified. Commit/tag is not applicable because this workspace is not a Git repository.
+All functional items above were exercised in the 20 November 2026 run. Keyboard focus moved seat-to-seat with Tab, Space activated the focused seat, and the focus ring was visible. Desktop checks used the live accessibility tree and DOM because the in-app screenshot tool reported no visible tab. Mobile layouts are implemented but were not separately verified. The repository was initialized later; the current workspace is committed locally.
 
 ## M4 — Payments + QR Tickets
 
@@ -274,7 +275,7 @@ The browser run used the seeded customer and organizer accounts at a desktop vie
 - All revenue and checkout flows are labeled test mode.
 - End-to-end demo: discover → hold → pay → confirm → verify QR.
 
-All M4 acceptance items were exercised on 21 November 2026 using the local mock adapter: automated tests cover parallel confirmation, late-payment review, duplicate webhooks, and QR tampering; the browser run covered the full discover → hold → pay → confirm → verify → redeem flow. Real Razorpay test-mode checkout was not exercised because no `rzp_test_...` keys were supplied. Commit/tag is not applicable because this workspace is not a Git repository.
+All M4 acceptance items were exercised on 21 November 2026 using the local mock adapter: automated tests cover parallel confirmation, late-payment review, duplicate webhooks, and QR tampering; the browser run covered the full discover → hold → pay → confirm → verify → redeem flow. Real Razorpay test-mode checkout was not exercised because no `rzp_test_...` keys were supplied. The repository was initialized later; the current workspace is committed locally.
 
 ## M5 — Dashboards + Testing + Deployment
 
@@ -340,6 +341,22 @@ All M4 acceptance items were exercised on 21 November 2026 using the local mock 
 - Production containers start, migrate, and serve the app. **Verified locally.**
 - Real Razorpay test-mode checkout/webhooks/refunds and public hosting remain **not verified**; these are explicit limitations, not completed items.
 
+## Frontend redesign verification — 26–27 Nov 2026
+
+The redesign changed only the client. APIs, schema, authentication, Redis holds, payments, and QR logic were untouched.
+
+| Check | Result |
+|---|---|
+| Responsive sweep | 80 viewport/full-page captures across 25 routes at 375/768/1440 in light mode, plus dark home, discovery, detail, organizer, and admin pages; 0 console errors or uncaught exceptions |
+| Seat map | Venue-style stage, stacked section blocks, section-colour seats, and a live availability donut; all 12 seats per row visible at 1440 and 768; no horizontal overflow at 375/768/1440; selection updated the summary and counts |
+| Discovery deep link | `/events?city=Bengaluru&category=Live%20Music` preserved filters in the URL and active-filter UI |
+| Door desk | Real signed ticket inspected without redemption: `valid-not-redeemed`, `inspectionOnly: true`; ticket remained `VALID` |
+| Checkout | Mobile order is summary → amount due/payment → explainer; Razorpay theme uses ember |
+| Theme | Toggle persists under `eventsync-theme`; pre-paint script prevents flash; dark captures verified |
+| Code gates | Typecheck and lint passed; client/server production build passed; 18 files / 92 tests passed (156.62s); `npm audit` reported 0 vulnerabilities; live smoke passed 9/9 |
+
+Limitations: the responsive sweep used headless Chrome because the in-app browser could not resize below roughly 1112px. Screenshots were not committed. Real Razorpay test-mode checkout and refunds remain unverified without `rzp_test_...` keys.
+
 ## Definition of done
 
 For every milestone:
@@ -362,6 +379,7 @@ Recorded:
 - Duplicate webhook replay test with one ticket set (M4).
 - End-to-end checkout and QR verification against the mock test-mode adapter (M4).
 - Live smoke run: 9/9 checks (M5).
+- Responsive sweep: 80 captures at 375/768/1440 plus dark pages (26 Nov 2026; local harness, not committed).
 - Load/contention run: 2,105 requests, 210.5 req/s, 0 errors, p95 154.5ms; 12 attempts → 1 winner/11 conflicts (M5).
 - Audited admin payment-review cycle ending in provider-verified mock refund (M5).
 - Production container startup and migration validation (M5).
@@ -370,7 +388,6 @@ Pending:
 
 - Real Razorpay test-mode checkout, webhook, and refund with supplied `rzp_test_...` keys.
 - Public hosting deployment and public webhook URL.
-- Screenshots at mobile and desktop widths.
 - Tradeoff notes: Redis for coordination, PostgreSQL for truth, Socket.IO for notifications. (Documented in `docs/ARCHITECTURE.md`.)
 
 ## Scope guardrails

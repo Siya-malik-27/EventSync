@@ -1,6 +1,23 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  CalendarDays,
+  CalendarPlus,
+  LayoutDashboard,
+  ScanLine,
+  ShieldCheck,
+} from 'lucide-react';
+import { useAuth } from '../auth/useAuth';
+import { buttonStyles } from '../../components/ui/button-styles';
+import { cn } from '../../lib/cn';
+
+const links = [
+  { to: '/organizer', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/organizer/events', label: 'Events', icon: CalendarDays },
+  { to: '/organizer/tickets', label: 'Door desk', icon: ScanLine },
+];
 
 type OrganizerLayoutProps = {
   eyebrow?: string;
@@ -25,45 +42,137 @@ export function OrganizerLayout({
   secondaryLabel = 'Customer view',
   children,
 }: OrganizerLayoutProps) {
+  const { user } = useAuth();
+  const initials = user?.name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
-    <div className="paper-noise min-h-[calc(100svh-5rem)] bg-paper-100 text-ink-950">
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
-        <div className="mb-8 flex items-center justify-between gap-4">
-          {backTo ? (
-            <Link
-              to={backTo}
-              className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-ink-950/55 transition-colors hover:text-coral-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-500"
-            >
-              <ArrowLeft size={12} />
-              {backLabel}
-            </Link>
-          ) : (
-            <span />
-          )}
-          <Link
-            to={secondaryTo}
-            className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink-950/55 transition-colors hover:text-coral-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-500"
-          >
-            {secondaryLabel}
-          </Link>
-        </div>
+    <div className="min-h-[calc(100svh-72px)] bg-canvas">
+      <div className="mx-auto max-w-[1480px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+        <div className="lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-8">
+          <aside className="lg:sticky lg:top-[96px] lg:h-fit">
+            <div className="rounded-2xl border border-line bg-surface p-3 shadow-[var(--shadow-card)]">
+              <div className="flex items-center gap-3 px-2 py-2">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ember-900 text-[12px] font-bold text-white">
+                  {initials || 'OR'}
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-[13px] font-semibold text-ink-950">
+                    {user?.name ?? 'Organizer'}
+                  </p>
+                  <p className="truncate text-[10px] text-ink-500">Organizer workspace</p>
+                </div>
+              </div>
 
-        <div className="flex flex-col gap-6 border-b border-ink-950/15 pb-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-coral-600">
-              {eyebrow}
-            </p>
-            <h1 className="mt-3 max-w-3xl font-display text-5xl leading-[0.94] tracking-[-0.04em] text-ink-950 sm:text-6xl">
-              {title}
-            </h1>
-            {description ? (
-              <p className="mt-4 max-w-2xl text-[13px] leading-6 text-ink-950/60">{description}</p>
-            ) : null}
+              <nav
+                className="no-scrollbar mt-2 flex gap-1 overflow-x-auto border-t border-line pt-2 lg:flex-col"
+                aria-label="Organizer sections"
+              >
+                {links.map(({ to, label, icon: Icon, end }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={end}
+                    className={({ isActive }) =>
+                      cn(
+                        'flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-[12px] font-semibold transition-colors',
+                        isActive
+                          ? 'bg-ember-900 text-white'
+                          : 'text-ink-600 hover:bg-surface-soft hover:text-ink-950',
+                      )
+                    }
+                  >
+                    <Icon size={15} aria-hidden="true" />
+                    {label}
+                  </NavLink>
+                ))}
+                <Link
+                  to="/events"
+                  className="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-[12px] font-semibold text-ink-600 transition-colors hover:bg-surface-soft hover:text-ink-950 lg:hidden"
+                >
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                  Customer view
+                </Link>
+              </nav>
+
+              <div className="mt-2 border-t border-line pt-2">
+                <Link
+                  to="/organizer/events/new"
+                  className={buttonStyles({ size: 'sm', className: 'w-full' })}
+                >
+                  <CalendarPlus size={14} />
+                  Create event
+                </Link>
+              </div>
+
+              <Link
+                to="/events"
+                className="mt-1 hidden items-center gap-2 rounded-xl px-3 py-2.5 text-[12px] font-semibold text-ink-500 transition-colors hover:bg-surface-soft hover:text-ink-950 lg:flex"
+              >
+                <ArrowUpRight size={14} />
+                Customer view
+              </Link>
+            </div>
+
+            <div className="mt-4 hidden rounded-2xl bg-ember-900 p-5 text-white lg:block">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-sun-300">
+                <ShieldCheck size={15} />
+              </span>
+              <p className="mt-3 font-display text-[15px] font-bold leading-snug">
+                Live data only
+              </p>
+              <p className="mt-1.5 text-[11px] leading-5 text-white/55">
+                Every number on this desk is read from PostgreSQL. No demo metrics, no simulated
+                revenue.
+              </p>
+            </div>
+          </aside>
+
+          <div className="mt-5 min-w-0 lg:mt-0">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              {backTo ? (
+                <Link
+                  to={backTo}
+                  className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+                >
+                  <ArrowLeft size={13} />
+                  {backLabel}
+                </Link>
+              ) : (
+                <p className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500">
+                  <ShieldCheck size={13} className="text-ember-700" />
+                  Organizer workspace
+                </p>
+              )}
+              <Link
+                to={secondaryTo}
+                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+              >
+                {secondaryLabel}
+                <ArrowUpRight size={12} />
+              </Link>
+            </div>
+
+            <div className="mt-4 flex flex-col gap-5 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
+              <div className="min-w-0">
+                <p className="eyebrow">{eyebrow}</p>
+                <h1 className="mt-2 max-w-3xl font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-ink-950">
+                  {title}
+                </h1>
+                {description ? (
+                  <p className="mt-2.5 max-w-2xl text-[12px] leading-6 text-ink-500">{description}</p>
+                ) : null}
+              </div>
+              {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+            </div>
+
+            <div className="mt-6">{children}</div>
           </div>
-          {actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
         </div>
-
-        <div className="mt-10">{children}</div>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { Brand } from '../../components/Brand';
 
 type AuthLayoutProps = {
@@ -25,58 +26,60 @@ export function AuthLayout({
   footer,
 }: AuthLayoutProps) {
   return (
-    <div className="grid min-h-[calc(100svh-5rem)] lg:grid-cols-[1.05fr_0.95fr]">
-      <aside className="relative hidden overflow-hidden lg:block">
+    <div className="grid min-h-[calc(100svh-72px)] bg-canvas lg:grid-cols-[0.95fr_1.05fr]">
+      <aside className="relative hidden overflow-hidden bg-ember-950 lg:block">
         <img
           src={imageUrl}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: imagePosition }}
         />
-        <div className="absolute inset-0 bg-linear-to-t from-ink-950 via-ink-950/45 to-ink-950/10" />
-        <div className="relative flex h-full flex-col justify-between p-12 xl:p-16">
-          <Brand />
+        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-black/20" />
+        <div className="relative flex h-full flex-col justify-between p-10 text-white xl:p-14">
+          <Brand inverse />
 
           <div className="max-w-lg">
-            <p className="font-display text-4xl leading-[1.02] tracking-[-0.03em] text-ivory-100 xl:text-5xl">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-semibold text-white/80">
+              <CheckCircle2 size={12} className="text-sun-300" />
+              Live events · exact seats · verified entry
+            </span>
+            <p className="mt-5 font-display text-[34px] font-extrabold leading-[1.05] tracking-[-0.04em] xl:text-[42px]">
               “{quote}”
             </p>
-            <p className="mt-5 font-mono text-[9px] uppercase tracking-[0.2em] text-ivory-300/70">
-              {quoteAttribution}
-            </p>
+            <p className="mt-4 text-[11px] font-medium text-white/55">{quoteAttribution}</p>
           </div>
 
-          <div className="flex items-center justify-between border-t border-ivory-100/15 pt-5 font-mono text-[8px] uppercase tracking-[0.2em] text-ivory-400/60">
-            <span>EventSync / Foundation build</span>
-            <span>Est. 2026</span>
+          <div className="flex items-center justify-between border-t border-white/15 pt-5 text-[10px] text-white/45">
+            <span>EventSync</span>
+            <span>Payments in test mode</span>
           </div>
         </div>
       </aside>
 
       <div className="flex flex-col">
-        <div className="relative h-40 overflow-hidden lg:hidden">
+        <div className="relative h-36 overflow-hidden lg:hidden">
           <img
             src={imageUrl}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
             style={{ objectPosition: imagePosition }}
           />
-          <div className="absolute inset-0 bg-linear-to-t from-ink-950 via-ink-950/40 to-transparent" />
-          <div className="absolute bottom-4 left-5">
-            <p className="font-display text-2xl italic text-ivory-100">“{quote}”</p>
+          <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
+          <div className="absolute bottom-4 left-5 right-5">
+            <p className="font-display text-[19px] font-bold leading-tight text-white">“{quote}”</p>
           </div>
         </div>
 
-        <div className="flex flex-1 items-center px-5 py-14 sm:px-10 lg:px-16 xl:px-24">
+        <div className="flex flex-1 items-center px-5 py-10 sm:px-10 sm:py-14 lg:px-16 xl:px-24">
           <div className="mx-auto w-full max-w-md">
             <p className="eyebrow">{eyebrow}</p>
-            <h1 className="mt-4 font-display text-5xl leading-[0.92] tracking-[-0.035em] text-ivory-100 sm:text-6xl">
+            <h1 className="mt-2 font-display text-[38px] font-extrabold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[46px]">
               {title}
             </h1>
-            <p className="mt-5 max-w-sm text-[13px] leading-6 text-ivory-400">{subtitle}</p>
+            <p className="mt-3 max-w-sm text-[13px] leading-6 text-ink-600">{subtitle}</p>
 
-            <div className="mt-9">{children}</div>
-            <div className="mt-7">{footer}</div>
+            <div className="mt-8">{children}</div>
+            <div className="mt-6">{footer}</div>
           </div>
         </div>
       </div>

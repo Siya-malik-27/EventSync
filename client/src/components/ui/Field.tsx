@@ -29,11 +29,8 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
   const resolvedType = showPasswordToggle && visible ? 'text' : type;
 
   return (
-    <div className="space-y-2">
-      <label
-        htmlFor={inputId}
-        className="block font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-ivory-300"
-      >
+    <div>
+      <label htmlFor={inputId} className="field-label">
         {label}
       </label>
 
@@ -45,10 +42,8 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
           aria-invalid={Boolean(error)}
           aria-describedby={error || hint ? messageId : undefined}
           className={cn(
-            'w-full border-b bg-transparent py-3 pr-10 text-[15px] text-ivory-100 outline-none transition-colors duration-200 placeholder:text-ivory-400/35 focus-visible:outline-none',
-            error
-              ? 'border-danger-400'
-              : 'border-ivory-100/20 focus:border-coral-500',
+            'field-input pr-11',
+            error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/15',
             className,
           )}
           {...props}
@@ -58,7 +53,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
           <button
             type="button"
             onClick={() => setVisible((current) => !current)}
-            className="absolute right-0 top-1/2 -translate-y-1/2 p-2 text-ivory-400 transition-colors hover:text-ivory-100"
+            className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-surface-soft hover:text-ink-900"
             aria-label={visible ? 'Hide password' : 'Show password'}
           >
             {visible ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -67,11 +62,11 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
       </div>
 
       {error ? (
-        <p id={messageId} role="alert" className="text-[12px] leading-5 text-danger-400">
+        <p id={messageId} role="alert" className="mt-2 text-[12px] leading-5 text-danger-500">
           {error}
         </p>
       ) : hint ? (
-        <p id={messageId} className="text-[12px] leading-5 text-ivory-400">
+        <p id={messageId} className="mt-2 text-[12px] leading-5 text-ink-500">
           {hint}
         </p>
       ) : null}

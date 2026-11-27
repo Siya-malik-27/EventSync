@@ -1,44 +1,96 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
+  Banknote,
   CalendarClock,
+  CalendarDays,
   CreditCard,
   RefreshCw,
+  ScanLine,
   ShieldAlert,
+  Ticket,
   Users,
 } from 'lucide-react';
 import type { AdminOverview } from '@eventsync/shared';
 import { PaperNotice } from '../components/paper/PaperNotice';
-import { PaperStat } from '../components/paper/PaperStat';
 import { buttonStyles } from '../components/ui/button-styles';
 import { AdminLayout } from '../features/admin/AdminLayout';
 import { getAdminOverview } from '../features/admin/admin-api';
 import { AuditTrail } from '../features/audit/AuditTrail';
 import { formatMoney, formatUpdatedAt } from '../features/events/event-format';
 import { ApiError } from '../lib/api';
+import { cn } from '../lib/cn';
 
 function OverviewSkeleton() {
   return (
-    <div className="animate-pulse space-y-10" aria-hidden="true">
-      <div className="grid grid-cols-2 gap-px border border-ink-950/15 bg-ink-950/10 sm:grid-cols-4">
+    <div className="animate-pulse space-y-5" aria-hidden="true">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[0, 1, 2, 3].map((item) => (
-          <div key={item} className="h-28 bg-paper-100" />
+          <div key={item} className="h-[118px] rounded-2xl border border-line bg-surface-soft" />
         ))}
       </div>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="h-72 border border-ink-950/10 bg-ink-950/5" />
-        <div className="h-72 border border-ink-950/10 bg-ink-950/5" />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="h-72 rounded-2xl border border-line bg-surface-soft" />
+        <div className="h-72 rounded-2xl border border-line bg-surface-soft" />
       </div>
+    </div>
+  );
+}
+
+function MetricCard({
+  label,
+  value,
+  hint,
+  icon,
+  accent = false,
+}: {
+  label: string;
+  value: ReactNode;
+  hint: ReactNode;
+  icon: ReactNode;
+  accent?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        'rounded-2xl border p-5',
+        accent
+          ? 'border-ember-900 bg-ember-900 text-white shadow-[var(--shadow-card)]'
+          : 'border-line bg-surface shadow-[var(--shadow-card)]',
+      )}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <p className={cn('text-[11px] font-medium', accent ? 'text-white/60' : 'text-ink-500')}>
+          {label}
+        </p>
+        <span
+          className={cn(
+            'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
+            accent ? 'bg-white/10 text-sun-300' : 'bg-ember-50 text-ember-800',
+          )}
+        >
+          {icon}
+        </span>
+      </div>
+      <p
+        className={cn(
+          'tabular mt-3 font-display text-[28px] font-extrabold leading-none tracking-[-0.04em]',
+          accent ? 'text-white' : 'text-ink-950',
+        )}
+      >
+        {value}
+      </p>
+      <p className={cn('mt-2 text-[10px]', accent ? 'text-white/50' : 'text-ink-400')}>{hint}</p>
     </div>
   );
 }
 
 function BreakdownRow({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-ink-950/10 py-2.5 last:border-0">
-      <dt className="text-[11px] text-ink-950/60">{label}</dt>
-      <dd className="font-mono text-[11px] font-semibold text-ink-950">{value}</dd>
+    <div className="flex items-center justify-between gap-4 border-b border-line py-2.5 last:border-0">
+      <dt className="text-[11px] text-ink-500">{label}</dt>
+      <dd className="tabular text-[11px] font-semibold text-ink-900">{value}</dd>
     </div>
   );
 }
@@ -81,19 +133,11 @@ export function AdminOverviewPage() {
 
   return (
     <AdminLayout
-      title={
-        <>
-          The whole platform,
-          <br />
-          <span className="italic text-coral-600">one honest view.</span>
-        </>
-      }
+      eyebrow="Platform overview"
+      title="The whole platform, one honest view."
       description="Every figure is aggregated from PostgreSQL in real time. Privileged actions are appended to the audit trail instead of silently changing records."
       actions={
-        <Link
-          to="/admin/payment-reviews"
-          className={buttonStyles({ variant: 'paper', size: 'sm' })}
-        >
+        <Link to="/admin/payment-reviews" className={buttonStyles({ size: 'sm' })}>
           <ShieldAlert size={13} />
           Payment reviews
         </Link>
@@ -107,57 +151,57 @@ export function AdminOverviewPage() {
           <button
             type="button"
             onClick={() => setReloadKey((key) => key + 1)}
-            className="mt-3 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] underline decoration-coral-500 underline-offset-4"
+            className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold underline underline-offset-4"
           >
             <RefreshCw size={11} />
             Try again
           </button>
         </PaperNotice>
       ) : overview ? (
-        <div className="space-y-12">
+        <div className="space-y-5">
           <section aria-labelledby="admin-totals">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2
-                id="admin-totals"
-                className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
+              <h2 id="admin-totals" className="text-[12px] font-semibold text-ink-700">
                 Platform totals
               </h2>
-              <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/35">
+              <p className="text-[10px] text-ink-400">
                 Generated {formatUpdatedAt(overview.generatedAt)}
               </p>
             </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-px border border-ink-950/15 bg-ink-950/10 sm:grid-cols-4">
-              <PaperStat
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <MetricCard
                 label="Captured revenue"
                 value={formatMoney(overview.payments.capturedMinor, overview.currency)}
                 hint={`${overview.payments.capturedCount} captured payments`}
+                icon={<Banknote size={16} />}
                 accent
               />
-              <PaperStat
+              <MetricCard
                 label="Open payment reviews"
                 value={overview.reviews.open}
                 hint={`${formatMoney(
                   overview.payments.refundRequiredMinor,
                   overview.currency,
                 )} awaiting resolution`}
-                accent={overview.reviews.open > 0}
+                icon={<ShieldAlert size={16} />}
               />
-              <PaperStat
+              <MetricCard
                 label="Confirmed bookings"
                 value={overview.bookings.confirmed}
                 hint={`${overview.bookings.total} bookings in total`}
+                icon={<Ticket size={16} />}
               />
-              <PaperStat
+              <MetricCard
                 label="Tickets redeemed"
                 value={`${overview.tickets.redeemed} / ${overview.tickets.issued}`}
                 hint={`${overview.tickets.valid} valid right now`}
+                icon={<ScanLine size={16} />}
               />
             </div>
 
             {overview.reviews.open > 0 ? (
-              <PaperNotice tone="warning" className="mt-4">
+              <PaperNotice tone="warning" className="mt-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p>
                     {overview.reviews.open}{' '}
@@ -167,7 +211,7 @@ export function AdminOverviewPage() {
                   </p>
                   <Link
                     to="/admin/payment-reviews"
-                    className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] underline decoration-coral-500 underline-offset-4"
+                    className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-semibold underline underline-offset-4"
                   >
                     Open queue
                     <ArrowUpRight size={11} />
@@ -177,30 +221,34 @@ export function AdminOverviewPage() {
             ) : null}
           </section>
 
-          <div className="grid gap-10 lg:grid-cols-2">
-            <section aria-labelledby="platform-breakdown">
-              <div className="flex items-end justify-between gap-3 border-b border-ink-950/15 pb-3">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <section
+              aria-labelledby="platform-breakdown"
+              className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
                 <h2
                   id="platform-breakdown"
-                  className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
+                  className="font-display text-[18px] font-bold tracking-[-0.025em] text-ink-950"
                 >
                   People &amp; rooms
                 </h2>
                 <Link
                   to="/admin/users"
-                  className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/45 transition-colors hover:text-coral-600"
+                  className="inline-flex items-center gap-1 text-[10px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
                 >
                   Manage users
+                  <ArrowUpRight size={11} />
                 </Link>
               </div>
 
-              <div className="mt-4 grid gap-6 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/40">
-                    <Users size={11} />
+                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
+                    <Users size={11} className="text-ember-700" />
                     Accounts
                   </p>
-                  <dl className="mt-2">
+                  <dl className="mt-1">
                     <BreakdownRow label="Customers" value={overview.users.customers} />
                     <BreakdownRow label="Organizers" value={overview.users.organizers} />
                     <BreakdownRow label="Admins" value={overview.users.admins} />
@@ -209,11 +257,11 @@ export function AdminOverviewPage() {
                 </div>
 
                 <div>
-                  <p className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/40">
-                    <CalendarClock size={11} />
+                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
+                    <CalendarDays size={11} className="text-ember-700" />
                     Events
                   </p>
-                  <dl className="mt-2">
+                  <dl className="mt-1">
                     <BreakdownRow label="Published" value={overview.events.published} />
                     <BreakdownRow label="Unpublished" value={overview.events.unpublished} />
                     <BreakdownRow label="Drafts" value={overview.events.draft} />
@@ -224,29 +272,33 @@ export function AdminOverviewPage() {
               </div>
             </section>
 
-            <section aria-labelledby="operations">
-              <div className="flex items-end justify-between gap-3 border-b border-ink-950/15 pb-3">
+            <section
+              aria-labelledby="operations"
+              className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
                 <h2
                   id="operations"
-                  className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
+                  className="font-display text-[18px] font-bold tracking-[-0.025em] text-ink-950"
                 >
                   Operations queue
                 </h2>
                 <Link
                   to="/admin/bookings?status=PENDING_PAYMENT"
-                  className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/45 transition-colors hover:text-coral-600"
+                  className="inline-flex items-center gap-1 text-[10px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
                 >
                   Pending checkouts
+                  <ArrowUpRight size={11} />
                 </Link>
               </div>
 
-              <div className="mt-4 grid gap-6 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/40">
-                    <CalendarClock size={11} />
+                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
+                    <CalendarClock size={11} className="text-ember-700" />
                     Bookings
                   </p>
-                  <dl className="mt-2">
+                  <dl className="mt-1">
                     <BreakdownRow label="Awaiting payment" value={overview.bookings.pendingPayment} />
                     <BreakdownRow label="Payment review" value={overview.bookings.paymentReview} />
                     <BreakdownRow label="Cancelled" value={overview.bookings.cancelled} />
@@ -255,11 +307,11 @@ export function AdminOverviewPage() {
                 </div>
 
                 <div>
-                  <p className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/40">
-                    <CreditCard size={11} />
+                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
+                    <CreditCard size={11} className="text-ember-700" />
                     Payment ledger
                   </p>
-                  <dl className="mt-2">
+                  <dl className="mt-1">
                     <BreakdownRow
                       label="Refund required"
                       value={overview.payments.refundRequiredCount}
@@ -276,20 +328,28 @@ export function AdminOverviewPage() {
             </section>
           </div>
 
-          <section aria-labelledby="recent-audit">
-            <div className="flex items-end justify-between gap-3 border-b border-ink-950/15 pb-3">
-              <h2
-                id="recent-audit"
-                className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
-                Recent audit trail
-              </h2>
-              <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/35">
-                Append-only · latest 8
-              </p>
+          <section
+            aria-labelledby="recent-audit"
+            className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <div>
+                <h2
+                  id="recent-audit"
+                  className="font-display text-[18px] font-bold tracking-[-0.025em] text-ink-950"
+                >
+                  Recent audit trail
+                </h2>
+                <p className="mt-0.5 text-[11px] text-ink-500">
+                  Append-only · latest {overview.recentAudit.length}
+                </p>
+              </div>
+              <span className="rounded-full bg-surface-soft px-2.5 py-1 text-[10px] font-semibold text-ink-500">
+                Immutable
+              </span>
             </div>
 
-            <div className="mt-5">
+            <div className="mt-4">
               <AuditTrail
                 entries={overview.recentAudit}
                 emptyLabel="No privileged actions recorded yet."
@@ -297,29 +357,35 @@ export function AdminOverviewPage() {
             </div>
           </section>
 
-          <section aria-labelledby="admin-shortcuts" className="border-t border-ink-950/15 pt-6">
-            <h2
-              id="admin-shortcuts"
-              className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-            >
+          <section aria-labelledby="admin-shortcuts">
+            <h2 id="admin-shortcuts" className="text-[11px] font-semibold text-ink-500">
               Jump to
             </h2>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link to="/admin/users" className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link
+                to="/admin/users"
+                className={buttonStyles({ variant: 'secondary', size: 'sm' })}
+              >
                 Users
                 <ArrowUpRight size={12} />
               </Link>
-              <Link to="/admin/events" className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}>
+              <Link
+                to="/admin/events"
+                className={buttonStyles({ variant: 'secondary', size: 'sm' })}
+              >
                 Events
                 <ArrowUpRight size={12} />
               </Link>
-              <Link to="/admin/bookings" className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}>
+              <Link
+                to="/admin/bookings"
+                className={buttonStyles({ variant: 'secondary', size: 'sm' })}
+              >
                 Bookings
                 <ArrowUpRight size={12} />
               </Link>
               <Link
                 to="/admin/payment-reviews"
-                className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}
+                className={buttonStyles({ variant: 'secondary', size: 'sm' })}
               >
                 Payment reviews
                 <ArrowUpRight size={12} />

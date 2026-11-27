@@ -51,20 +51,20 @@ export function LoginPage() {
         <>
           Good to see
           <br />
-          you <span className="italic text-coral-500">again.</span>
+          you again.
         </>
       }
-      subtitle="Your seats, tickets, and saved rooms live behind this door. Pick up where you left off."
+      subtitle="Your seats, tickets, and saved events live behind this door. Pick up where you left off."
       imageUrl="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=85"
       imagePosition="center 35%"
       quote="The best rooms are the ones you almost missed."
       quoteAttribution="EventSync field notes"
       footer={
-        <p className="text-[12px] text-ivory-400">
+        <p className="text-[12px] text-ink-500">
           New to EventSync?{' '}
           <Link
             to="/register"
-            className="font-medium text-ivory-100 underline decoration-coral-500/60 decoration-1 underline-offset-4 transition-colors hover:text-coral-400"
+            className="font-semibold text-ember-800 underline decoration-sun-400 decoration-2 underline-offset-4 transition-colors hover:text-ember-700"
           >
             Create an account
           </Link>
@@ -94,7 +94,7 @@ export function LoginPage() {
         {serverError ? (
           <div
             role="alert"
-            className="border-l-2 border-danger-400 bg-danger-400/5 px-4 py-3 text-[12px] leading-5 text-danger-400"
+            className="rounded-xl border border-danger-500/25 bg-danger-100 px-4 py-3 text-[12px] leading-5 text-danger-600"
           >
             {serverError}
           </div>
@@ -107,13 +107,9 @@ export function LoginPage() {
       </form>
 
       {import.meta.env.DEV ? (
-        <div className="mt-8 border-t border-ivory-100/10 pt-5">
-          <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ivory-400/60">
-            Local demo account
-          </p>
-          <p className="mt-2 font-mono text-[10px] leading-5 text-ivory-400">
-            customer@eventsync.dev · Customer@1234
-          </p>
+        <div className="mt-7 rounded-xl border border-line bg-surface px-4 py-3">
+          <p className="text-[10px] font-semibold text-ink-400">Local demo account</p>
+          <p className="mt-1 text-[11px] text-ink-600">customer@eventsync.dev · Customer@1234</p>
         </div>
       ) : null}
     </AuthLayout>

@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, LogOut } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CalendarDays,
+  LayoutDashboard,
+  LogOut,
+  ScanLine,
+  ShieldCheck,
+  Sparkles,
+  Ticket,
+  UserRound,
+} from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { buttonStyles } from '../components/ui/button-styles';
 import { useAuth } from '../features/auth/useAuth';
@@ -30,6 +40,41 @@ export function AccountPage() {
     month: 'short',
     year: 'numeric',
   }).format(new Date(user.createdAt));
+  const isStaff = user.role === 'ORGANIZER' || user.role === 'ADMIN';
+
+  const shortcuts = [
+    {
+      icon: Ticket,
+      title: 'My bookings',
+      body: 'Tickets, seat details, and payment status.',
+      to: '/bookings',
+    },
+    {
+      icon: CalendarDays,
+      title: 'Discover events',
+      body: 'Browse live listings by city, category, and date.',
+      to: '/events',
+    },
+    ...(isStaff
+      ? [
+          {
+            icon: LayoutDashboard,
+            title: user.role === 'ADMIN' ? 'Admin console' : 'Organizer dashboard',
+            body:
+              user.role === 'ADMIN'
+                ? 'Users, events, payments, and moderation.'
+                : 'Your events, analytics, and seat editor.',
+            to: user.role === 'ADMIN' ? '/admin' : '/organizer',
+          },
+          {
+            icon: ScanLine,
+            title: 'Door desk',
+            body: 'Verify and redeem entry codes at the venue.',
+            to: '/organizer/tickets',
+          },
+        ]
+      : []),
+  ];
 
   async function handleLogout() {
     setIsSigningOut(true);
@@ -42,154 +87,160 @@ export function AccountPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
-      <div className="flex flex-col gap-6 border-b border-ivory-100/10 pb-10 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="eyebrow">Your account</p>
-          <h1 className="mt-4 font-display text-5xl leading-[0.92] tracking-[-0.04em] text-ivory-100 sm:text-7xl">
-            You&apos;re in,
-            <br />
-            <span className="italic text-coral-500">{firstName}.</span>
-          </h1>
-        </div>
+    <div className="bg-canvas">
+      <section className="border-b border-line bg-surface">
+        <div className="mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-14">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow">Your account</p>
+              <h1 className="mt-2 font-display text-[38px] font-extrabold leading-[1] tracking-[-0.05em] text-ink-950 sm:text-[54px]">
+                Good to see you, {firstName}.
+              </h1>
+              <p className="mt-3 max-w-xl text-[13px] leading-6 text-ink-600">
+                Everything tied to your EventSync account: bookings, entry passes, and the details
+                organizers use to reach you.
+              </p>
+            </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Link to="/bookings" className={buttonStyles({ size: 'sm' })}>
-            My bookings
-            <ArrowUpRight size={13} />
-          </Link>
-          <Link to="/" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
-            Back to events
-          </Link>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => void handleLogout()}
-            disabled={isSigningOut}
-          >
-            <LogOut size={14} />
-            {isSigningOut ? 'Signing out…' : 'Sign out'}
-          </Button>
-        </div>
-      </div>
-
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-        <div className="relative border border-ivory-100/10 bg-ivory-100 p-7 text-ink-950 sm:p-9">
-          <div className="flex items-start justify-between border-b border-ink-950/15 pb-5">
-            <div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-ink-950/50">
-                EventSync member
-              </p>
-              <p className="mt-3 font-display text-4xl leading-none tracking-[-0.03em]">
-                {user.name}
-              </p>
-            </div>
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-coral-500 font-mono text-[13px] font-bold text-ink-950">
-              {initials}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-5 py-6">
-            <div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45">
-                Email
-              </p>
-              <p className="mt-1 break-all font-mono text-[11px] font-medium">{user.email}</p>
-            </div>
-            <div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45">
-                Access
-              </p>
-              <p className="mt-1 font-mono text-[11px] font-medium uppercase">
-                {roleLabels[user.role] ?? user.role}
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45">
-                Member since
-              </p>
-              <p className="mt-1 font-mono text-[11px] font-medium">{memberSince}</p>
-            </div>
-            <div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45">
-                Status
-              </p>
-              <p className="mt-1 flex items-center gap-2 font-mono text-[11px] font-medium">
-                <span className="h-1.5 w-1.5 bg-coral-500" />
-                Active
-              </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link to="/bookings" className={buttonStyles({ size: 'sm' })}>
+                My bookings
+                <ArrowUpRight size={13} />
+              </Link>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => void handleLogout()}
+                disabled={isSigningOut}
+              >
+                <LogOut size={14} />
+                {isSigningOut ? 'Signing out…' : 'Sign out'}
+              </Button>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="ticket-cutouts border-t border-dashed border-ink-950/25 pt-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-end gap-1">
-                {[2, 4, 1, 5, 2, 3, 1, 4, 2, 5, 3, 1, 4, 2, 3, 5].map((height, index) => (
-                  <span
-                    key={`${height}-${index}`}
-                    className="block w-[3px] bg-ink-950/75"
-                    style={{ height: `${height * 4 + 12}px` }}
-                  />
-                ))}
+      <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
+        <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="relative overflow-hidden rounded-3xl bg-ember-900 p-6 text-white shadow-[var(--shadow-float)] sm:p-8">
+            <div
+              className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-sun-400/20 blur-3xl"
+              aria-hidden="true"
+            />
+            <div className="relative">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sun-400 font-display text-[18px] font-extrabold text-ember-950">
+                    {initials}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-medium text-white/50">EventSync member</p>
+                    <p className="mt-0.5 truncate font-display text-[24px] font-extrabold leading-tight tracking-[-0.03em]">
+                      {user.name}
+                    </p>
+                    <p className="mt-1 truncate text-[11px] text-white/60">{user.email}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full border border-white/20 px-2.5 py-1 text-[10px] font-semibold text-white/80">
+                  {roleLabels[user.role] ?? user.role}
+                </span>
               </div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45">
-                Tickets &amp; bookings · M4
-              </p>
-            </div>
-          </div>
-        </div>
 
-        <div className="lg:pt-2">
-          <p className="eyebrow">What happens next</p>
-          <div className="mt-5 divide-y divide-ivory-100/10 border-t border-ivory-100/10">
-            {[
-              {
-                title: 'Event discovery is live',
-                body: 'Browse published rooms by city, category, and date, with sections and pricing.',
-              },
-              {
-                title: 'Organizer desk is live',
-                body: 'Create drafts, shape seat sections, set pricing, and publish when the checklist is complete.',
-              },
-              {
-                title: 'Seat selection is live',
-                body: 'Pick exact seats on any published event and hold them for five minutes; checkout extends the window while you pay.',
-              },
-              {
-                title: 'Checkout and QR tickets are live',
-                body: 'Pay in Razorpay test mode, then open a signed QR ticket from your bookings. The door verifies and redeems it once.',
-              },
-            ].map((item, index) => (
-              <div key={item.title} className="grid grid-cols-[36px_1fr] gap-4 py-5">
-                <span className="font-mono text-[10px] text-coral-500">0{index + 1}</span>
+              <div className="mt-7 grid gap-x-6 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-2">
                 <div>
-                  <h2 className="font-display text-xl tracking-[-0.02em] text-ivory-100">
-                    {item.title}
-                  </h2>
-                  <p className="mt-1 text-[12px] leading-6 text-ivory-400">{item.body}</p>
+                  <p className="text-[10px] font-medium text-white/45">Member since</p>
+                  <p className="mt-1 text-[13px] font-semibold">{memberSince}</p>
+                </div>
+                <div>
+                  <p className="text-[10px] font-medium text-white/45">Account status</p>
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sun-400" aria-hidden="true" />
+                    Active
+                  </p>
+                </div>
+                <div className="sm:col-span-2">
+                  <p className="text-[10px] font-medium text-white/45">Email on file</p>
+                  <p className="mt-1 break-all text-[13px] font-semibold">{user.email}</p>
                 </div>
               </div>
-            ))}
+
+              <div className="mt-7 flex items-start gap-2.5 rounded-xl bg-white/[0.07] px-4 py-3">
+                <ShieldCheck size={15} className="mt-0.5 shrink-0 text-sun-300" />
+                <p className="text-[11px] leading-5 text-white/65">
+                  Your access token is short-lived. The refresh token is rotated on every use and
+                  kept in an httpOnly cookie, never in localStorage.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-8 border border-coral-500/25 bg-coral-500/5 p-5">
-            <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-coral-400">
-              Session security
-            </p>
-            <p className="mt-2 text-[12px] leading-6 text-ivory-300">
-              Your access token is short-lived. The refresh token is rotated on every use and
-              stored in an httpOnly cookie — not in localStorage.
-            </p>
-            <Link
-              to="/events"
-              className="mt-4 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.16em] text-coral-400 hover:text-coral-500"
-            >
-              Browse events
-              <ArrowUpRight size={12} />
-            </Link>
+          <div className="space-y-5">
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-semibold text-ink-500">Shortcuts</p>
+                  <p className="mt-1 font-display text-[20px] font-bold tracking-[-0.025em] text-ink-950">
+                    Where to next?
+                  </p>
+                </div>
+                <Sparkles size={18} className="text-ember-700" aria-hidden="true" />
+              </div>
+
+              <div className="mt-4 divide-y divide-line border-t border-line">
+                {shortcuts.map(({ icon: Icon, title, body, to }) => (
+                  <Link
+                    key={to}
+                    to={to}
+                    className="group flex items-center gap-3.5 py-3.5 transition-colors hover:text-ember-800"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ember-50 text-ember-800 transition-colors group-hover:bg-ember-900 group-hover:text-white">
+                      <Icon size={16} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] font-semibold text-ink-900 group-hover:text-ember-800">
+                        {title}
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-4 text-ink-500">{body}</span>
+                    </span>
+                    <ArrowUpRight
+                      size={15}
+                      className="shrink-0 text-ink-300 transition-colors group-hover:text-ember-800"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold text-ink-500">
+                <UserRound size={14} className="text-ember-700" />
+                Profile details
+              </p>
+              <dl className="mt-4 space-y-3 text-[12px]">
+                <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+                  <dt className="text-ink-500">Full name</dt>
+                  <dd className="text-right font-semibold text-ink-900">{user.name}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+                  <dt className="text-ink-500">Account type</dt>
+                  <dd className="text-right font-semibold text-ink-900">
+                    {roleLabels[user.role] ?? user.role}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-ink-500">Member since</dt>
+                  <dd className="text-right font-semibold text-ink-900">{memberSince}</dd>
+                </div>
+              </dl>
+              <p className="mt-4 text-[10px] leading-4 text-ink-400">
+                Need to change your name or email? Contact EventSync support from the address on
+                file so we can verify the request.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

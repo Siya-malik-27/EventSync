@@ -7,8 +7,25 @@
       name="description"
       content="EventSync — discover live events, hold your seats, and carry a verified digital ticket."
     />
-    <meta name="theme-color" content="#0B0A09" />
-    <title>EventSync — Live events, honestly booked</title>
+    <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12100d" media="(prefers-color-scheme: dark)" />
+    <title>EventSync — Find your next great night out</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('eventsync-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

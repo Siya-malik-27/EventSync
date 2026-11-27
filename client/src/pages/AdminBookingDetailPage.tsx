@@ -26,11 +26,11 @@ const moneyAttachedStatuses = new Set(['AUTHORIZED', 'CAPTURED', 'REFUND_REQUIRE
 
 function DetailSkeleton() {
   return (
-    <div className="animate-pulse space-y-8" aria-hidden="true">
-      <div className="h-24 border border-ink-950/10 bg-ink-950/5" />
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="h-96 border border-ink-950/10 bg-ink-950/5" />
-        <div className="h-64 border border-ink-950/10 bg-ink-950/5" />
+    <div className="animate-pulse space-y-5" aria-hidden="true">
+      <div className="h-24 rounded-2xl border border-line bg-surface-soft" />
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="h-96 rounded-2xl border border-line bg-surface-soft" />
+        <div className="h-64 rounded-2xl border border-line bg-surface-soft" />
       </div>
     </div>
   );
@@ -38,10 +38,37 @@ function DetailSkeleton() {
 
 function DetailRow({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-ink-950/10 py-2.5 last:border-0">
-      <dt className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/40">{label}</dt>
-      <dd className="min-w-0 break-words text-right text-[11px] text-ink-950/70">{value}</dd>
+    <div className="flex items-start justify-between gap-4 border-b border-line py-2.5 last:border-0">
+      <dt className="shrink-0 text-[10px] font-medium text-ink-400">{label}</dt>
+      <dd className="min-w-0 break-words text-right text-[11px] text-ink-700">{value}</dd>
     </div>
+  );
+}
+
+function SectionCard({
+  id,
+  title,
+  children,
+  aside,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+  aside?: ReactNode;
+}) {
+  return (
+    <section
+      aria-labelledby={id}
+      className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6"
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+        <h2 id={id} className="font-display text-[16px] font-bold tracking-[-0.02em] text-ink-950">
+          {title}
+        </h2>
+        {aside}
+      </div>
+      <div className="mt-3">{children}</div>
+    </section>
   );
 }
 
@@ -139,19 +166,17 @@ export function AdminBookingDetailPage() {
   if (notFound) {
     return (
       <AdminLayout
+        eyebrow="Booking detail"
         title="Booking not found."
         description="It may have been removed, or the reference no longer exists."
         actions={
-          <Link
-            to="/admin/bookings"
-            className={buttonStyles({ variant: 'paper', size: 'sm' })}
-          >
+          <Link to="/admin/bookings" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
             <ArrowLeft size={13} />
             All bookings
           </Link>
         }
       >
-        <p className="text-[13px] text-ink-950/55">
+        <p className="text-[12px] text-ink-500">
           Return to the booking list and search by reference or customer.
         </p>
       </AdminLayout>
@@ -165,6 +190,7 @@ export function AdminBookingDetailPage() {
 
   return (
     <AdminLayout
+      eyebrow="Booking detail"
       title={booking ? booking.reference : 'Reading the booking'}
       description={
         booking
@@ -178,7 +204,7 @@ export function AdminBookingDetailPage() {
             {payment ? <PaymentStatusBadge status={payment.status} /> : null}
             <Link
               to="/admin/bookings"
-              className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}
+              className={buttonStyles({ variant: 'secondary', size: 'sm' })}
             >
               <ArrowLeft size={12} />
               All bookings
@@ -188,7 +214,7 @@ export function AdminBookingDetailPage() {
       }
     >
       {notice ? (
-        <PaperNotice tone={notice.tone} className="mb-6">
+        <PaperNotice tone={notice.tone} className="mb-5">
           {notice.text}
         </PaperNotice>
       ) : null}
@@ -201,23 +227,17 @@ export function AdminBookingDetailPage() {
           <button
             type="button"
             onClick={() => setReloadKey((key) => key + 1)}
-            className="mt-3 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] underline decoration-coral-500 underline-offset-4"
+            className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold underline underline-offset-4"
           >
             <RefreshCw size={11} />
             Try again
           </button>
         </PaperNotice>
       ) : booking ? (
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div className="space-y-10">
-            <section aria-labelledby="booking-summary">
-              <h2
-                id="booking-summary"
-                className="border-b border-ink-950/15 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
-                Booking
-              </h2>
-              <dl className="mt-3 grid gap-x-8 sm:grid-cols-2">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="space-y-5">
+            <SectionCard id="booking-summary" title="Booking">
+              <dl className="grid gap-x-8 sm:grid-cols-2">
                 <DetailRow label="Reference" value={booking.reference} />
                 <DetailRow
                   label="Amount"
@@ -234,39 +254,35 @@ export function AdminBookingDetailPage() {
                   value={`${booking.seatCount} seats · ${booking.ticketCount} tickets · ${booking.ticketsRedeemed} redeemed`}
                 />
               </dl>
-            </section>
+            </SectionCard>
 
-            <section aria-labelledby="payment-summary">
-              <div className="flex items-end justify-between gap-3 border-b border-ink-950/15 pb-3">
-                <h2
-                  id="payment-summary"
-                  className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-                >
-                  Payment
-                </h2>
-                {payment &&
+            <SectionCard
+              id="payment-summary"
+              title="Payment"
+              aside={
+                payment &&
                 (payment.status === 'REFUND_REQUIRED' ||
                   payment.status === 'REFUNDED' ||
                   payment.reviewResolvedAt) ? (
                   <Link
                     to={`/admin/payment-reviews/${payment.id}`}
-                    className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/45 transition-colors hover:text-coral-600"
+                    className="inline-flex items-center gap-1 text-[10px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
                   >
                     Open payment review
                     <ArrowUpRight size={11} />
                   </Link>
-                ) : null}
-              </div>
-
+                ) : null
+              }
+            >
               {payment ? (
                 <>
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <div className="mb-3 flex flex-wrap items-center gap-2">
                     <PaymentStatusBadge status={payment.status} />
-                    <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/40">
+                    <span className="text-[10px] text-ink-400">
                       {payment.provider} · {payment.method ?? 'method unknown'}
                     </span>
                   </div>
-                  <dl className="mt-3 grid gap-x-8 sm:grid-cols-2">
+                  <dl className="grid gap-x-8 sm:grid-cols-2">
                     <DetailRow
                       label="Amount"
                       value={formatMoney(payment.amountMinor, payment.currency)}
@@ -309,52 +325,36 @@ export function AdminBookingDetailPage() {
                   </dl>
                 </>
               ) : (
-                <p className="mt-4 border border-dashed border-ink-950/20 px-4 py-6 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-950/45">
+                <p className="rounded-xl border border-dashed border-line-strong px-4 py-6 text-center text-[11px] text-ink-400">
                   No payment record exists for this booking.
                 </p>
               )}
-            </section>
+            </SectionCard>
 
-            <section aria-labelledby="booking-seats">
-              <h2
-                id="booking-seats"
-                className="border-b border-ink-950/15 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
-                Seats
-              </h2>
+            <SectionCard id="booking-seats" title="Seats">
               {booking.seats.length === 0 ? (
-                <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-950/40">
-                  No seats attached.
-                </p>
+                <p className="text-[11px] text-ink-400">No seats attached.</p>
               ) : (
-                <ul className="mt-3 divide-y divide-ink-950/10">
+                <ul className="divide-y divide-line">
                   {booking.seats.map((seat) => (
                     <li key={seat.id} className="flex items-center justify-between gap-4 py-2.5">
-                      <span className="text-[11px] text-ink-950/70">
+                      <span className="text-[11px] text-ink-700">
                         {seat.sectionName} · {seat.rowLabel}-{seat.seatNumber}
                       </span>
-                      <span className="font-mono text-[10px] text-ink-950/50">
+                      <span className="tabular text-[10px] text-ink-500">
                         {formatMoney(seat.priceMinor, seat.currency)}
                       </span>
                     </li>
                   ))}
                 </ul>
               )}
-            </section>
+            </SectionCard>
 
-            <section aria-labelledby="booking-tickets">
-              <h2
-                id="booking-tickets"
-                className="border-b border-ink-950/15 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
-                Tickets
-              </h2>
+            <SectionCard id="booking-tickets" title="Tickets">
               {booking.tickets.length === 0 ? (
-                <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-950/40">
-                  No tickets issued.
-                </p>
+                <p className="text-[11px] text-ink-400">No tickets issued.</p>
               ) : (
-                <ul className="mt-3 divide-y divide-ink-950/10">
+                <ul className="divide-y divide-line">
                   {booking.tickets.map((ticket) => (
                     <li
                       key={ticket.id}
@@ -362,12 +362,12 @@ export function AdminBookingDetailPage() {
                     >
                       <div className="flex items-center gap-3">
                         <TicketStatusBadge status={ticket.status} />
-                        <span className="text-[11px] text-ink-950/65">
+                        <span className="text-[11px] text-ink-700">
                           {ticket.seat.sectionName} · {ticket.seat.rowLabel}-
                           {ticket.seat.seatNumber}
                         </span>
                       </div>
-                      <div className="text-right font-mono text-[8px] uppercase tracking-[0.08em] text-ink-950/40">
+                      <div className="text-right text-[9px] text-ink-400">
                         <p>Issued {formatDateTime(ticket.issuedAt)}</p>
                         {ticket.redeemedAt ? (
                           <p className="mt-0.5">Redeemed {formatDateTime(ticket.redeemedAt)}</p>
@@ -377,59 +377,55 @@ export function AdminBookingDetailPage() {
                   ))}
                 </ul>
               )}
-            </section>
+            </SectionCard>
 
-            <section aria-labelledby="booking-audit">
-              <h2
-                id="booking-audit"
-                className="border-b border-ink-950/15 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
-                Audit trail
-              </h2>
-              <div className="mt-5">
-                <AuditTrail entries={booking.audit} />
-              </div>
-            </section>
+            <SectionCard id="booking-audit" title="Audit trail">
+              <AuditTrail entries={booking.audit} />
+            </SectionCard>
           </div>
 
-          <aside className="space-y-8">
-            <section className="border border-ink-950/15 bg-ivory-100 p-5" aria-labelledby="customer-card">
+          <aside className="space-y-4">
+            <section
+              className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
+              aria-labelledby="customer-card"
+            >
               <h2
                 id="customer-card"
-                className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45"
+                className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <Users size={12} />
+                <Users size={12} className="text-ember-700" />
                 Customer
               </h2>
-              <p className="mt-3 font-display text-2xl tracking-[-0.02em]">
+              <p className="mt-2 font-display text-[20px] font-bold tracking-[-0.03em] text-ink-950">
                 {booking.customer.name}
               </p>
-              <p className="mt-1 text-[11px] text-ink-950/55">{booking.customer.email}</p>
-              <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.08em] text-ink-950/35">
-                {booking.customer.id}
-              </p>
+              <p className="mt-1 text-[11px] text-ink-500">{booking.customer.email}</p>
+              <p className="mt-1 text-[9px] text-ink-400">{booking.customer.id}</p>
             </section>
 
-            <section className="border border-ink-950/15 bg-ivory-100 p-5" aria-labelledby="event-card">
+            <section
+              className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
+              aria-labelledby="event-card"
+            >
               <h2
                 id="event-card"
-                className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45"
+                className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <Ticket size={12} />
+                <Ticket size={12} className="text-ember-700" />
                 Event
               </h2>
-              <p className="mt-3 font-display text-2xl leading-tight tracking-[-0.02em]">
+              <p className="mt-2 font-display text-[20px] font-bold leading-tight tracking-[-0.03em] text-ink-950">
                 {booking.event.title}
               </p>
-              <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.08em] text-ink-950/45">
+              <p className="mt-1.5 text-[10px] text-ink-500">
                 {booking.event.city} · {formatDateTime(booking.event.startsAt)}
               </p>
-              <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.08em] text-ink-950/40">
+              <p className="mt-0.5 text-[10px] text-ink-400">
                 Organizer · {booking.event.organizerName}
               </p>
               <Link
                 to={`/events/${booking.event.id}`}
-                className="mt-4 inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/50 transition-colors hover:text-coral-600"
+                className="mt-3 inline-flex items-center gap-1 text-[10px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
               >
                 Public event page
                 <ArrowUpRight size={11} />
@@ -437,23 +433,20 @@ export function AdminBookingDetailPage() {
             </section>
 
             <section
-              className="border border-ink-950/15 bg-ivory-100 p-5"
+              className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
               aria-labelledby="booking-actions"
             >
               <h2
                 id="booking-actions"
-                className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45"
+                className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <CreditCard size={12} />
+                <CreditCard size={12} className="text-ember-700" />
                 Safe actions
               </h2>
 
               {canCancel ? (
-                <form onSubmit={(event) => void cancelBooking(event)} className="mt-4">
-                  <label
-                    htmlFor="cancel-reason"
-                    className="block font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/50"
-                  >
+                <form onSubmit={(event) => void cancelBooking(event)} className="mt-3">
+                  <label htmlFor="cancel-reason" className="field-label">
                     Cancellation reason
                   </label>
                   <input
@@ -462,24 +455,24 @@ export function AdminBookingDetailPage() {
                     onChange={(event) => setReason(event.target.value)}
                     maxLength={500}
                     placeholder="e.g. duplicate checkout"
-                    className="mt-2 w-full border-b border-ink-950/20 bg-transparent py-2 text-[12px] text-ink-950 outline-none placeholder:text-ink-950/30 focus:border-coral-500"
+                    className="field-input"
                   />
                   <button
                     type="submit"
                     disabled={busy}
-                    className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 border border-danger-400/60 bg-danger-400/10 px-4 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:bg-danger-400/20 disabled:opacity-40"
+                    className="mt-3 inline-flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-danger-500/30 bg-danger-100 px-4 text-[11px] font-semibold text-danger-600 transition-colors hover:bg-danger-500/10 disabled:opacity-40"
                   >
                     <AlertTriangle size={12} />
                     {busy ? 'Cancelling…' : 'Cancel pending booking'}
                   </button>
-                  <p className="mt-3 text-[10px] leading-5 text-ink-950/45">
+                  <p className="mt-2.5 text-[10px] leading-5 text-ink-400">
                     This releases the held seats. Money-bearing bookings must go through the
                     payment-review workflow instead.
                   </p>
                 </form>
               ) : (
-                <div className="mt-4 space-y-3">
-                  <p className="text-[11px] leading-5 text-ink-950/55">
+                <div className="mt-3 space-y-3">
+                  <p className="text-[11px] leading-5 text-ink-500">
                     {booking.status === 'PENDING_PAYMENT'
                       ? 'This pending booking has provider money attached. Use the payment-review workflow.'
                       : 'No cancellation action is available for this booking state.'}
@@ -489,7 +482,7 @@ export function AdminBookingDetailPage() {
                     <Link
                       to={`/admin/payment-reviews/${payment.id}`}
                       className={buttonStyles({
-                        variant: 'paperOutline',
+                        variant: 'secondary',
                         size: 'sm',
                         className: 'w-full',
                       })}

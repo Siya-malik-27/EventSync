@@ -63,11 +63,9 @@ export function AuditTrail({
 }) {
   if (entries.length === 0) {
     return (
-      <div className="border border-dashed border-ink-950/20 px-4 py-8 text-center">
-        <History size={16} className="mx-auto text-ink-950/30" aria-hidden="true" />
-        <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-950/45">
-          {emptyLabel}
-        </p>
+      <div className="rounded-xl border border-dashed border-line-strong px-4 py-8 text-center">
+        <History size={16} className="mx-auto text-ink-300" aria-hidden="true" />
+        <p className="mt-2 text-[11px] text-ink-400">{emptyLabel}</p>
       </div>
     );
   }
@@ -78,23 +76,20 @@ export function AuditTrail({
         const metadata = Object.entries(entry.metadata ?? {});
 
         return (
-          <li key={entry.id} className="relative border-l border-ink-950/15 pl-4">
+          <li key={entry.id} className="relative border-l border-line pl-4">
             <span
-              className="absolute -left-[4.5px] top-1.5 h-2 w-2 rounded-full bg-coral-500"
+              className="absolute -left-[4.5px] top-1.5 h-2 w-2 rounded-full bg-ember-700"
               aria-hidden="true"
             />
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-950">
+              <p className="text-[11px] font-semibold text-ink-900">
                 {actionLabels[entry.action] ?? entry.action}
               </p>
-              <time
-                dateTime={entry.createdAt}
-                className="font-mono text-[8px] uppercase tracking-[0.12em] text-ink-950/40"
-              >
+              <time dateTime={entry.createdAt} className="text-[10px] text-ink-400">
                 {formatDateTime(entry.createdAt)}
               </time>
             </div>
-            <p className="mt-1 text-[11px] leading-5 text-ink-950/55">
+            <p className="mt-1 text-[10px] leading-5 text-ink-500">
               {entry.actor ? (
                 <>
                   {entry.actor.name} · {entry.actor.email} · {entry.actor.role}
@@ -105,11 +100,11 @@ export function AuditTrail({
               {entry.entityType ? ` · ${entry.entityType}` : null}
             </p>
             {metadata.length > 0 ? (
-              <dl className="mt-2 grid gap-x-4 gap-y-1 text-[10px] leading-5 sm:grid-cols-2">
+              <dl className="mt-2 grid gap-x-4 gap-y-1 rounded-lg bg-surface-soft px-3 py-2 text-[10px] leading-5 sm:grid-cols-2">
                 {metadata.map(([key, value]) => (
                   <div key={key} className="flex min-w-0 gap-2">
-                    <dt className="shrink-0 text-ink-950/40">{humanizeKey(key)}:</dt>
-                    <dd className="min-w-0 break-words text-ink-950/65">{formatValue(value)}</dd>
+                    <dt className="shrink-0 text-ink-400">{humanizeKey(key)}:</dt>
+                    <dd className="min-w-0 break-words text-ink-600">{formatValue(value)}</dd>
                   </div>
                 ))}
               </dl>

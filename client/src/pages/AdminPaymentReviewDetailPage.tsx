@@ -39,11 +39,11 @@ const providerStatusLabels: Record<string, string> = {
 
 function DetailSkeleton() {
   return (
-    <div className="animate-pulse space-y-8" aria-hidden="true">
-      <div className="h-24 border border-ink-950/10 bg-ink-950/5" />
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="h-[28rem] border border-ink-950/10 bg-ink-950/5" />
-        <div className="h-80 border border-ink-950/10 bg-ink-950/5" />
+    <div className="animate-pulse space-y-5" aria-hidden="true">
+      <div className="h-24 rounded-2xl border border-line bg-surface-soft" />
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="h-[28rem] rounded-2xl border border-line bg-surface-soft" />
+        <div className="h-80 rounded-2xl border border-line bg-surface-soft" />
       </div>
     </div>
   );
@@ -51,9 +51,55 @@ function DetailSkeleton() {
 
 function DetailRow({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-ink-950/10 py-2.5 last:border-0">
-      <dt className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/40">{label}</dt>
-      <dd className="min-w-0 break-words text-right text-[11px] text-ink-950/70">{value}</dd>
+    <div className="flex items-start justify-between gap-4 border-b border-line py-2.5 last:border-0">
+      <dt className="shrink-0 text-[10px] font-medium text-ink-400">{label}</dt>
+      <dd className="min-w-0 break-words text-right text-[11px] text-ink-700">{value}</dd>
+    </div>
+  );
+}
+
+function SectionCard({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      aria-labelledby={id}
+      className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6"
+    >
+      <h2
+        id={id}
+        className="border-b border-line pb-3 font-display text-[16px] font-bold tracking-[-0.02em] text-ink-950"
+      >
+        {title}
+      </h2>
+      <div className="mt-3">{children}</div>
+    </section>
+  );
+}
+
+function StepCard({
+  step,
+  title,
+  description,
+  children,
+}: {
+  step: string;
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="rounded-xl border border-line bg-surface-soft/50 p-3.5">
+      <p className="text-[9px] font-semibold text-ink-400">{step}</p>
+      <p className="mt-0.5 text-[11px] font-semibold text-ink-800">{title}</p>
+      <p className="mt-1 text-[10px] leading-5 text-ink-500">{description}</p>
+      {children}
     </div>
   );
 }
@@ -200,19 +246,20 @@ export function AdminPaymentReviewDetailPage() {
   if (notFound) {
     return (
       <AdminLayout
+        eyebrow="Payment review"
         title="Payment review not found."
         description="The payment may not exist, or the identifier is incorrect."
         actions={
           <Link
             to="/admin/payment-reviews"
-            className={buttonStyles({ variant: 'paper', size: 'sm' })}
+            className={buttonStyles({ variant: 'secondary', size: 'sm' })}
           >
             <ArrowLeft size={13} />
             Review queue
           </Link>
         }
       >
-        <p className="text-[13px] text-ink-950/55">
+        <p className="text-[12px] text-ink-500">
           Return to the queue and open a review from there.
         </p>
       </AdminLayout>
@@ -226,6 +273,7 @@ export function AdminPaymentReviewDetailPage() {
 
   return (
     <AdminLayout
+      eyebrow="Payment review"
       title={review ? `Review ${review.booking.reference}` : 'Reading the review'}
       description={
         review
@@ -239,7 +287,7 @@ export function AdminPaymentReviewDetailPage() {
             <BookingStatusBadge status={review.booking.status} variant="paper" />
             <Link
               to="/admin/payment-reviews"
-              className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}
+              className={buttonStyles({ variant: 'secondary', size: 'sm' })}
             >
               <ArrowLeft size={12} />
               Queue
@@ -249,7 +297,7 @@ export function AdminPaymentReviewDetailPage() {
       }
     >
       {notice ? (
-        <PaperNotice tone={notice.tone} className="mb-6">
+        <PaperNotice tone={notice.tone} className="mb-5">
           {notice.text}
         </PaperNotice>
       ) : null}
@@ -262,15 +310,15 @@ export function AdminPaymentReviewDetailPage() {
           <button
             type="button"
             onClick={() => setReloadKey((key) => key + 1)}
-            className="mt-3 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] underline decoration-coral-500 underline-offset-4"
+            className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold underline underline-offset-4"
           >
             <RefreshCw size={11} />
             Try again
           </button>
         </PaperNotice>
       ) : review && payment ? (
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <div className="space-y-10">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="space-y-5">
             {open ? (
               <PaperNotice tone="warning">
                 <p className="font-semibold">Why this review exists</p>
@@ -295,25 +343,19 @@ export function AdminPaymentReviewDetailPage() {
               </PaperNotice>
             )}
 
-            <section aria-labelledby="review-payment">
-              <h2
-                id="review-payment"
-                className="border-b border-ink-950/15 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
-                Provider payment
-              </h2>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+            <SectionCard id="review-payment" title="Provider payment">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
                 <PaymentStatusBadge status={payment.status} />
-                <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/40">
+                <span className="text-[10px] text-ink-400">
                   {payment.provider} · {payment.method ?? 'method unknown'}
                 </span>
                 {providerStatus ? (
-                  <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-coral-600">
+                  <span className="rounded-full bg-ember-50 px-2 py-0.5 text-[9px] font-semibold text-ember-800">
                     Provider: {providerStatusLabels[providerStatus] ?? providerStatus}
                   </span>
                 ) : null}
               </div>
-              <dl className="mt-3 grid gap-x-8 sm:grid-cols-2">
+              <dl className="grid gap-x-8 sm:grid-cols-2">
                 <DetailRow
                   label="Amount"
                   value={formatMoney(payment.amountMinor, payment.currency)}
@@ -351,18 +393,15 @@ export function AdminPaymentReviewDetailPage() {
                       : 'Open'
                   }
                 />
-                <DetailRow label="Provider payment ID present" value={payment.providerPaymentId ? 'Yes' : 'No'} />
+                <DetailRow
+                  label="Provider payment ID present"
+                  value={payment.providerPaymentId ? 'Yes' : 'No'}
+                />
               </dl>
-            </section>
+            </SectionCard>
 
-            <section aria-labelledby="review-booking">
-              <h2
-                id="review-booking"
-                className="border-b border-ink-950/15 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
-                Frozen booking
-              </h2>
-              <dl className="mt-3 grid gap-x-8 sm:grid-cols-2">
+            <SectionCard id="review-booking" title="Frozen booking">
+              <dl className="grid gap-x-8 sm:grid-cols-2">
                 <DetailRow label="Reference" value={review.booking.reference} />
                 <DetailRow
                   label="Booking amount"
@@ -376,47 +415,41 @@ export function AdminPaymentReviewDetailPage() {
                   value={review.tickets.length === 0 ? 'None' : review.tickets.length}
                 />
               </dl>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <div className="border border-ink-950/15 bg-ivory-100 p-4">
-                  <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/40">
-                    Customer
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl bg-surface-soft p-3.5">
+                  <p className="text-[9px] font-semibold text-ink-400">Customer</p>
+                  <p className="mt-1.5 text-[12px] font-medium text-ink-800">
+                    {review.customer.name}
                   </p>
-                  <p className="mt-2 text-[12px] text-ink-950/75">{review.customer.name}</p>
-                  <p className="mt-0.5 text-[10px] text-ink-950/45">{review.customer.email}</p>
+                  <p className="mt-0.5 text-[10px] text-ink-400">{review.customer.email}</p>
                 </div>
-                <div className="border border-ink-950/15 bg-ivory-100 p-4">
-                  <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/40">
-                    Event
+                <div className="rounded-xl bg-surface-soft p-3.5">
+                  <p className="text-[9px] font-semibold text-ink-400">Event</p>
+                  <p className="mt-1.5 text-[12px] font-medium text-ink-800">
+                    {review.event.title}
                   </p>
-                  <p className="mt-2 text-[12px] text-ink-950/75">{review.event.title}</p>
-                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.06em] text-ink-950/45">
+                  <p className="mt-0.5 text-[9px] text-ink-400">
                     {review.event.organizerName} · {formatDateTime(review.event.startsAt)}
                   </p>
                 </div>
               </div>
-            </section>
+            </SectionCard>
 
-            <section aria-labelledby="review-seats">
-              <h2
-                id="review-seats"
-                className="border-b border-ink-950/15 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
-                Seats &amp; tickets
-              </h2>
+            <SectionCard id="review-seats" title="Seats & tickets">
               {review.seats.length === 0 && review.tickets.length === 0 ? (
-                <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-950/40">
+                <p className="text-[11px] text-ink-400">
                   No seats allocated and no tickets issued — expected for a frozen capture.
                 </p>
               ) : (
-                <div className="mt-3 space-y-4">
+                <div className="space-y-3">
                   {review.seats.length > 0 ? (
-                    <ul className="divide-y divide-ink-950/10">
+                    <ul className="divide-y divide-line">
                       {review.seats.map((seat) => (
                         <li key={seat.id} className="flex justify-between gap-4 py-2.5">
-                          <span className="text-[11px] text-ink-950/70">
+                          <span className="text-[11px] text-ink-700">
                             {seat.sectionName} · {seat.rowLabel}-{seat.seatNumber}
                           </span>
-                          <span className="font-mono text-[10px] text-ink-950/50">
+                          <span className="tabular text-[10px] text-ink-500">
                             {formatMoney(seat.priceMinor, seat.currency)}
                           </span>
                         </li>
@@ -424,17 +457,20 @@ export function AdminPaymentReviewDetailPage() {
                     </ul>
                   ) : null}
                   {review.tickets.length > 0 ? (
-                    <ul className="divide-y divide-ink-950/10">
+                    <ul className="divide-y divide-line">
                       {review.tickets.map((ticket) => (
-                        <li key={ticket.id} className="flex items-center justify-between gap-4 py-2.5">
+                        <li
+                          key={ticket.id}
+                          className="flex items-center justify-between gap-4 py-2.5"
+                        >
                           <div className="flex items-center gap-3">
                             <TicketStatusBadge status={ticket.status} />
-                            <span className="text-[11px] text-ink-950/65">
+                            <span className="text-[11px] text-ink-700">
                               {ticket.seat.sectionName} · {ticket.seat.rowLabel}-
                               {ticket.seat.seatNumber}
                             </span>
                           </div>
-                          <span className="font-mono text-[8px] uppercase tracking-[0.08em] text-ink-950/40">
+                          <span className="text-[9px] text-ink-400">
                             {formatDateTime(ticket.issuedAt)}
                           </span>
                         </li>
@@ -443,39 +479,31 @@ export function AdminPaymentReviewDetailPage() {
                   ) : null}
                 </div>
               )}
-            </section>
+            </SectionCard>
 
-            <section aria-labelledby="review-audit">
-              <h2
-                id="review-audit"
-                className="border-b border-ink-950/15 pb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ink-950/50"
-              >
-                Audit trail
-              </h2>
-              <div className="mt-5">
-                <AuditTrail entries={review.audit} />
-              </div>
-            </section>
+            <SectionCard id="review-audit" title="Audit trail">
+              <AuditTrail entries={review.audit} />
+            </SectionCard>
           </div>
 
-          <aside className="space-y-6">
+          <aside className="space-y-4">
             <section
-              className="border border-ink-950/15 bg-ivory-100 p-5"
+              className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
               aria-labelledby="review-actions"
             >
               <h2
                 id="review-actions"
-                className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45"
+                className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <ShieldCheck size={12} />
+                <ShieldCheck size={12} className="text-ember-700" />
                 Provider-verified actions
               </h2>
 
               {!open ? (
-                <div className="mt-4 space-y-3">
-                  <div className="flex items-start gap-3 border border-coral-500/40 bg-coral-500/10 px-3 py-3">
-                    <BadgeCheck size={15} className="mt-0.5 shrink-0 text-coral-600" />
-                    <p className="text-[11px] leading-5 text-ink-950/70">
+                <div className="mt-3 space-y-3">
+                  <div className="flex items-start gap-2.5 rounded-xl bg-success-100 px-3 py-3">
+                    <BadgeCheck size={15} className="mt-0.5 shrink-0 text-success-600" />
+                    <p className="text-[11px] leading-5 text-ink-700">
                       No open action. This review has a recorded resolution, so the payment and
                       booking cannot be changed here.
                     </p>
@@ -483,7 +511,7 @@ export function AdminPaymentReviewDetailPage() {
                   <Link
                     to="/admin/payment-reviews?state=RESOLVED"
                     className={buttonStyles({
-                      variant: 'paperOutline',
+                      variant: 'secondary',
                       size: 'sm',
                       className: 'w-full',
                     })}
@@ -493,43 +521,39 @@ export function AdminPaymentReviewDetailPage() {
                   </Link>
                 </div>
               ) : (
-                <div className="mt-4 space-y-5">
-                  <div className="border border-ink-950/15 px-3 py-3">
-                    <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/45">
-                      Step 1 · Recheck
-                    </p>
-                    <p className="mt-1.5 text-[10px] leading-5 text-ink-950/55">
-                      Fetch the payment from the provider. If it failed, the review closes without
-                      a refund. If captured, a refund is required.
-                    </p>
+                <div className="mt-3 space-y-3">
+                  <StepCard
+                    step="Step 1"
+                    title="Recheck provider payment"
+                    description="Fetch the payment from the provider. If it failed, the review closes without a refund. If captured, a refund is required."
+                  >
                     <button
                       type="button"
                       onClick={() => void runRecheck()}
                       disabled={busyAction !== null}
-                      className="mt-3 inline-flex h-9 w-full items-center justify-center gap-2 border border-ink-950/25 px-3 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:border-coral-500 hover:text-coral-600 disabled:opacity-40"
+                      className={buttonStyles({
+                        variant: 'secondary',
+                        size: 'sm',
+                        className: 'mt-2.5 w-full',
+                      })}
                     >
                       <RefreshCw size={12} />
-                      {busyAction === 'recheck' ? 'Checking provider…' : 'Recheck provider payment'}
+                      {busyAction === 'recheck' ? 'Checking provider…' : 'Recheck payment'}
                     </button>
-                  </div>
+                  </StepCard>
 
-                  <div className="border border-ink-950/15 px-3 py-3">
-                    <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/45">
-                      Step 2 · Refund
-                    </p>
-                    <p className="mt-1.5 text-[10px] leading-5 text-ink-950/55">
-                      Creates a provider refund for the captured amount. This does not close the
-                      review.
-                    </p>
+                  <StepCard
+                    step="Step 2"
+                    title="Initiate provider refund"
+                    description="Creates a provider refund for the captured amount. This does not close the review."
+                  >
                     {payment.refundProviderId ? (
-                      <div className="mt-3 border border-dashed border-ink-950/20 px-3 py-2">
-                        <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-ink-950/40">
-                          Refund exists
-                        </p>
-                        <p className="mt-1 break-all font-mono text-[9px] text-ink-950/65">
+                      <div className="mt-2.5 rounded-lg border border-dashed border-line-strong bg-surface px-3 py-2">
+                        <p className="text-[9px] font-semibold text-ink-400">Refund exists</p>
+                        <p className="mt-1 break-all text-[10px] text-ink-700">
                           {payment.refundProviderId}
                         </p>
-                        <p className="mt-1 font-mono text-[9px] text-ink-950/50">
+                        <p className="mt-1 text-[10px] text-ink-500">
                           {payment.refundAmountMinor !== null
                             ? formatMoney(payment.refundAmountMinor, payment.currency)
                             : 'Amount pending'}
@@ -540,42 +564,46 @@ export function AdminPaymentReviewDetailPage() {
                         type="button"
                         onClick={() => void runRefund()}
                         disabled={busyAction !== null || !payment.providerPaymentId}
-                        className="mt-3 inline-flex h-9 w-full items-center justify-center gap-2 border border-coral-500 bg-coral-500/10 px-3 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-coral-600 transition-colors hover:bg-coral-500/20 disabled:cursor-not-allowed disabled:opacity-40"
+                        className={buttonStyles({
+                          variant: 'secondary',
+                          size: 'sm',
+                          className: 'mt-2.5 w-full',
+                        })}
                       >
                         <RotateCcw size={12} />
-                        {busyAction === 'refund' ? 'Creating refund…' : 'Initiate provider refund'}
+                        {busyAction === 'refund' ? 'Creating refund…' : 'Initiate refund'}
                       </button>
                     )}
                     {!payment.providerPaymentId ? (
-                      <p className="mt-2 font-mono text-[8px] leading-4 text-coral-600">
+                      <p className="mt-2 text-[9px] leading-4 text-danger-500">
                         No provider payment ID recorded. Reconcile it in the provider dashboard
                         before refunding.
                       </p>
                     ) : null}
-                  </div>
+                  </StepCard>
 
-                  <div className="border border-ink-950/15 px-3 py-3">
-                    <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/45">
-                      Step 3 · Verify
-                    </p>
-                    <p className="mt-1.5 text-[10px] leading-5 text-ink-950/55">
-                      Fetch the refund from the provider. Only a processed refund with the same
-                      payment, amount, and currency closes the review and cancels the booking.
-                    </p>
+                  <StepCard
+                    step="Step 3"
+                    title="Verify refund with provider"
+                    description="Only a processed refund with the same payment, amount, and currency closes the review and cancels the booking."
+                  >
                     <button
                       type="button"
                       onClick={() => void runVerify()}
                       disabled={busyAction !== null || !payment.refundProviderId}
-                      className="mt-3 inline-flex h-9 w-full items-center justify-center gap-2 border border-ink-950 bg-ink-950 px-3 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-ivory-100 transition-colors hover:bg-ink-800 disabled:cursor-not-allowed disabled:opacity-40"
+                      className={buttonStyles({
+                        size: 'sm',
+                        className: 'mt-2.5 w-full',
+                      })}
                     >
                       <ShieldCheck size={12} />
-                      {busyAction === 'verify' ? 'Verifying refund…' : 'Verify refund with provider'}
+                      {busyAction === 'verify' ? 'Verifying refund…' : 'Verify refund'}
                     </button>
-                  </div>
+                  </StepCard>
 
-                  <div className="flex items-start gap-3 border border-amber-500/50 bg-amber-500/10 px-3 py-3">
-                    <ShieldAlert size={15} className="mt-0.5 shrink-0 text-ink-950/60" />
-                    <p className="text-[10px] leading-5 text-ink-950/60">
+                  <div className="flex items-start gap-2.5 rounded-xl bg-amber-100 px-3 py-3">
+                    <ShieldAlert size={15} className="mt-0.5 shrink-0 text-amber-600" />
+                    <p className="text-[10px] leading-5 text-ink-600">
                       There is no manual “mark refunded” path. If the provider is unreachable, the
                       review stays open — that is safer than losing money silently.
                     </p>
@@ -585,27 +613,27 @@ export function AdminPaymentReviewDetailPage() {
             </section>
 
             <section
-              className="border border-ink-950/15 bg-ivory-100 p-5"
+              className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
               aria-labelledby="review-links"
             >
               <h2
                 id="review-links"
-                className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45"
+                className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <CreditCard size={12} />
+                <CreditCard size={12} className="text-ember-700" />
                 Related records
               </h2>
-              <div className="mt-4 space-y-2">
+              <div className="mt-2 space-y-1">
                 <Link
                   to={`/admin/bookings/${review.booking.id}`}
-                  className="flex items-center justify-between gap-2 border-b border-ink-950/10 py-2 font-mono text-[8px] uppercase tracking-[0.12em] text-ink-950/55 transition-colors hover:text-coral-600"
+                  className="flex items-center justify-between gap-2 border-b border-line py-2.5 text-[10px] font-medium text-ink-600 transition-colors hover:text-ember-800"
                 >
                   Booking {review.booking.reference}
                   <ArrowUpRight size={11} />
                 </Link>
                 <Link
                   to={`/events/${review.event.id}`}
-                  className="flex items-center justify-between gap-2 border-b border-ink-950/10 py-2 font-mono text-[8px] uppercase tracking-[0.12em] text-ink-950/55 transition-colors hover:text-coral-600"
+                  className="flex items-center justify-between gap-2 py-2.5 text-[10px] font-medium text-ink-600 transition-colors hover:text-ember-800"
                 >
                   Event page
                   <ArrowUpRight size={11} />

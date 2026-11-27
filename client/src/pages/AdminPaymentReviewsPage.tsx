@@ -83,28 +83,26 @@ export function AdminPaymentReviewsPage() {
 
   return (
     <AdminLayout
-      title={
-        <>
-          Refunds close
-          <br />
-          <span className="italic text-coral-600">only when verified.</span>
-        </>
-      }
+      eyebrow="Payment reviews"
+      title="Refunds close only when verified."
       description="A payment enters review when the provider captured money that could not be safely confirmed. Recheck the provider, initiate a refund only if captured, then verify the provider refund before closing."
       actions={
-        <Link to="/admin/bookings" className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}>
+        <Link to="/admin/bookings" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
           Booking ledger
           <ArrowUpRight size={12} />
         </Link>
       }
     >
-      <PaperNotice tone="info" className="mb-6">
+      <PaperNotice tone="info" className="mb-5">
         There is intentionally no “mark refunded” button. Every closure is based on a fresh
         provider response and is written to the audit trail.
       </PaperNotice>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-950/15 pb-3">
-        <div className="flex flex-wrap gap-1" aria-label="Filter payment reviews">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div
+          className="inline-flex gap-1 rounded-xl border border-line bg-surface p-1"
+          aria-label="Filter payment reviews"
+        >
           {stateTabs.map((tab) => (
             <button
               key={tab.value}
@@ -112,135 +110,143 @@ export function AdminPaymentReviewsPage() {
               aria-pressed={state === tab.value}
               onClick={() => chooseState(tab.value)}
               className={cn(
-                'h-9 border px-4 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500',
+                'h-8 rounded-lg px-3.5 text-[11px] font-semibold transition-colors',
                 state === tab.value
-                  ? 'border-ink-950 bg-ink-950 text-ivory-100'
-                  : 'border-ink-950/20 text-ink-950/55 hover:border-coral-500 hover:text-coral-600',
+                  ? 'bg-ember-900 text-white'
+                  : 'text-ink-500 hover:bg-surface-soft hover:text-ink-900',
               )}
             >
               {tab.label}
             </button>
           ))}
         </div>
-        <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/35">
+        <p className="text-[10px] text-ink-400">
           Showing {rangeStart}–{rangeEnd} of {total}
         </p>
       </div>
 
       {error ? (
-        <PaperNotice tone="error" className="mt-6">
+        <PaperNotice tone="error" className="mt-4">
           <p>{error}</p>
           <button
             type="button"
             onClick={() => setReloadKey((key) => key + 1)}
-            className="mt-3 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] underline decoration-coral-500 underline-offset-4"
+            className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold underline underline-offset-4"
           >
             <RefreshCw size={11} />
             Try again
           </button>
         </PaperNotice>
       ) : loading ? (
-        <div className="mt-5 space-y-2" aria-hidden="true">
+        <div className="mt-4 space-y-2" aria-hidden="true">
           {[0, 1, 2, 3].map((row) => (
-            <div key={row} className="h-24 animate-pulse bg-ink-950/5" />
+            <div key={row} className="h-24 animate-pulse rounded-xl border border-line bg-surface-soft" />
           ))}
         </div>
       ) : reviews.length === 0 ? (
-        <div className="mt-6 border border-dashed border-ink-950/20 px-6 py-14 text-center">
+        <div className="mt-4 rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-14 text-center">
           {state === 'OPEN' ? (
             <>
-              <CheckCircle2 size={22} className="mx-auto text-coral-500" />
-              <p className="mt-3 font-display text-3xl tracking-[-0.03em]">Queue is clear.</p>
-              <p className="mt-3 text-[13px] text-ink-950/55">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-success-100 text-success-600">
+                <CheckCircle2 size={22} />
+              </span>
+              <p className="mt-3 font-display text-[24px] font-bold tracking-[-0.03em] text-ink-950">
+                Queue is clear.
+              </p>
+              <p className="mt-2 text-[12px] text-ink-500">
                 No captured payment is waiting for a provider-verified resolution.
               </p>
             </>
           ) : (
             <>
-              <ShieldAlert size={22} className="mx-auto text-ink-950/30" />
-              <p className="mt-3 font-display text-3xl tracking-[-0.03em]">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface-soft text-ink-400">
+                <ShieldAlert size={22} />
+              </span>
+              <p className="mt-3 font-display text-[24px] font-bold tracking-[-0.03em] text-ink-950">
                 No reviews in this view.
               </p>
-              <p className="mt-3 text-[13px] text-ink-950/55">
+              <p className="mt-2 text-[12px] text-ink-500">
                 Switch the filter to see the other review states.
               </p>
             </>
           )}
         </div>
       ) : (
-        <div className="mt-5 divide-y divide-ink-950/10">
-          {reviews.map((review) => {
-            const open = !review.payment.reviewResolvedAt;
+        <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)]">
+          <div className="divide-y divide-line">
+            {reviews.map((review) => {
+              const open = !review.payment.reviewResolvedAt;
 
-            return (
-              <article
-                key={review.payment.id}
-                className={cn(
-                  'grid gap-4 py-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-center',
-                  open ? '' : 'opacity-80',
-                )}
-              >
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <PaymentStatusBadge status={review.payment.status} />
-                    <BookingStatusBadge status={review.booking.status} variant="paper" />
-                  </div>
-                  <p className="mt-2 font-display text-2xl leading-none tracking-[-0.02em]">
-                    {formatMoney(review.payment.amountMinor, review.payment.currency)}
-                  </p>
-                  <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-ink-950/40">
-                    {review.booking.reference} · {review.booking.seatCount}{' '}
-                    {review.booking.seatCount === 1 ? 'seat' : 'seats'} ·{' '}
-                    {formatDateTime(review.booking.createdAt)}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-[11px] text-ink-950/70">{review.customer.name}</p>
-                  <p className="mt-0.5 text-[10px] text-ink-950/40">{review.customer.email}</p>
-                </div>
-
-                <div>
-                  <p className="max-w-60 truncate text-[11px] text-ink-950/70">
-                    {review.event.title}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-ink-950/40">
-                    {review.event.organizerName} · {formatDateTime(review.event.startsAt)}
-                  </p>
-                  {review.payment.reviewResolvedAt ? (
-                    <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.08em] text-ink-950/35">
-                      Resolved {formatDateTime(review.payment.reviewResolvedAt)}
-                    </p>
-                  ) : null}
-                </div>
-
-                <Link
-                  to={`/admin/payment-reviews/${review.payment.id}`}
-                  className={buttonStyles({
-                    variant: open ? 'paper' : 'paperOutline',
-                    size: 'sm',
-                  })}
-                  aria-label={`Open payment review for booking ${review.booking.reference}`}
+              return (
+                <article
+                  key={review.payment.id}
+                  className={cn(
+                    'grid gap-4 px-5 py-4 transition-colors hover:bg-surface-soft/40 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-center',
+                    open ? '' : 'opacity-75',
+                  )}
                 >
-                  {open ? 'Resolve' : 'View'}
-                  <ArrowUpRight size={12} />
-                </Link>
-              </article>
-            );
-          })}
+                  <div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <PaymentStatusBadge status={review.payment.status} />
+                      <BookingStatusBadge status={review.booking.status} variant="paper" />
+                    </div>
+                    <p className="tabular mt-2 font-display text-[20px] font-extrabold leading-none tracking-[-0.03em] text-ink-950">
+                      {formatMoney(review.payment.amountMinor, review.payment.currency)}
+                    </p>
+                    <p className="mt-1.5 text-[9px] text-ink-400">
+                      {review.booking.reference} · {review.booking.seatCount}{' '}
+                      {review.booking.seatCount === 1 ? 'seat' : 'seats'} ·{' '}
+                      {formatDateTime(review.booking.createdAt)}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-medium text-ink-800">{review.customer.name}</p>
+                    <p className="mt-0.5 text-[10px] text-ink-400">{review.customer.email}</p>
+                  </div>
+
+                  <div>
+                    <p className="max-w-60 truncate text-[11px] text-ink-700">
+                      {review.event.title}
+                    </p>
+                    <p className="mt-0.5 text-[9px] text-ink-400">
+                      {review.event.organizerName} · {formatDateTime(review.event.startsAt)}
+                    </p>
+                    {review.payment.reviewResolvedAt ? (
+                      <p className="mt-1 text-[9px] text-ink-400">
+                        Resolved {formatDateTime(review.payment.reviewResolvedAt)}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <Link
+                    to={`/admin/payment-reviews/${review.payment.id}`}
+                    className={buttonStyles({
+                      variant: open ? 'primary' : 'secondary',
+                      size: 'sm',
+                    })}
+                    aria-label={`Open payment review for booking ${review.booking.reference}`}
+                  >
+                    {open ? 'Resolve' : 'View'}
+                    <ArrowUpRight size={12} />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
         </div>
       )}
 
-      <div className="mt-6 flex items-center justify-between gap-3 border-t border-ink-950/15 pt-4">
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
         <button
           type="button"
           onClick={() => setOffset((current) => Math.max(0, current - PAGE_SIZE))}
           disabled={offset === 0 || loading}
-          className="h-9 border border-ink-950/25 px-4 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:border-coral-500 hover:text-coral-600 disabled:cursor-not-allowed disabled:opacity-35"
+          className={buttonStyles({ variant: 'secondary', size: 'sm' })}
         >
           Previous
         </button>
-        <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/35">
+        <p className="text-[10px] text-ink-400">
           Page {Math.floor(offset / PAGE_SIZE) + 1} of{' '}
           {Math.max(1, Math.ceil(total / PAGE_SIZE))}
         </p>
@@ -248,7 +254,7 @@ export function AdminPaymentReviewsPage() {
           type="button"
           onClick={() => setOffset((current) => current + PAGE_SIZE)}
           disabled={offset + PAGE_SIZE >= total || loading}
-          className="h-9 border border-ink-950/25 px-4 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:border-coral-500 hover:text-coral-600 disabled:cursor-not-allowed disabled:opacity-35"
+          className={buttonStyles({ variant: 'secondary', size: 'sm' })}
         >
           Next
         </button>

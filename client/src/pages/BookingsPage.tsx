@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -8,21 +8,38 @@ import {
   RefreshCw,
   Ticket,
 } from 'lucide-react';
-import type { BookingSummary } from '@eventsync/shared';
+import type { BookingStatus, BookingSummary } from '@eventsync/shared';
 import { buttonStyles } from '../components/ui/button-styles';
 import { BookingStatusBadge } from '../features/bookings/BookingStatusBadge';
+import { bookingStatusLabels } from '../features/bookings/booking-format';
 import { listMyBookings } from '../features/bookings/booking-api';
-import { formatEventDateLong, formatMoney } from '../features/events/event-format';
+import { formatEventDateLong, formatEventDay, formatMoney } from '../features/events/event-format';
 import { ApiError } from '../lib/api';
 import { cn } from '../lib/cn';
 
+type FilterKey = 'all' | BookingStatus | 'ended';
+
+const filters: { key: FilterKey; label: string }[] = [
+  { key: 'all', label: 'All bookings' },
+  { key: 'CONFIRMED', label: bookingStatusLabels.CONFIRMED },
+  { key: 'PENDING_PAYMENT', label: bookingStatusLabels.PENDING_PAYMENT },
+  { key: 'PAYMENT_REVIEW', label: bookingStatusLabels.PAYMENT_REVIEW },
+  { key: 'ended', label: 'Ended' },
+];
+
+function matchesFilter(booking: BookingSummary, filter: FilterKey): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'ended') return booking.status === 'EXPIRED' || booking.status === 'CANCELLED';
+  return booking.status === filter;
+}
+
 function BookingSkeleton() {
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" aria-hidden="true">
       {[0, 1, 2].map((row) => (
         <div
           key={row}
-          className="h-40 animate-pulse border border-ivory-100/10 bg-ink-900/50"
+          className="h-[190px] animate-pulse rounded-2xl border border-line bg-surface-soft"
         />
       ))}
     </div>
@@ -31,14 +48,14 @@ function BookingSkeleton() {
 
 function bookingAction(booking: BookingSummary) {
   if (booking.status === 'PENDING_PAYMENT') {
-    return { label: 'Complete payment', to: `/checkout/${booking.id}` };
+    return { label: 'Complete payment', to: `/checkout/${booking.id}`, icon: CreditCard };
   }
 
   if (booking.status === 'CONFIRMED') {
-    return { label: 'View tickets', to: `/bookings/${booking.id}` };
+    return { label: 'View tickets', to: `/bookings/${booking.id}`, icon: Ticket };
   }
 
-  return { label: 'View booking', to: `/bookings/${booking.id}` };
+  return { label: 'View booking', to: `/bookings/${booking.id}`, icon: ArrowUpRight };
 }
 
 export function BookingsPage() {
@@ -46,6 +63,7 @@ export function BookingsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [filter, setFilter] = useState<FilterKey>('all');
 
   useEffect(() => {
     let active = true;
@@ -74,169 +92,273 @@ export function BookingsPage() {
     };
   }, [reloadKey]);
 
+  const counts = useMemo(() => {
+    const next = new Map<FilterKey, number>();
+    for (const item of filters) {
+      next.set(item.key, bookings.filter((booking) => matchesFilter(booking, item.key)).length);
+    }
+    return next;
+  }, [bookings]);
+
+  const visibleBookings = useMemo(
+    () => bookings.filter((booking) => matchesFilter(booking, filter)),
+    [bookings, filter],
+  );
+
   return (
-    <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
-      <div className="flex flex-col gap-6 border-b border-ivory-100/10 pb-8 md:flex-row md:items-end md:justify-between">
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="eyebrow">Your bookings</p>
-            <span className="border border-coral-500/40 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-coral-400">
-              M4 · Live
-            </span>
+    <div className="bg-canvas">
+      <section className="border-b border-line bg-surface">
+        <div className="mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-14">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow">Your bookings</p>
+              <h1 className="mt-2 font-display text-[38px] font-extrabold leading-[1] tracking-[-0.05em] text-ink-950 sm:text-[54px]">
+                Every seat you own.
+              </h1>
+              <p className="mt-3 max-w-xl text-[13px] leading-6 text-ink-600">
+                Payment is verified on the server before any ticket is issued. Confirmed passes
+                carry a signed QR code that redeems once at the door.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setReloadKey((key) => key + 1)}
+                className={buttonStyles({ variant: 'secondary', size: 'sm' })}
+              >
+                <RefreshCw size={13} />
+                Refresh
+              </button>
+              <Link to="/events" className={buttonStyles({ size: 'sm' })}>
+                Find another event
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
           </div>
-          <h1 className="mt-4 font-display text-[clamp(3rem,6vw,5.5rem)] leading-[0.92] tracking-[-0.045em] text-ivory-100">
-            The stubs
-            <br />
-            <span className="italic text-coral-500">you own.</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-[13px] leading-6 text-ivory-400">
-            Payment is verified on the server before any ticket is issued. Confirmed tickets carry
-            a signed QR code that can only be redeemed once at the door.
-          </p>
-        </div>
 
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() => setReloadKey((key) => key + 1)}
-            className={buttonStyles({ variant: 'secondary', size: 'sm' })}
-          >
-            <RefreshCw size={13} />
-            Refresh
-          </button>
-          <Link to="/events" className={buttonStyles({ size: 'sm' })}>
-            Find another room
-            <ArrowUpRight size={13} />
-          </Link>
+          {!loading && !error && bookings.length > 0 ? (
+            <div
+              className="mt-7 flex flex-wrap gap-2 border-t border-line pt-5"
+              role="tablist"
+              aria-label="Filter bookings by status"
+            >
+              {filters.map((item) => {
+                const isActive = filter === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setFilter(item.key)}
+                    className={cn(
+                      'shrink-0 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors',
+                      isActive
+                        ? 'border-ember-900 bg-ember-900 text-white'
+                        : 'border-line bg-surface text-ink-600 hover:border-ember-800 hover:text-ember-800',
+                    )}
+                  >
+                    {item.label}
+                    <span
+                      className={cn(
+                        'ml-1.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold',
+                        isActive ? 'bg-white/15 text-white' : 'bg-surface-soft text-ink-500',
+                      )}
+                    >
+                      {counts.get(item.key) ?? 0}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
         </div>
-      </div>
+      </section>
 
-      <div className="mt-10">
+      <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         {loading ? (
           <BookingSkeleton />
         ) : error ? (
           <div
             role="alert"
-            className="border border-danger-400/40 bg-danger-400/5 px-5 py-6 text-danger-400"
+            className="rounded-2xl border border-danger-500/25 bg-danger-100 p-6"
           >
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em]">Could not load</p>
-            <p className="mt-2 text-[13px] leading-6">{error}</p>
+            <p className="text-[10px] font-semibold text-danger-600">Could not load bookings</p>
+            <p className="mt-2 text-[13px] leading-6 text-danger-600">{error}</p>
+            <button
+              type="button"
+              onClick={() => setReloadKey((key) => key + 1)}
+              className={buttonStyles({ variant: 'secondary', size: 'sm', className: 'mt-4' })}
+            >
+              <RefreshCw size={14} />
+              Try again
+            </button>
           </div>
         ) : bookings.length === 0 ? (
-          <div className="border border-dashed border-ivory-100/20 px-6 py-16 text-center">
-            <Ticket size={28} className="mx-auto text-coral-500" />
-            <h2 className="mt-4 font-display text-3xl tracking-[-0.03em] text-ivory-100">
+          <div className="rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-16 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+              <Ticket size={22} />
+            </div>
+            <h2 className="mt-4 font-display text-[26px] font-bold tracking-[-0.03em] text-ink-950">
               No bookings yet.
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-ivory-400">
+            <p className="mx-auto mt-2 max-w-md text-[12px] leading-6 text-ink-500">
               Choose a published event, pick your seats, and hold them while you pay. Confirmed
-              tickets will appear here.
+              tickets appear here the moment payment is verified.
             </p>
-            <Link to="/events" className={cn(buttonStyles({ size: 'md' }), 'mt-7 inline-flex')}>
+            <Link to="/events" className={buttonStyles({ size: 'md', className: 'mt-6' })}>
               Browse events
               <ArrowUpRight size={14} />
             </Link>
           </div>
+        ) : visibleBookings.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-14 text-center">
+            <p className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink-950">
+              Nothing in this view.
+            </p>
+            <p className="mx-auto mt-2 max-w-sm text-[12px] leading-6 text-ink-500">
+              You have {bookings.length} {bookings.length === 1 ? 'booking' : 'bookings'} in total,
+              but none match this status.
+            </p>
+            <button
+              type="button"
+              onClick={() => setFilter('all')}
+              className={buttonStyles({ variant: 'secondary', size: 'sm', className: 'mt-5' })}
+            >
+              Show all bookings
+            </button>
+          </div>
         ) : (
           <div className="space-y-4">
-            {bookings.map((booking) => {
+            {visibleBookings.map((booking) => {
               const action = bookingAction(booking);
+              const ActionIcon = action.icon;
+              const day = formatEventDay(booking.event.startsAt, booking.event.timezone);
+              const seats = booking.seats
+                .slice(0, 3)
+                .map((seat) => `${seat.rowLabel}-${seat.seatNumber}`)
+                .join(', ');
+              const moreSeats = booking.seats.length > 3;
 
               return (
                 <article
                   key={booking.id}
-                  className="group grid gap-0 border border-ivory-100/10 bg-ink-900/40 transition-colors hover:border-coral-500/30 lg:grid-cols-[190px_minmax(0,1fr)_220px]"
+                  className="group overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] transition-colors hover:border-line-strong"
                 >
-                  <div className="relative hidden min-h-[176px] overflow-hidden border-r border-ivory-100/10 lg:block">
-                    {booking.event.imageUrl ? (
-                      <img
-                        src={booking.event.imageUrl}
-                        alt=""
-                        className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="h-full w-full bg-[radial-gradient(circle_at_25%_20%,rgba(255,90,54,0.4),transparent_60%)]" />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent" />
-                    <p className="absolute bottom-4 left-4 font-mono text-[8px] uppercase tracking-[0.18em] text-ivory-200">
-                      {booking.reference}
-                    </p>
-                  </div>
-
-                  <div className="px-5 py-5 sm:px-6">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ivory-400 lg:hidden">
-                          {booking.reference}
-                        </p>
-                        <h2 className="mt-1 truncate font-display text-2xl leading-none tracking-[-0.03em] text-ivory-100 sm:text-3xl">
-                          {booking.event.title}
-                        </h2>
-                      </div>
-                      <BookingStatusBadge status={booking.status} />
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9px] uppercase tracking-[0.1em] text-ivory-400">
-                      <span className="inline-flex items-center gap-1.5">
-                        <CalendarDays size={12} className="text-coral-500" />
-                        {formatEventDateLong(booking.event.startsAt, booking.event.timezone)}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin size={12} className="text-coral-500" />
-                        {booking.event.venueName}, {booking.event.city}
-                      </span>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-ivory-100/10 pt-3 text-[11px] text-ivory-300">
-                      <span>
-                        {booking.seatCount} {booking.seatCount === 1 ? 'seat' : 'seats'}
-                        {booking.seats.length > 0
-                          ? ` · ${booking.seats
-                              .slice(0, 3)
-                              .map((seat) => `${seat.rowLabel}-${seat.seatNumber}`)
-                              .join(', ')}${booking.seats.length > 3 ? '…' : ''}`
-                          : ''}
-                      </span>
-                      <span className="text-ivory-400">
-                        {booking.ticketCount > 0
-                          ? `${booking.ticketCount} QR ${booking.ticketCount === 1 ? 'ticket' : 'tickets'} issued`
-                          : 'No tickets issued yet'}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row items-center justify-between gap-4 border-t border-ivory-100/10 px-5 py-4 lg:flex-col lg:items-end lg:justify-center lg:border-l lg:border-t-0 lg:px-6">
-                    <div className="text-right">
-                      <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ivory-400">
-                        Total
-                      </p>
-                      <p className="mt-1 font-display text-3xl leading-none tracking-[-0.03em] text-ivory-100">
-                        {formatMoney(booking.amountMinor, booking.currency)}
-                      </p>
-                    </div>
+                  <div className="grid lg:grid-cols-[220px_minmax(0,1fr)_230px]">
                     <Link
-                      to={action.to}
-                      className={buttonStyles({
-                        variant: booking.status === 'PENDING_PAYMENT' ? 'primary' : 'secondary',
-                        size: 'sm',
-                      })}
+                      to={`/bookings/${booking.id}`}
+                      className="relative block h-40 overflow-hidden bg-surface-soft sm:h-44 lg:h-auto"
+                      aria-label={`Open booking for ${booking.event.title}`}
                     >
-                      {booking.status === 'PENDING_PAYMENT' ? <CreditCard size={13} /> : null}
-                      {action.label}
-                      <ArrowUpRight size={13} />
+                      {booking.event.imageUrl ? (
+                        <img
+                          src={booking.event.imageUrl}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-ember-900 text-white/50">
+                          <Ticket size={28} />
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-linear-to-t from-black/55 via-black/5 to-transparent" />
+                      <div className="absolute bottom-3 left-3 flex flex-col items-center rounded-xl bg-surface px-2.5 py-2 text-center shadow-sm">
+                        <span className="tabular text-[16px] font-bold leading-none text-ink-950">
+                          {day.day}
+                        </span>
+                        <span className="mt-0.5 text-[9px] font-bold tracking-[0.08em] text-ink-500">
+                          {day.month}
+                        </span>
+                      </div>
                     </Link>
+
+                    <div className="min-w-0 px-5 py-5 sm:px-6">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-medium text-ink-400">{booking.reference}</p>
+                          <h2 className="mt-1.5 truncate font-display text-[22px] font-extrabold leading-tight tracking-[-0.03em] text-ink-950 sm:text-[26px]">
+                            <Link
+                              to={`/bookings/${booking.id}`}
+                              className="transition-colors hover:text-ember-800"
+                            >
+                              {booking.event.title}
+                            </Link>
+                          </h2>
+                        </div>
+                        <BookingStatusBadge status={booking.status} />
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ink-500">
+                        <span className="inline-flex items-center gap-1.5">
+                          <CalendarDays size={12} className="text-ember-700" />
+                          {formatEventDateLong(booking.event.startsAt, booking.event.timezone)}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin size={12} className="text-ember-700" />
+                          {booking.event.venueName}, {booking.event.city}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-3.5 text-[11px]">
+                        <span className="font-medium text-ink-700">
+                          {booking.seatCount} {booking.seatCount === 1 ? 'seat' : 'seats'}
+                          {seats ? (
+                            <span className="font-normal text-ink-500">
+                              {' '}
+                              · {seats}
+                              {moreSeats ? '…' : ''}
+                            </span>
+                          ) : null}
+                        </span>
+                        <span
+                          className={cn(
+                            'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium',
+                            booking.ticketCount > 0
+                              ? 'bg-success-100 text-success-700'
+                              : 'bg-surface-soft text-ink-500',
+                          )}
+                        >
+                          <Ticket size={10} />
+                          {booking.ticketCount > 0
+                            ? `${booking.ticketCount} QR ${booking.ticketCount === 1 ? 'ticket' : 'tickets'}`
+                            : 'No tickets issued'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-row items-center justify-between gap-4 border-t border-line px-5 py-4 sm:px-6 lg:flex-col lg:items-end lg:justify-center lg:border-l lg:border-t-0">
+                      <div className="text-right">
+                        <p className="text-[10px] font-medium text-ink-400">Total</p>
+                        <p className="tabular mt-0.5 font-display text-[26px] font-extrabold leading-none tracking-[-0.04em] text-ink-950">
+                          {formatMoney(booking.amountMinor, booking.currency)}
+                        </p>
+                      </div>
+                      <Link
+                        to={action.to}
+                        className={buttonStyles({
+                          variant: booking.status === 'PENDING_PAYMENT' ? 'primary' : 'secondary',
+                          size: 'sm',
+                        })}
+                      >
+                        <ActionIcon size={13} />
+                        {action.label}
+                      </Link>
+                    </div>
                   </div>
                 </article>
               );
             })}
           </div>
         )}
-      </div>
 
-      <p className="mt-8 font-mono text-[8px] uppercase leading-5 tracking-[0.14em] text-ivory-400/60">
-        Payments run in Razorpay test mode · No real money is captured · QR codes are verified
-        online at the door
-      </p>
+        <p className="mt-8 text-[10px] leading-5 text-ink-400">
+          Payments run in Razorpay test mode · No real money is captured · QR codes are verified
+          online at the door
+        </p>
+      </section>
     </div>
   );
 }

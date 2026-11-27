@@ -60,16 +60,23 @@ export function EventForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="space-y-10" noValidate>
-      <section>
-        <div className="flex items-baseline gap-3 border-b border-ink-950/15 pb-3">
-          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] text-coral-600">
+    <form onSubmit={handleSubmit(submit)} className="space-y-5" noValidate>
+      <section className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6">
+        <div className="flex items-start gap-3 border-b border-line pb-4">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ember-50 text-[10px] font-bold text-ember-800">
             01
           </span>
-          <h2 className="font-display text-2xl tracking-[-0.02em]">The basics</h2>
+          <div>
+            <h2 className="font-display text-[18px] font-bold tracking-[-0.025em] text-ink-950">
+              The basics
+            </h2>
+            <p className="mt-0.5 text-[11px] text-ink-500">
+              What is it called, what kind of night is it, and why should someone come?
+            </p>
+          </div>
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
           <div className="md:col-span-2">
             <PaperField
               label="Event title"
@@ -108,15 +115,22 @@ export function EventForm({
         </div>
       </section>
 
-      <section>
-        <div className="flex items-baseline gap-3 border-b border-ink-950/15 pb-3">
-          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] text-coral-600">
+      <section className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6">
+        <div className="flex items-start gap-3 border-b border-line pb-4">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ember-50 text-[10px] font-bold text-ember-800">
             02
           </span>
-          <h2 className="font-display text-2xl tracking-[-0.02em]">Where and when</h2>
+          <div>
+            <h2 className="font-display text-[18px] font-bold tracking-[-0.025em] text-ink-950">
+              Where and when
+            </h2>
+            <p className="mt-0.5 text-[11px] text-ink-500">
+              The practical details that get people through the right door at the right time.
+            </p>
+          </div>
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
           <PaperField
             label="Venue name"
             placeholder="The Humming Tree"
@@ -179,23 +193,23 @@ export function EventForm({
       {serverError ? (
         <div
           role="alert"
-          className="border-l-2 border-danger-400 bg-danger-400/10 px-4 py-3 text-[12px] leading-5 text-coral-600"
+          className="rounded-xl border border-danger-500/25 bg-danger-100 px-4 py-3 text-[12px] leading-5 text-danger-600"
         >
           {serverError}
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 border-t border-ink-950/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/45">
+      <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[10px] leading-5 text-ink-400">
           Save as draft first. Publish after adding seats and prices.
         </p>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {cancelHref ? (
-            <Link to={cancelHref} className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}>
+            <Link to={cancelHref} className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
               Cancel
             </Link>
           ) : null}
-          <Button type="submit" variant="paper" size="md" disabled={isSubmitting}>
+          <Button type="submit" size="md" disabled={isSubmitting}>
             {isSubmitting ? submittingLabel : submitLabel}
             {!isSubmitting ? <ArrowUpRight size={14} /> : null}
           </Button>

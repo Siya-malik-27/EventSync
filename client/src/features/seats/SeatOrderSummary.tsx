@@ -58,34 +58,32 @@ export function SeatOrderSummary({
 
   return (
     <aside id="hold-summary" className="h-fit scroll-mt-24 lg:sticky lg:top-24">
-      <div className="border border-ink-950/10 bg-ivory-100 text-ink-950">
-        <div className="border-b border-dashed border-ink-950/20 px-6 py-5">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)]">
+        <div className="border-b border-line px-5 py-5">
           <div className="flex items-center justify-between gap-3">
-            <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-ink-950/50">
-              Your selection
-            </p>
-            <p className="font-mono text-[9px] tabular-nums text-ink-950/55">
+            <p className="text-[11px] font-semibold text-ink-500">Your selection</p>
+            <p className="tabular rounded-full bg-surface-soft px-2.5 py-1 text-[10px] font-semibold text-ink-600">
               {count} / {maxSeats}
             </p>
           </div>
-          <h2 className="mt-2 font-display text-3xl leading-none tracking-[-0.03em]">
+          <h2 className="mt-2 font-display text-[24px] font-extrabold leading-tight tracking-[-0.035em] text-ink-950">
             {hold ? 'Seats held.' : 'Make it yours.'}
           </h2>
         </div>
 
-        <div className="px-6 py-5">
+        <div className="px-5 py-5">
           {restoringHold ? (
-            <div className="flex items-center gap-2 border border-ink-950/15 px-4 py-5">
-              <span className="h-2 w-2 animate-pulse bg-coral-500" />
-              <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/60">
-                Restoring your saved hold
-              </p>
+            <div className="flex items-center gap-2.5 rounded-xl border border-line bg-surface-soft px-4 py-5">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink-200 border-t-ember-800" />
+              <p className="text-[11px] font-medium text-ink-600">Restoring your saved hold</p>
             </div>
           ) : count === 0 ? (
-            <div className="border border-dashed border-ink-950/20 px-4 py-7 text-center">
-              <Ticket size={20} className="mx-auto text-ink-950/35" />
-              <p className="mt-2 font-display text-xl tracking-[-0.02em]">Pick a seat</p>
-              <p className="mt-1 text-[11px] leading-5 text-ink-950/55">
+            <div className="rounded-xl border border-dashed border-line-strong px-4 py-7 text-center">
+              <Ticket size={22} className="mx-auto text-ink-300" />
+              <p className="mt-2 font-display text-[18px] font-bold tracking-[-0.02em] text-ink-950">
+                Pick a seat
+              </p>
+              <p className="mt-1 text-[11px] leading-5 text-ink-500">
                 Tap an open seat on the map. Prices and your total appear here.
               </p>
             </div>
@@ -96,47 +94,43 @@ export function SeatOrderSummary({
                   role="timer"
                   aria-label={`Hold expires in ${formatCountdown(remainingSeconds)}`}
                   className={cn(
-                    'mb-5 flex items-end justify-between gap-4 px-4 py-3',
-                    urgent ? 'bg-danger-400 text-ink-950' : 'bg-coral-500 text-ink-950',
+                    'mb-5 flex items-end justify-between gap-4 rounded-xl px-4 py-3.5 text-white',
+                    urgent ? 'bg-danger-500' : 'bg-ember-900',
                   )}
                 >
                   <div>
-                    <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/65">
-                      Hold expires in
-                    </p>
-                    <p className="mt-1 font-display text-4xl leading-none tabular-nums">
+                    <p className="text-[9px] font-medium text-white/65">Hold expires in</p>
+                    <p className="tabular mt-0.5 font-display text-[36px] font-extrabold leading-none tracking-[-0.04em]">
                       {formatCountdown(remainingSeconds)}
                     </p>
-                    <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.12em] text-ink-950/60">
-                      Until {holdExpiryTime}
-                    </p>
+                    <p className="mt-1 text-[9px] text-white/60">Until {holdExpiryTime}</p>
                   </div>
-                  <Clock3 size={18} className="mb-1 shrink-0 text-ink-950/70" />
+                  <Clock3 size={18} className="mb-1 shrink-0 text-white/70" />
                 </div>
               ) : null}
 
-              <ul className="space-y-3">
+              <ul className="space-y-2.5">
                 {selectedSeats.map((seat) => (
                   <li key={seat.id} className="flex items-center justify-between gap-3">
-                    <span className="flex items-center gap-2 font-mono text-[10px]">
-                      <span className="h-1.5 w-1.5 shrink-0 bg-coral-500" />
-                      Row {seat.rowLabel} · Seat {seat.seatNumber}
+                    <span className="flex items-center gap-2 text-[11px] font-medium text-ink-800">
+                      <span className="flex h-5 w-5 items-center justify-center rounded bg-ember-900 text-[8px] font-bold text-white">
+                        {seat.rowLabel}
+                      </span>
+                      Seat {seat.seatNumber}
                     </span>
-                    <span className="font-mono text-[10px] text-ink-950/70">
+                    <span className="tabular text-[11px] font-semibold text-ink-700">
                       {formatMoney(seat.priceMinor, seat.currency)}
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-5 flex items-end justify-between gap-4 border-t border-ink-950/15 pt-4">
+              <div className="mt-4 flex items-end justify-between gap-4 border-t border-line pt-4">
                 <div>
-                  <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/50">
-                    Total
-                  </p>
-                  <p className="mt-0.5 text-[10px] text-ink-950/50">No fees added</p>
+                  <p className="text-[10px] font-semibold text-ink-500">Total</p>
+                  <p className="mt-0.5 text-[10px] text-ink-400">No fees added</p>
                 </div>
-                <p className="font-display text-4xl leading-none tracking-[-0.04em]">
+                <p className="tabular font-display text-[30px] font-extrabold leading-none tracking-[-0.04em] text-ink-950">
                   {formatMoney(totalMinor, currency)}
                 </p>
               </div>
@@ -144,21 +138,14 @@ export function SeatOrderSummary({
           )}
 
           {hold ? (
-            <div className="mt-5 space-y-2.5">
-              <Button
-                type="button"
-                variant="paper"
-                size="lg"
-                className="w-full"
-                onClick={onCheckout}
-                disabled={isCheckingOut}
-              >
-                <CreditCard size={14} />
+            <div className="mt-5 space-y-2">
+              <Button type="button" size="lg" className="w-full" onClick={onCheckout} disabled={isCheckingOut}>
+                <CreditCard size={15} />
                 {isCheckingOut ? 'Starting checkout…' : 'Continue to checkout'}
               </Button>
               <Button
                 type="button"
-                variant="paperOutline"
+                variant="secondary"
                 size="md"
                 className="w-full"
                 onClick={onRelease}
@@ -167,19 +154,18 @@ export function SeatOrderSummary({
                 <LockKeyhole size={14} />
                 {isReleasing ? 'Releasing…' : 'Release hold'}
               </Button>
-              <div className="flex items-start gap-2 border border-dashed border-ink-950/20 px-3 py-2.5">
-                <ShieldCheck size={13} className="mt-0.5 shrink-0 text-ink-950/45" />
-                <p className="font-mono text-[8px] uppercase leading-4 tracking-[0.1em] text-ink-950/50">
-                  Holds last 5 minutes, then checkout extends the window to 10. Payment is
-                  verified on the server before tickets are issued.
+              <div className="flex items-start gap-2 rounded-xl border border-dashed border-line-strong px-3 py-2.5">
+                <ShieldCheck size={13} className="mt-0.5 shrink-0 text-ember-700" />
+                <p className="text-[10px] leading-4 text-ink-500">
+                  Holds last 5 minutes, then checkout extends the window to 10. Payment is verified
+                  on the server before tickets are issued.
                 </p>
               </div>
             </div>
           ) : (
-            <div className="mt-5 space-y-2.5">
+            <div className="mt-5 space-y-2">
               <Button
                 type="button"
-                variant="paper"
                 size="lg"
                 className="w-full"
                 onClick={userPresent ? onHold : onSignIn}
@@ -191,14 +177,14 @@ export function SeatOrderSummary({
                     ? 'Hold seats for 5 minutes'
                     : 'Sign in to hold seats'}
               </Button>
-              <p className="text-center font-mono text-[8px] uppercase leading-4 tracking-[0.1em] text-ink-950/45">
+              <p className="text-center text-[10px] leading-4 text-ink-400">
                 No payment until checkout · Holds release automatically
               </p>
             </div>
           )}
 
           {hasOwnHoldElsewhere ? (
-            <p className="mt-3 border-l-2 border-amber-500 bg-amber-500/10 px-3 py-2 text-[10px] leading-4 text-ink-950/65">
+            <p className="mt-3 rounded-r-lg border-l-2 border-amber-500 bg-amber-100 px-3 py-2 text-[10px] leading-4 text-amber-600">
               You already have an active hold in another tab. It will release automatically if you
               do not return to it.
             </p>
@@ -206,7 +192,7 @@ export function SeatOrderSummary({
         </div>
       </div>
 
-      <p className="mt-3 px-1 font-mono text-[8px] uppercase leading-4 tracking-[0.12em] text-ivory-400/60">
+      <p className="mt-3 px-1 text-[10px] leading-4 text-ink-400">
         Seat availability updates live. A seat is never double-held.
       </p>
     </aside>

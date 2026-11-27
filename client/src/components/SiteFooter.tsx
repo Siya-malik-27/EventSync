@@ -1,57 +1,95 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Mail } from 'lucide-react';
+import { eventCategories } from '@eventsync/shared';
 import { Brand } from './Brand';
+
+const categoryLinks = eventCategories.slice(0, 5);
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ivory-100/10 bg-ink-950">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+    <footer className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
             <Brand />
-            <p className="mt-4 text-[13px] leading-6 text-ivory-400">
-              A calmer way to find a room, hold a seat, and walk in with a ticket that actually
-              works.
+            <p className="mt-4 text-[13px] leading-6 text-ink-500">
+              Discover live events, hold your seats in real time, and walk in with a ticket that
+              is verified at the door.
             </p>
+            <a
+              href="mailto:hello@eventsync.dev"
+              className="mt-5 inline-flex items-center gap-2 text-[12px] font-medium text-ink-700 transition-colors hover:text-ember-800"
+            >
+              <Mail size={14} />
+              hello@eventsync.dev
+            </a>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
-            <div>
-              <p className="eyebrow">Product</p>
-              <div className="mt-4 space-y-2 text-[13px] text-ivory-300">
-                <a href="/#how" className="block transition-colors hover:text-coral-400">
-                  How it works
-                </a>
-                <a href="/#ticket" className="block transition-colors hover:text-coral-400">
-                  Tickets
-                </a>
-              </div>
+          <div>
+            <p className="text-[12px] font-semibold text-ink-950">Explore</p>
+            <div className="mt-4 space-y-2.5 text-[13px] text-ink-500">
+              <Link to="/events" className="block transition-colors hover:text-ember-800">
+                All events
+              </Link>
+              {categoryLinks.map((category) => (
+                <Link
+                  key={category}
+                  to={`/events?category=${encodeURIComponent(category)}`}
+                  className="block transition-colors hover:text-ember-800"
+                >
+                  {category}
+                </Link>
+              ))}
             </div>
-            <div>
-              <p className="eyebrow">Account</p>
-              <div className="mt-4 space-y-2 text-[13px] text-ivory-300">
-                <a href="/login" className="block transition-colors hover:text-coral-400">
-                  Sign in
-                </a>
-                <a href="/register" className="block transition-colors hover:text-coral-400">
-                  Create account
-                </a>
-                <a href="/bookings" className="block transition-colors hover:text-coral-400">
-                  My bookings
-                </a>
-              </div>
+          </div>
+
+          <div>
+            <p className="text-[12px] font-semibold text-ink-950">Your account</p>
+            <div className="mt-4 space-y-2.5 text-[13px] text-ink-500">
+              <Link to="/bookings" className="block transition-colors hover:text-ember-800">
+                My bookings
+              </Link>
+              <Link to="/account" className="block transition-colors hover:text-ember-800">
+                Account settings
+              </Link>
+              <Link to="/login" className="block transition-colors hover:text-ember-800">
+                Sign in
+              </Link>
+              <Link to="/register" className="block transition-colors hover:text-ember-800">
+                Create account
+              </Link>
             </div>
-            <div>
-              <p className="eyebrow">Status</p>
-              <p className="mt-4 text-[13px] leading-6 text-ivory-400">
-                Discovery, organizer tools, live seat holds, verified checkout, and signed QR
-                tickets are here. Payments run in Razorpay test mode.
-              </p>
+          </div>
+
+          <div>
+            <p className="text-[12px] font-semibold text-ink-950">For organizers</p>
+            <div className="mt-4 space-y-2.5 text-[13px] text-ink-500">
+              <Link to="/organizer" className="block transition-colors hover:text-ember-800">
+                Organizer dashboard
+              </Link>
+              <Link to="/organizer/events" className="block transition-colors hover:text-ember-800">
+                Manage events
+              </Link>
+              <Link to="/organizer/tickets" className="block transition-colors hover:text-ember-800">
+                Door desk
+              </Link>
+              <a
+                href="/#how"
+                className="inline-flex items-center gap-1 transition-colors hover:text-ember-800"
+              >
+                How EventSync works
+                <ArrowUpRight size={13} />
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-ivory-100/10 pt-5 font-mono text-[9px] uppercase tracking-[0.17em] text-ivory-400/70 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} EventSync</span>
-          <span>Seat holds, checkout &amp; QR tickets live · Test payments only</span>
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[11px] text-ink-500 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} EventSync. Built for real rooms and real seats.</span>
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-sun-500" aria-hidden="true" />
+            Live seat holds and QR tickets · Payments in test mode
+          </span>
         </div>
       </div>
     </footer>

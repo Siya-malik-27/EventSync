@@ -1,6 +1,6 @@
 # EventSync — Event Booking & Real-Time Seat Management
 
-> **Status: M1–M5 implemented and verified locally (19–25 November 2026).** Foundation, authentication, RBAC, organizer event management, public discovery, live seat maps, Redis-backed seat holds, Socket.IO availability updates, server-verified test payments, confirmed bookings, signed QR tickets, organizer dashboards, audited admin workflows, payment-review refunds, security hardening, CI, smoke/load checks, and production container assets exist. Real Razorpay test-mode checkout and refunds are implemented but were **not exercised without user-supplied `rzp_test_...` keys**; the local mock adapter was used.
+> **Status: M1–M5 implemented and verified locally (19–25 November 2026).** Foundation, authentication, RBAC, organizer event management, public discovery, live seat maps, Redis-backed seat holds, Socket.IO availability updates, server-verified test payments, confirmed bookings, signed QR tickets, organizer dashboards, audited admin workflows, payment-review refunds, security hardening, CI, smoke/load checks, and production container assets exist. A frontend-only redesign followed on 26–27 November 2026 (light-first ember/sun system, persistent dark mode, responsive customer/organizer/admin surfaces). Real Razorpay test-mode checkout and refunds are implemented but were **not exercised without user-supplied `rzp_test_...` keys**; the local mock adapter was used.
 
 EventSync is a full-stack event discovery and seat-booking application designed to demonstrate **concurrency control, transactional data integrity, real-time availability, payment lifecycle engineering, and audited operations**.
 
@@ -16,11 +16,11 @@ Customers can discover published events, pick exact seats, hold them for five mi
 - Role-based access control and an admin-only user list.
 - Zod validation, structured errors, request IDs, Redis-backed auth rate limits.
 - Health/readiness endpoints.
-- Cinematic charcoal/ivory/coral app shell, landing page, auth pages, account page.
+- Light-first, fully responsive app shell with a vibrant ember/sun palette, Plus Jakarta Sans and Inter typography, a persistent light/dark theme, and mobile navigation.
 - Organizer desk: create drafts, edit metadata, list own events, unpublish, and archive.
 - Seat sections with generated row/seat labels, price tiers, a 1,000-seat cap, and layout/pricing frozen after publish.
 - Publish checklist and server validation; ownership-scoped organizer APIs; non-published events return `404` publicly.
-- Public discovery with search, category/city/date filters, cursor pagination, and a cinematic detail page with sections and pricing.
+- Public discovery with search, category/city/date filters, cursor pagination, and a photography-led detail page with sections and pricing.
 - Public seat map combining durable `SeatAllocation` rows with live Redis hold state; availability fails closed with `503`.
 - Atomic Redis Lua holds that check every requested seat before writing, so multi-seat holds are all-or-nothing.
 - Owner-checked release inside Lua; wrong owners receive `403`, while missing or expired holds return an idempotent `204`.
@@ -246,9 +246,11 @@ Organizer and admin roles are seeded only for local demonstration. Public regist
 
 ## UI direction
 
-Cinematic event discovery with near-black charcoal surfaces, warm ivory typography, coral-orange CTAs, vivid event imagery, editorial asymmetry, film grain, and ticket-perforation motifs. Organizer and admin tools use a warm paper light theme with ledger-like tables and restrained status stamps; route-level lazy loading and Vite manual chunks keep the customer entry path lean.
+A light-first, editorial event marketplace built on a warm sand canvas, white surfaces, warm near-black ink, a vibrant vermilion **ember** primary (`#a32a0b` for solid actions, `#c23310` for hover, `#3d0e04` for deep photographic panels), and a golden **sun** accent (`#ffd95c`). Event photography leads every customer surface; typography is Plus Jakarta Sans for display and Inter for body/UI. The same custom-property tokens drive a persistent dark theme, toggled from the header and stored under `eventsync-theme`.
 
-Avoid generic blue/purple gradients, glassmorphism, templated SaaS dashboards, and centered template heroes.
+Organizer and admin tools use structured, sticky sidebars with KPI cards, real charts, and searchable tables rather than a separate "paper" theme. Status is communicated with text plus color, focus rings are visible, and every page is checked at 375px, 768px, and 1440px. Route-level lazy loading and Vite manual chunks keep the customer entry path lean.
+
+Avoid generic blue/purple gradients, glassmorphism, templated SaaS dashboards, decorative serif fonts, and centered template heroes.
 
 ## Testing
 
@@ -288,6 +290,22 @@ The suite uses the real `eventsync_test` PostgreSQL database and Redis database 
 - payment-review recheck, provider refund initiation, processed-refund verification, mismatch rejection, and closure only from provider truth
 - security hardening: root health probe, defensive headers/CSP, CORS allowlist, structured unknown-route/JSON errors, and production origin policy
 
+### Frontend redesign results (26–27 Nov 2026)
+
+The redesign was frontend-only; APIs, database models, authentication, Redis holds, payments, and QR logic were unchanged.
+
+| Check | Result |
+|---|---|
+| Responsive sweep | 80 viewport/full-page captures across 25 routes at 375/768/1440 in light mode, plus key dark pages; 0 console errors or uncaught exceptions |
+| Seat map | Venue-style stage with stacked section blocks and section-colour seats; all 12 seats per row visible at 1440 and 768; no horizontal overflow at 375/768/1440; selecting "Row A, seat 6" updated the summary and open count |
+| Discovery filters | `/events?city=Bengaluru&category=Live%20Music` preserved the query string and active-filter UI |
+| Door desk | A real signed ticket was checked without redeeming it: `valid-not-redeemed`, `inspectionOnly: true`; the ticket stayed `VALID` |
+| Checkout | Mobile order is summary → amount due/payment → explainer; the Razorpay modal theme uses ember |
+| Theme | Persistent toggle stored as `eventsync-theme` with a pre-paint script; dark captures covered home, discovery, event detail, organizer, and admin |
+| Code gates | `npm run typecheck` and `npm run lint` passed; production build passed for client and server; 18 files / 92 tests passed (156.62s); `npm audit` reported 0 vulnerabilities; live smoke passed 9/9 |
+
+The sweep used headless Chrome because the in-app browser could not resize below roughly 1112px. Screenshots remain in the local verification harness and are not committed. Real Razorpay test-mode checkout and refunds are still **not verified** without `rzp_test_...` keys.
+
 ### Verified M5 results (25 Nov 2026)
 
 | Check | Result |
@@ -311,7 +329,7 @@ The suite uses the real `eventsync_test` PostgreSQL database and Redis database 
 | Production containers | Multi-stage images, one-shot migrations, healthchecks, nginx SPA/proxy, and production Compose validated locally |
 | Real Razorpay | **Not exercised** without `rzp_test_...` keys; mock adapter used for checkout and refund verification |
 
-The M5 browser run used the seeded customer, organizer, and admin accounts at a desktop viewport. Admin screens render uppercase status text by design. No screenshots are attached, and mobile was not separately screenshot-verified.
+The M5 browser run used the seeded customer, organizer, and admin accounts at a desktop viewport. Admin screens render uppercase status text by design. No screenshots were attached to that run, and mobile was not separately screenshot-verified then; the 26 Nov redesign sweep above covers mobile and dark mode.
 
 ### Verified M4 results (21 Nov 2026)
 
@@ -386,7 +404,7 @@ Live customer UI smoke test: discovery rendered 8 published events, filters and 
 
 Live API smoke test: registration `201 CUSTOMER`; `/me` `200`; admin login `200`; admin user list `200`; customer on the admin route `403 FORBIDDEN`; refresh `200`; reused refresh token `401 REFRESH_TOKEN_REUSED`; logout `204`.
 
-Live UI smoke test: landing page rendered with Fraunces/Manrope and the charcoal theme; hero image loaded; no horizontal overflow at the tested desktop viewport. Customer login reached `/account`; reload restored the session through the refresh cookie; no tokens appeared in `localStorage` or `sessionStorage`; the refresh cookie was not visible to JavaScript. Logout landed on `/` and stayed logged out after reload.
+Live UI smoke test: landing page rendered with the fonts and theme in use at the time; hero image loaded; no horizontal overflow at the tested desktop viewport. Customer login reached `/account`; reload restored the session through the refresh cookie; no tokens appeared in `localStorage` or `sessionStorage`; the refresh cookie was not visible to JavaScript. Logout landed on `/` and stayed logged out after reload.
 
 UI checks for M1–M4 were manual at a desktop viewport. Mobile layouts are implemented but were not separately screenshot-verified in these runs. The M4 browser run used the mock payment adapter; real Razorpay test mode remains unverified without keys.
 

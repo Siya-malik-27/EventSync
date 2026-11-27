@@ -30,6 +30,7 @@ import {
 } from '../features/events/event-api';
 import { formatEventDateLong, formatMoney, toDatetimeLocal } from '../features/events/event-format';
 import { ApiError } from '../lib/api';
+import { cn } from '../lib/cn';
 
 type PublishCheck = {
   label: string;
@@ -226,16 +227,25 @@ export function OrganizerEventManagePage() {
 
   if (loading) {
     return (
-      <div className="paper-noise min-h-[calc(100svh-5rem)] bg-paper-100">
-        <div className="mx-auto max-w-7xl animate-pulse px-5 py-14 sm:px-8">
-          <div className="h-3 w-32 bg-ink-950/10" />
-          <div className="mt-6 h-14 w-2/3 bg-ink-950/10" />
-          <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_360px]">
-            <div className="h-[32rem] bg-ink-950/5" />
-            <div className="h-96 bg-ink-950/5" />
+      <OrganizerLayout
+        eyebrow="Manage room"
+        title="Opening the room…"
+        description="Loading the latest event details and seat map."
+        backTo="/organizer/events"
+        backLabel="All events"
+      >
+        <div className="animate-pulse space-y-5" aria-hidden="true">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {[0, 1, 2, 3].map((item) => (
+              <div key={item} className="h-[92px] rounded-2xl border border-line bg-surface-soft" />
+            ))}
+          </div>
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <div className="h-[32rem] rounded-2xl border border-line bg-surface-soft" />
+            <div className="h-96 rounded-2xl border border-line bg-surface-soft" />
           </div>
         </div>
-      </div>
+      </OrganizerLayout>
     );
   }
 
@@ -245,8 +255,10 @@ export function OrganizerEventManagePage() {
         eyebrow="Manage room"
         title="That room is not yours."
         description="It may have been removed, or it belongs to a different organizer."
+        backTo="/organizer/events"
+        backLabel="All events"
       >
-        <Link to="/organizer/events" className={buttonStyles({ variant: 'paper', size: 'md' })}>
+        <Link to="/organizer/events" className={buttonStyles({ size: 'md' })}>
           <ArrowLeft size={14} />
           Back to your events
         </Link>
@@ -260,17 +272,14 @@ export function OrganizerEventManagePage() {
         eyebrow="Manage room"
         title="The desk lost this file."
         description={error ?? 'Could not load this event.'}
+        backTo="/organizer/events"
+        backLabel="All events"
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Button
-            type="button"
-            variant="paper"
-            size="md"
-            onClick={() => setReloadKey((key) => key + 1)}
-          >
+          <Button type="button" size="md" onClick={() => setReloadKey((key) => key + 1)}>
             Try again
           </Button>
-          <Link to="/organizer/events" className={buttonStyles({ variant: 'paperOutline', size: 'md' })}>
+          <Link to="/organizer/events" className={buttonStyles({ variant: 'secondary', size: 'md' })}>
             All events
           </Link>
         </div>
@@ -281,25 +290,26 @@ export function OrganizerEventManagePage() {
   const checks = checksFor(event);
   const ready = checks.every((check) => check.ok);
   const archived = event.status === 'ARCHIVED';
+  const floorPrice =
+    event.sections.length > 0
+      ? Math.min(...event.sections.map((section) => section.priceMinor))
+      : null;
 
   return (
     <OrganizerLayout
-      eyebrow={`Organizer desk · ${event.category}`}
-      title={
-        <>
-          {event.title}
-          {event.status === 'DRAFT' ? <span className="text-coral-600">.</span> : null}
-        </>
-      }
+      eyebrow={`Manage room · ${event.category}`}
+      backTo="/organizer/events"
+      backLabel="All events"
+      title={event.title}
       description={`${formatEventDateLong(event.startsAt, event.timezone)} · ${
         event.venueName
       }, ${event.city}`}
       actions={
         <>
-          <EventStatusBadge status={event.status} className="border-ink-950/25" />
+          <EventStatusBadge status={event.status} />
           <Link
             to={`/organizer/events/${event.id}/analytics`}
-            className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}
+            className={buttonStyles({ variant: 'secondary', size: 'sm' })}
           >
             <BarChart3 size={13} />
             Analytics
@@ -307,7 +317,7 @@ export function OrganizerEventManagePage() {
           {event.status === 'PUBLISHED' ? (
             <Link
               to={`/events/${event.id}`}
-              className={buttonStyles({ variant: 'paperOutline', size: 'sm' })}
+              className={buttonStyles({ variant: 'secondary', size: 'sm' })}
             >
               <Globe2 size={13} />
               Public page
@@ -319,63 +329,71 @@ export function OrganizerEventManagePage() {
       {notice ? (
         <div
           role="status"
-          className="mb-6 border border-coral-500/30 bg-coral-500/10 px-4 py-3 font-mono text-[9px] uppercase tracking-[0.14em] text-coral-600"
+          className="mb-5 flex items-start gap-2.5 rounded-xl border border-success-600/20 bg-success-100 px-4 py-3 text-[12px] leading-5 text-success-700"
         >
+          <Check size={15} className="mt-0.5 shrink-0" />
           {notice}
         </div>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-px border border-ink-950/15 bg-ink-950/10 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          ['Status', event.status.toLowerCase()],
-          ['Starts', formatEventDateLong(event.startsAt, event.timezone)],
-          ['Seats', `${event.seatCount.toLocaleString('en-IN')} in ${event.sectionCount}`],
-          [
-            'Floor',
-            event.sections.length > 0
-              ? `from ${formatMoney(
-                  Math.min(...event.sections.map((section) => section.priceMinor)),
-                  event.currency,
-                )}`
-              : 'no pricing',
-          ],
-        ].map(([label, value]) => (
-          <div key={label} className="min-w-0 bg-paper-100 px-4 py-4 sm:px-5 sm:py-5">
-            <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-950/45">
+          { label: 'Status', value: event.status.toLowerCase(), icon: Globe2 },
+          {
+            label: 'Starts',
+            value: formatEventDateLong(event.startsAt, event.timezone),
+            icon: CalendarDays,
+          },
+          {
+            label: 'Seats',
+            value: `${event.seatCount.toLocaleString('en-IN')} in ${event.sectionCount}`,
+            icon: Users,
+          },
+          {
+            label: 'Floor',
+            value: floorPrice !== null ? `from ${formatMoney(floorPrice, event.currency)}` : 'No pricing',
+            icon: MapPin,
+          },
+        ].map(({ label, value, icon: Icon }) => (
+          <div
+            key={label}
+            className="min-w-0 rounded-2xl border border-line bg-surface px-4 py-4 shadow-[var(--shadow-card)] sm:px-5"
+          >
+            <p className="flex items-center gap-1.5 text-[10px] font-medium text-ink-400">
+              <Icon size={11} className="shrink-0 text-ember-700" aria-hidden="true" />
               {label}
             </p>
-            <p className="mt-2 truncate font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-ink-950/80">
-              {value}
-            </p>
+            <p className="mt-2 truncate text-[12px] font-semibold text-ink-900">{value}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_360px]">
-        <div>
+      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0">
           {archived ? (
-            <div className="border border-ink-950/20 px-6 py-10">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-ink-950/50">
+            <div className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-soft px-3 py-1 text-[10px] font-semibold text-ink-500">
+                <Archive size={12} />
                 Archived room
-              </p>
-              <p className="mt-3 font-display text-3xl tracking-[-0.03em]">
+              </span>
+              <p className="mt-4 font-display text-[26px] font-extrabold tracking-[-0.04em] text-ink-950">
                 This event is closed.
               </p>
-              <p className="mt-3 max-w-lg text-[13px] leading-6 text-ink-950/60">
+              <p className="mt-2 max-w-lg text-[12px] leading-6 text-ink-500">
                 Archived events keep their history but cannot be edited, republished, or shown in
                 discovery. Create a new draft if the room is coming back.
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-950/50">
+              <div className="mt-5 flex flex-wrap items-center gap-4 text-[11px] text-ink-500">
                 <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays size={12} />
+                  <CalendarDays size={12} className="text-ember-700" />
                   {formatEventDateLong(event.startsAt, event.timezone)}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin size={12} />
+                  <MapPin size={12} className="text-ember-700" />
                   {event.city}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Users size={12} />
+                  <Users size={12} className="text-ember-700" />
                   {event.seatCount} seats
                 </span>
               </div>
@@ -403,152 +421,159 @@ export function OrganizerEventManagePage() {
           )}
         </div>
 
-        <aside className="h-fit border border-ink-950/20 lg:sticky lg:top-24">
-          <div className="flex items-center justify-between border-b border-ink-950/15 px-5 py-4">
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-ink-950/60">
-              Release desk
-            </p>
-            <EventStatusBadge status={event.status} />
-          </div>
+        <aside className="h-fit lg:sticky lg:top-[96px]">
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)]">
+            <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+              <div>
+                <p className="text-[12px] font-semibold text-ink-900">Release desk</p>
+                <p className="mt-0.5 text-[10px] text-ink-400">Publish state &amp; guardrails</p>
+              </div>
+              <EventStatusBadge status={event.status} />
+            </div>
 
-          <div className="px-5 py-5">
-            {event.status === 'PUBLISHED' ? (
-              <>
-                <p className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-coral-600">
-                  <Globe2 size={12} />
-                  Live in discovery
-                </p>
-                <p className="mt-3 text-[12px] leading-5 text-ink-950/60">
-                  The room is public and cannot change its seat layout or pricing. Metadata edits
-                  still go live immediately.
-                </p>
-                {event.publishedAt ? (
-                  <p className="mt-3 font-mono text-[8px] uppercase tracking-[0.14em] text-ink-950/40">
-                    Published {new Date(event.publishedAt).toLocaleDateString('en-IN')}
+            <div className="px-5 py-5">
+              {event.status === 'PUBLISHED' ? (
+                <>
+                  <p className="inline-flex items-center gap-1.5 rounded-full bg-success-100 px-2.5 py-1 text-[10px] font-semibold text-success-700">
+                    <Globe2 size={12} />
+                    Live in discovery
                   </p>
-                ) : null}
-                <Button
-                  type="button"
-                  variant="paperOutline"
-                  size="md"
-                  className="mt-5 w-full"
-                  onClick={() => void unpublish()}
-                  disabled={busyAction !== null}
-                >
-                  <EyeOff size={13} />
-                  {busyAction === 'unpublish' ? 'Unpublishing…' : 'Unpublish'}
-                </Button>
-              </>
-            ) : event.status === 'ARCHIVED' ? (
-              <>
-                <p className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/60">
-                  <Archive size={12} />
-                  Archived
-                </p>
-                <p className="mt-3 text-[12px] leading-5 text-ink-950/60">
-                  This room is closed. Its data is preserved for records but nothing can be edited
-                  or republished.
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/60">
-                  {event.status === 'DRAFT' ? 'Not published yet' : 'Currently off sale'}
-                </p>
-                <p className="mt-3 text-[12px] leading-5 text-ink-950/60">
-                  {ready
-                    ? 'Everything on the checklist is complete. Publishing opens the room in public discovery.'
-                    : 'Complete the checklist before this room can open in public discovery.'}
-                </p>
+                  <p className="mt-3 text-[12px] leading-5 text-ink-500">
+                    The room is public and cannot change its seat layout or pricing. Metadata edits
+                    still go live immediately.
+                  </p>
+                  {event.publishedAt ? (
+                    <p className="mt-3 text-[10px] text-ink-400">
+                      Published {new Date(event.publishedAt).toLocaleDateString('en-IN')}
+                    </p>
+                  ) : null}
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    className="mt-5 w-full"
+                    onClick={() => void unpublish()}
+                    disabled={busyAction !== null}
+                  >
+                    <EyeOff size={13} />
+                    {busyAction === 'unpublish' ? 'Unpublishing…' : 'Unpublish'}
+                  </Button>
+                </>
+              ) : event.status === 'ARCHIVED' ? (
+                <>
+                  <p className="inline-flex items-center gap-1.5 rounded-full bg-surface-soft px-2.5 py-1 text-[10px] font-semibold text-ink-500">
+                    <Archive size={12} />
+                    Archived
+                  </p>
+                  <p className="mt-3 text-[12px] leading-5 text-ink-500">
+                    This room is closed. Its data is preserved for records but nothing can be
+                    edited or republished.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-[10px] font-semibold text-ink-500">
+                    {event.status === 'DRAFT' ? 'Not published yet' : 'Currently off sale'}
+                  </p>
+                  <p className="mt-2 text-[12px] leading-5 text-ink-500">
+                    {ready
+                      ? 'Everything on the checklist is complete. Publishing opens the room in public discovery.'
+                      : 'Complete the checklist before this room can open in public discovery.'}
+                  </p>
 
-                <ul className="mt-4 space-y-2.5">
-                  {checks.map((check) => (
-                    <li key={check.label} className="flex items-start gap-2.5">
-                      {check.ok ? (
-                        <Check size={13} className="mt-0.5 shrink-0 text-coral-600" />
-                      ) : (
-                        <Circle size={13} className="mt-0.5 shrink-0 text-ink-950/30" />
-                      )}
-                      <span className="min-w-0">
-                        <span
-                          className={
-                            check.ok
-                              ? 'block text-[11px] leading-5 text-ink-950/70'
-                              : 'block text-[11px] leading-5 text-ink-950/60'
-                          }
-                        >
-                          {check.label}
-                        </span>
-                        {check.detail ? (
-                          <span className="mt-0.5 block truncate font-mono text-[7px] uppercase tracking-[0.12em] text-ink-950/35">
-                            {check.detail}
+                  <ul className="mt-4 space-y-2.5">
+                    {checks.map((check) => (
+                      <li key={check.label} className="flex items-start gap-2.5">
+                        {check.ok ? (
+                          <Check size={13} className="mt-0.5 shrink-0 text-success-600" />
+                        ) : (
+                          <Circle size={13} className="mt-0.5 shrink-0 text-ink-300" />
+                        )}
+                        <span className="min-w-0">
+                          <span
+                            className={cn(
+                              'block text-[11px] leading-5',
+                              check.ok ? 'text-ink-700' : 'text-ink-500',
+                            )}
+                          >
+                            {check.label}
                           </span>
-                        ) : null}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Button
-                  type="button"
-                  variant="paper"
-                  size="md"
-                  className="mt-5 w-full"
-                  onClick={() => void publish()}
-                  disabled={!ready || busyAction !== null}
-                >
-                  <Globe2 size={13} />
-                  {busyAction === 'publish'
-                    ? 'Publishing…'
-                    : event.status === 'UNPUBLISHED'
-                      ? 'Republish'
-                      : 'Publish event'}
-                </Button>
-                {!ready ? (
-                  <p className="mt-2 text-center font-mono text-[7px] uppercase tracking-[0.14em] text-ink-950/40">
-                    Checklist incomplete
-                  </p>
-                ) : null}
-              </>
-            )}
-
-            {actionError ? (
-              <div
-                role="alert"
-                className="mt-5 border-l-2 border-danger-400 bg-danger-400/10 px-3 py-2.5"
-              >
-                <p className="inline-flex items-start gap-1.5 text-[11px] leading-5 text-coral-600">
-                  <AlertTriangle size={12} className="mt-0.5 shrink-0" />
-                  {actionError}
-                </p>
-                {publishIssues.length > 0 ? (
-                  <ul className="mt-2 list-inside list-disc space-y-1 pl-1 text-[10px] leading-4 text-coral-600">
-                    {publishIssues.map((issue) => (
-                      <li key={issue}>{issue}</li>
+                          {check.detail ? (
+                            <span className="mt-0.5 block truncate text-[9px] text-ink-400">
+                              {check.detail}
+                            </span>
+                          ) : null}
+                        </span>
+                      </li>
                     ))}
                   </ul>
-                ) : null}
+
+                  <Button
+                    type="button"
+                    size="md"
+                    className="mt-5 w-full"
+                    onClick={() => void publish()}
+                    disabled={!ready || busyAction !== null}
+                  >
+                    <Globe2 size={13} />
+                    {busyAction === 'publish'
+                      ? 'Publishing…'
+                      : event.status === 'UNPUBLISHED'
+                        ? 'Republish'
+                        : 'Publish event'}
+                  </Button>
+                  {!ready ? (
+                    <p className="mt-2 text-center text-[10px] text-ink-400">Checklist incomplete</p>
+                  ) : null}
+                </>
+              )}
+
+              {actionError ? (
+                <div
+                  role="alert"
+                  className="mt-5 rounded-xl border border-danger-500/25 bg-danger-100 px-3.5 py-3"
+                >
+                  <p className="inline-flex items-start gap-1.5 text-[11px] leading-5 text-danger-600">
+                    <AlertTriangle size={12} className="mt-0.5 shrink-0" />
+                    {actionError}
+                  </p>
+                  {publishIssues.length > 0 ? (
+                    <ul className="mt-2 list-inside list-disc space-y-1 pl-1 text-[10px] leading-4 text-danger-600">
+                      {publishIssues.map((issue) => (
+                        <li key={issue}>{issue}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+
+            {!archived ? (
+              <div className="border-t border-line px-5 py-3.5">
+                <button
+                  type="button"
+                  onClick={() => void archive()}
+                  disabled={busyAction !== null}
+                  className="inline-flex items-center gap-1.5 text-[10px] font-medium text-ink-400 transition-colors hover:text-danger-500 disabled:opacity-50"
+                >
+                  <Archive size={12} />
+                  {busyAction === 'archive' ? 'Archiving…' : 'Archive this room'}
+                </button>
               </div>
             ) : null}
           </div>
 
-          {!archived ? (
-            <div className="border-t border-ink-950/15 px-5 py-4">
-              <button
-                type="button"
-                onClick={() => void archive()}
-                disabled={busyAction !== null}
-                className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-950/45 transition-colors hover:text-coral-600 disabled:opacity-50"
-              >
-                <Archive size={12} />
-                {busyAction === 'archive' ? 'Archiving…' : 'Archive this room'}
-              </button>
-            </div>
-          ) : null}
+          <div className="mt-4 rounded-2xl bg-ember-900 p-5 text-white">
+            <p className="text-[12px] font-semibold">Layout locks on publish</p>
+            <p className="mt-1.5 text-[11px] leading-5 text-white/55">
+              Seat sections and prices freeze the moment the room goes live, so no customer ever
+              sees a map change under them. Unpublish only if you intend to reshape the room.
+            </p>
+          </div>
         </aside>
       </div>
 
-      <div className="mt-16">
+      <div className="mt-10 border-t border-line pt-8">
         <SeatSectionEditor
           event={event}
           onEventChange={(updated) => {
@@ -563,10 +588,10 @@ export function OrganizerEventManagePage() {
         />
       </div>
 
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink-950/15 pt-6">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
         <Link
           to="/organizer/events"
-          className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-950/50 transition-colors hover:text-coral-600"
+          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
         >
           <ArrowLeft size={12} />
           All events
@@ -574,7 +599,7 @@ export function OrganizerEventManagePage() {
         {event.status === 'PUBLISHED' ? (
           <Link
             to={`/events/${event.id}`}
-            className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-950/50 transition-colors hover:text-coral-600"
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
           >
             View customer page
             <ArrowUpRight size={12} />

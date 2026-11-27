@@ -46,10 +46,10 @@ type Notice = {
 };
 
 const noticeStyles: Record<NoticeTone, string> = {
-  info: 'border-ivory-100/15 bg-ivory-100/5 text-ivory-200',
-  success: 'border-coral-500/40 bg-coral-500/10 text-ivory-100',
-  warning: 'border-amber-500/40 bg-amber-500/5 text-ivory-200',
-  error: 'border-danger-400/50 bg-danger-400/5 text-danger-400',
+  info: 'rounded-xl border border-line bg-surface text-ink-700',
+  success: 'rounded-xl border border-success-600/20 bg-success-100 text-success-700',
+  warning: 'rounded-xl border border-amber-500/25 bg-amber-100 text-amber-600',
+  error: 'rounded-xl border border-danger-500/25 bg-danger-100 text-danger-600',
 };
 
 const noticeLabels: Record<NoticeTone, string> = {
@@ -79,12 +79,10 @@ function NoticeBanner({ notice, onDismiss }: { notice: Notice; onDismiss: () => 
   return (
     <div
       role={notice.tone === 'error' ? 'alert' : 'status'}
-      className={cn('mb-6 flex items-start justify-between gap-4 border px-4 py-3', noticeStyles[notice.tone])}
+      className={cn('mb-6 flex items-start justify-between gap-4 px-4 py-3', noticeStyles[notice.tone])}
     >
       <div>
-        <p className="font-mono text-[8px] uppercase tracking-[0.18em] opacity-70">
-          {noticeLabels[notice.tone]}
-        </p>
+        <p className="text-[10px] font-semibold opacity-70">{noticeLabels[notice.tone]}</p>
         <p className="mt-1 text-[12px] leading-5">{notice.message}</p>
       </div>
       <button
@@ -108,7 +106,7 @@ function ConnectionPill({
 }) {
   if (connection === 'offline') {
     return (
-      <span className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-amber-500">
+      <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-100 px-3 py-1.5 text-[10px] font-semibold text-amber-600">
         <WifiOff size={12} />
         Live updates paused
       </span>
@@ -116,12 +114,12 @@ function ConnectionPill({
   }
 
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-ivory-400">
+    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[10px] font-semibold text-ink-500">
       <span className="relative flex h-2 w-2">
         {connection === 'live' ? (
-          <span className="absolute inline-flex h-full w-full animate-ping bg-coral-500/50" />
+          <span className="absolute inline-flex h-full w-full animate-ping bg-ember-600/50" />
         ) : null}
-        <span className="relative inline-flex h-2 w-2 bg-coral-500" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-ember-700" />
       </span>
       {connection === 'connecting' ? 'Connecting live updates' : 'Live seat map'}
       {isRefreshing ? <RefreshCw size={10} className="ml-1 animate-spin" /> : null}
@@ -132,17 +130,17 @@ function ConnectionPill({
 function SeatPageSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="border-b border-ivory-100/10 bg-ink-900/40">
+      <div className="border-b border-line bg-surface">
         <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
-          <div className="h-3 w-36 bg-ink-800" />
-          <div className="mt-6 h-10 w-2/3 max-w-xl bg-ink-800" />
-          <div className="mt-4 h-3 w-72 bg-ink-850" />
+          <div className="h-3 w-36 rounded bg-surface-soft" />
+          <div className="mt-5 h-10 w-2/3 max-w-xl rounded bg-surface-soft" />
+          <div className="mt-4 h-3 w-72 rounded bg-surface-soft" />
         </div>
       </div>
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div className="h-[520px] border border-ivory-100/10 bg-ink-900/50" />
-          <div className="h-[420px] bg-ivory-100/10" />
+          <div className="h-[520px] rounded-2xl border border-line bg-surface-soft" />
+          <div className="h-[420px] rounded-2xl border border-line bg-surface-soft" />
         </div>
       </div>
     </div>
@@ -656,14 +654,14 @@ export function SeatSelectionPage() {
     return (
       <div className="mx-auto flex min-h-[70svh] max-w-3xl flex-col justify-center px-5 py-20 sm:px-8">
         <p className="eyebrow">Live seating</p>
-        <h1 className="mt-4 font-display text-5xl leading-[0.92] tracking-[-0.04em] text-ivory-100 sm:text-6xl">
+        <h1 className="mt-3 font-display text-[42px] font-extrabold leading-[1] tracking-[-0.045em] text-ink-950 sm:text-[54px]">
           This floor plan is closed.
         </h1>
-        <p className="mt-5 max-w-lg text-[13px] leading-6 text-ivory-400">
+        <p className="mt-4 max-w-lg text-[13px] leading-6 text-ink-600">
           The event may have been unpublished, or the link is old. Head back to discovery to find
-          another room.
+          another event.
         </p>
-        <Link to="/events" className={`${buttonStyles({ size: 'md' })} mt-8 self-start`}>
+        <Link to="/events" className={`${buttonStyles({ size: 'md' })} mt-7 self-start`}>
           <ArrowLeft size={14} />
           Back to discovery
         </Link>
@@ -675,13 +673,13 @@ export function SeatSelectionPage() {
     return (
       <div className="mx-auto flex min-h-[60svh] max-w-3xl flex-col justify-center px-5 py-20 sm:px-8">
         <p className="eyebrow">Live seating</p>
-        <h1 className="mt-4 font-display text-5xl leading-[0.92] tracking-[-0.04em] text-ivory-100">
+        <h1 className="mt-3 font-display text-[38px] font-extrabold leading-[1] tracking-[-0.045em] text-ink-950">
           We lost the floor plan for a second.
         </h1>
-        <p className="mt-4 text-[13px] leading-6 text-danger-400">
+        <p className="mt-4 text-[13px] leading-6 text-danger-600">
           {loadError ?? 'Could not load the live seat map.'}
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-7 flex flex-wrap gap-3">
           <Button type="button" size="md" onClick={() => setRefreshKey((key) => key + 1)}>
             <RefreshCw size={14} />
             Try again
@@ -699,47 +697,43 @@ export function SeatSelectionPage() {
 
   return (
     <div>
-      <header className="border-b border-ivory-100/10 bg-ink-900/40">
-        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto max-w-7xl px-5 py-7 sm:px-8 sm:py-9">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               to={`/events/${seatMap.event.id}`}
-              className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ivory-300 transition-colors hover:text-coral-400"
+              className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
             >
-              <ArrowLeft size={12} />
+              <ArrowLeft size={13} />
               Back to event
             </Link>
             <ConnectionPill connection={connection} isRefreshing={isRefreshing} />
           </div>
 
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl">
               <p className="eyebrow">Box office · choose your seat</p>
-              <h1 className="mt-3 font-display text-[clamp(2.5rem,5vw,4.8rem)] leading-[0.92] tracking-[-0.045em] text-ivory-100">
+              <h1 className="mt-2 font-display text-[clamp(2.1rem,4.6vw,3.9rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-ink-950">
                 {seatMap.event.title}
               </h1>
-              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[9px] uppercase tracking-[0.12em] text-ivory-400">
+              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-medium text-ink-500">
                 <span className="inline-flex items-center gap-2">
-                  <CalendarDays size={12} className="text-coral-400" />
+                  <CalendarDays size={13} className="text-ember-700" />
                   {formatEventDateLong(seatMap.event.startsAt, seatMap.event.timezone)}
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <MapPin size={12} className="text-coral-400" />
+                  <MapPin size={13} className="text-ember-700" />
                   {seatMap.event.venueName}, {seatMap.event.city}
                 </span>
               </div>
             </div>
 
-            <div className="border border-ivory-100/15 bg-ink-950/60 px-5 py-4 text-right">
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-ivory-400">
-                House capacity
-              </p>
-              <p className="mt-1 font-display text-3xl leading-none text-ivory-100">
+            <div className="rounded-2xl border border-line bg-canvas px-5 py-3.5 text-right">
+              <p className="text-[10px] font-medium text-ink-500">House capacity</p>
+              <p className="tabular mt-1 font-display text-[26px] font-extrabold leading-none tracking-[-0.04em] text-ink-950">
                 {seatMap.event.seatCount}
               </p>
-              <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.12em] text-ivory-400">
-                seats · up to {maxSeats} at a time
-              </p>
+              <p className="mt-1 text-[10px] text-ink-400">seats · up to {maxSeats} at a time</p>
             </div>
           </div>
         </div>
@@ -749,11 +743,11 @@ export function SeatSelectionPage() {
         {connection !== 'live' ? (
           <div
             role="status"
-            className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-amber-500/30 bg-amber-500/5 px-4 py-3"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/25 bg-amber-100 px-4 py-3"
           >
             <div className="flex items-center gap-3">
-              <WifiOff size={14} className="shrink-0 text-amber-500" />
-              <p className="text-[12px] leading-5 text-ivory-200">
+              <WifiOff size={14} className="shrink-0 text-amber-600" />
+              <p className="text-[12px] leading-5 text-amber-600">
                 {connection === 'connecting'
                   ? 'Reconnecting to live seat updates. The map below is still readable.'
                   : 'Live updates are paused. We keep retrying, and you can refresh manually.'}
@@ -762,7 +756,7 @@ export function SeatSelectionPage() {
             <button
               type="button"
               onClick={retry}
-              className="font-mono text-[9px] uppercase tracking-[0.16em] text-coral-400 hover:text-coral-500"
+              className="text-[10px] font-semibold text-amber-600 underline underline-offset-4 hover:text-amber-500"
             >
               Retry now
             </button>
@@ -772,13 +766,13 @@ export function SeatSelectionPage() {
         {loadError ? (
           <div
             role="alert"
-            className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-danger-400/40 bg-danger-400/5 px-4 py-3"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger-500/25 bg-danger-100 px-4 py-3"
           >
-            <p className="text-[12px] leading-5 text-danger-400">{loadError}</p>
+            <p className="text-[12px] leading-5 text-danger-600">{loadError}</p>
             <button
               type="button"
               onClick={() => setRefreshKey((key) => key + 1)}
-              className="font-mono text-[9px] uppercase tracking-[0.16em] text-coral-400 hover:text-coral-500"
+              className="text-[10px] font-semibold text-danger-600 underline underline-offset-4 hover:text-danger-500"
             >
               Refresh map
             </button>
@@ -817,12 +811,12 @@ export function SeatSelectionPage() {
                   body: 'Payment is verified server-side. Signed QR tickets are issued only after capture.',
                 },
               ].map((step) => (
-                <div key={step.number} className="border border-ivory-100/10 bg-ink-900/40 p-4">
-                  <p className="font-mono text-[9px] text-coral-500">{step.number}</p>
-                  <p className="mt-2 font-display text-lg tracking-[-0.02em] text-ivory-100">
+                <div key={step.number} className="rounded-2xl border border-line bg-surface p-4">
+                  <p className="text-[10px] font-bold text-ember-700">{step.number}</p>
+                  <p className="mt-1.5 font-display text-[16px] font-bold tracking-[-0.02em] text-ink-950">
                     {step.title}
                   </p>
-                  <p className="mt-1 text-[11px] leading-5 text-ivory-400">{step.body}</p>
+                  <p className="mt-1 text-[11px] leading-5 text-ink-500">{step.body}</p>
                 </div>
               ))}
             </div>
@@ -846,15 +840,15 @@ export function SeatSelectionPage() {
           />
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ivory-100/10 pt-5">
-          <p className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.14em] text-ivory-400">
-            <Users size={12} className="text-coral-400" />
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+          <p className="inline-flex items-center gap-2 text-[10px] text-ink-500">
+            <Users size={12} className="text-ember-700" />
             {seatMap.event.seatCount} seats · {seatMap.sections.length} section
             {seatMap.sections.length === 1 ? '' : 's'}
           </p>
           <Link
             to={`/events/${seatMap.event.id}`}
-            className="inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.14em] text-ivory-400 transition-colors hover:text-coral-400"
+            className="inline-flex items-center gap-1 text-[10px] font-semibold text-ink-500 transition-colors hover:text-ember-800"
           >
             Read the event details
             <ArrowUpRight size={11} />
@@ -863,15 +857,15 @@ export function SeatSelectionPage() {
       </div>
 
       {selectionIds.length > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-coral-500/25 bg-ink-950/95 backdrop-blur lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 shadow-[0_-8px_30px_rgba(27,23,20,0.12)] backdrop-blur lg:hidden">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
             {hold ? (
               <>
                 <div>
-                  <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ivory-400">
-                    Held · {formatCountdown(remainingSeconds)} left
+                  <p className="text-[10px] font-medium text-ink-500">
+                    Held · <span className="tabular font-semibold text-ember-800">{formatCountdown(remainingSeconds)}</span> left
                   </p>
-                  <p className="mt-0.5 font-display text-2xl leading-none text-ivory-100">
+                  <p className="tabular mt-0.5 font-display text-[22px] font-extrabold leading-none tracking-[-0.04em] text-ink-950">
                     {formatMoney(totalMinor, currency)}
                   </p>
                 </div>
@@ -881,16 +875,16 @@ export function SeatSelectionPage() {
                   onClick={() => void handleCheckout()}
                   disabled={isCheckingOut}
                 >
-                  {isCheckingOut ? 'Starting checkout…' : 'Checkout'}
+                  {isCheckingOut ? 'Starting…' : 'Checkout'}
                 </Button>
               </>
             ) : (
               <>
                 <div>
-                  <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-ivory-400">
+                  <p className="text-[10px] font-medium text-ink-500">
                     {selectedSeats.length} {selectedSeats.length === 1 ? 'seat' : 'seats'} selected
                   </p>
-                  <p className="mt-0.5 font-display text-2xl leading-none text-ivory-100">
+                  <p className="tabular mt-0.5 font-display text-[22px] font-extrabold leading-none tracking-[-0.04em] text-ink-950">
                     {formatMoney(totalMinor, currency)}
                   </p>
                 </div>

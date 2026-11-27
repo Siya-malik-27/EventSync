@@ -1,4 +1,5 @@
 import { forwardRef, useId, type SelectHTMLAttributes } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { cn } from '../../lib/cn';
 
 type PaperSelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
@@ -16,32 +17,37 @@ export const PaperSelect = forwardRef<HTMLSelectElement, PaperSelectProps>(funct
   const messageId = `${inputId}-message`;
 
   return (
-    <div className="space-y-2">
-      <label
-        htmlFor={inputId}
-        className="block font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-ink-950/55"
-      >
+    <div>
+      <label htmlFor={inputId} className="field-label">
         {label}
       </label>
-      <select
-        ref={ref}
-        id={inputId}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error || hint ? messageId : undefined}
-        className={cn(
-          'w-full border-b border-ink-950/20 bg-transparent py-2.5 text-[14px] text-ink-950 outline-none transition-colors focus-visible:outline-none focus:border-coral-500',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </select>
+      <div className="relative">
+        <select
+          ref={ref}
+          id={inputId}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error || hint ? messageId : undefined}
+          className={cn(
+            'field-input appearance-none pr-10',
+            error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/15',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </select>
+        <ChevronDown
+          size={16}
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400"
+        />
+      </div>
       {error ? (
-        <p id={messageId} role="alert" className="text-[11px] leading-5 text-danger-400">
+        <p id={messageId} role="alert" className="mt-2 text-[12px] leading-5 text-danger-500">
           {error}
         </p>
       ) : hint ? (
-        <p id={messageId} className="text-[11px] leading-5 text-ink-950/50">
+        <p id={messageId} className="mt-2 text-[12px] leading-5 text-ink-500">
           {hint}
         </p>
       ) : null}

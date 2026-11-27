@@ -16,11 +16,8 @@ export const PaperField = forwardRef<HTMLInputElement, PaperFieldProps>(function
   const messageId = `${inputId}-message`;
 
   return (
-    <div className="space-y-2">
-      <label
-        htmlFor={inputId}
-        className="block font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-ink-950/55"
-      >
+    <div>
+      <label htmlFor={inputId} className="field-label">
         {label}
       </label>
       <input
@@ -29,18 +26,18 @@ export const PaperField = forwardRef<HTMLInputElement, PaperFieldProps>(function
         aria-invalid={Boolean(error)}
         aria-describedby={error || hint ? messageId : undefined}
         className={cn(
-          'w-full border-b bg-transparent py-2.5 text-[14px] text-ink-950 outline-none transition-colors placeholder:text-ink-950/30 focus-visible:outline-none',
-          error ? 'border-danger-400' : 'border-ink-950/20 focus:border-coral-500',
+          'field-input',
+          error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/15',
           className,
         )}
         {...props}
       />
       {error ? (
-        <p id={messageId} role="alert" className="text-[11px] leading-5 text-danger-400">
+        <p id={messageId} role="alert" className="mt-2 text-[12px] leading-5 text-danger-500">
           {error}
         </p>
       ) : hint ? (
-        <p id={messageId} className="text-[11px] leading-5 text-ink-950/50">
+        <p id={messageId} className="mt-2 text-[12px] leading-5 text-ink-500">
           {hint}
         </p>
       ) : null}
