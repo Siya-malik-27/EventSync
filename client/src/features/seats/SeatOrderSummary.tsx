@@ -139,7 +139,13 @@ export function SeatOrderSummary({
 
           {hold ? (
             <div className="mt-5 space-y-2">
-              <Button type="button" size="lg" className="w-full" onClick={onCheckout} disabled={isCheckingOut}>
+              <Button
+                type="button"
+                size="lg"
+                className="w-full"
+                onClick={onCheckout}
+                disabled={isCheckingOut}
+              >
                 <CreditCard size={15} />
                 {isCheckingOut ? 'Starting checkout…' : 'Continue to checkout'}
               </Button>
@@ -157,8 +163,8 @@ export function SeatOrderSummary({
               <div className="flex items-start gap-2 rounded-xl border border-dashed border-line-strong px-3 py-2.5">
                 <ShieldCheck size={13} className="mt-0.5 shrink-0 text-accent-strong" />
                 <p className="text-[10px] leading-4 text-ink-500">
-                  Holds last 5 minutes, then checkout extends the window to 10. Payment is verified
-                  on the server before tickets are issued.
+                  Holds last 5 minutes, then checkout extends the window to 10. Tickets are issued
+                  once payment is confirmed.
                 </p>
               </div>
             </div>

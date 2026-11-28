@@ -61,7 +61,7 @@ function checksFor(event: OrganizerEventDetail): PublishCheck[] {
       detail: `${event.sections.length} section${event.sections.length === 1 ? '' : 's'}`,
     },
     {
-      label: 'Seats generated',
+      label: 'Seat map ready',
       ok: event.seatCount > 0,
       detail: `${event.seatCount} seats`,
     },
@@ -279,7 +279,10 @@ export function OrganizerEventManagePage() {
           <Button type="button" size="md" onClick={() => setReloadKey((key) => key + 1)}>
             Try again
           </Button>
-          <Link to="/organizer/events" className={buttonStyles({ variant: 'secondary', size: 'md' })}>
+          <Link
+            to="/organizer/events"
+            className={buttonStyles({ variant: 'secondary', size: 'md' })}
+          >
             All events
           </Link>
         </div>
@@ -351,7 +354,10 @@ export function OrganizerEventManagePage() {
           },
           {
             label: 'Floor',
-            value: floorPrice !== null ? `from ${formatMoney(floorPrice, event.currency)}` : 'No pricing',
+            value:
+              floorPrice !== null
+                ? `from ${formatMoney(floorPrice, event.currency)}`
+                : 'No pricing',
             icon: MapPin,
           },
         ].map(({ label, value, icon: Icon }) => (
@@ -466,8 +472,8 @@ export function OrganizerEventManagePage() {
                     Archived
                   </p>
                   <p className="mt-3 text-[12px] leading-5 text-ink-500">
-                    This room is closed. Its data is preserved for records but nothing can be
-                    edited or republished.
+                    This room is closed. Its data is preserved for records but nothing can be edited
+                    or republished.
                   </p>
                 </>
               ) : (
@@ -523,7 +529,9 @@ export function OrganizerEventManagePage() {
                         : 'Publish event'}
                   </Button>
                   {!ready ? (
-                    <p className="mt-2 text-center text-[10px] text-ink-400">Checklist incomplete</p>
+                    <p className="mt-2 text-center text-[10px] text-ink-400">
+                      Checklist incomplete
+                    </p>
                   ) : null}
                 </>
               )}

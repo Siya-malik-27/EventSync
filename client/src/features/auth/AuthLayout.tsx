@@ -51,7 +51,7 @@ export function AuthLayout({
 
           <div className="flex items-center justify-between border-t border-white/15 pt-5 text-[10px] text-white/45">
             <span>EventSync</span>
-            <span>Payments in test mode</span>
+            <span>Test payments · no real charge</span>
           </div>
         </div>
       </aside>

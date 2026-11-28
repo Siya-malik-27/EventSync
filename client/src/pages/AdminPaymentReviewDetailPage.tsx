@@ -24,6 +24,7 @@ import { AuditTrail } from '../features/audit/AuditTrail';
 import { BookingStatusBadge } from '../features/bookings/BookingStatusBadge';
 import { paymentStatusLabels } from '../features/bookings/booking-format';
 import { formatDateTime, formatMoney } from '../features/events/event-format';
+import { formatPaymentMethod, formatPaymentProvider } from '../features/payments/payment-format';
 import { PaymentStatusBadge } from '../features/payments/PaymentStatusBadge';
 import { TicketStatusBadge } from '../features/tickets/TicketStatusBadge';
 import { ApiError } from '../lib/api';
@@ -58,15 +59,7 @@ function DetailRow({ label, value }: { label: string; value: ReactNode }) {
   );
 }
 
-function SectionCard({
-  id,
-  title,
-  children,
-}: {
-  id: string;
-  title: string;
-  children: ReactNode;
-}) {
+function SectionCard({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section
       aria-labelledby={id}
@@ -136,9 +129,7 @@ export function AdminPaymentReviewDetailPage() {
           setNotFound(true);
         } else {
           setError(
-            caught instanceof ApiError
-              ? caught.message
-              : 'Could not load this payment review.',
+            caught instanceof ApiError ? caught.message : 'Could not load this payment review.',
           );
         }
       } finally {
@@ -205,9 +196,7 @@ export function AdminPaymentReviewDetailPage() {
       setNotice({
         tone: 'error',
         text:
-          caught instanceof ApiError
-            ? caught.message
-            : 'Could not initiate the provider refund.',
+          caught instanceof ApiError ? caught.message : 'Could not initiate the provider refund.',
       });
     } finally {
       setBusyAction(null);
@@ -347,7 +336,7 @@ export function AdminPaymentReviewDetailPage() {
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <PaymentStatusBadge status={payment.status} />
                 <span className="text-[10px] text-ink-400">
-                  {payment.provider} · {payment.method ?? 'method unknown'}
+                  {formatPaymentProvider(payment.provider)} · {formatPaymentMethod(payment.method)}
                 </span>
                 {providerStatus ? (
                   <span className="rounded-full bg-accent-wash-soft px-2 py-0.5 text-[9px] font-semibold text-action-hover">
@@ -604,8 +593,9 @@ export function AdminPaymentReviewDetailPage() {
                   <div className="flex items-start gap-2.5 rounded-xl bg-amber-100 px-3 py-3">
                     <ShieldAlert size={15} className="mt-0.5 shrink-0 text-amber-600" />
                     <p className="text-[10px] leading-5 text-ink-600">
-                      There is no manual “mark refunded” path. If the provider is unreachable, the
-                      review stays open — that is safer than losing money silently.
+                      Refunds can only be closed after the payment provider confirms them. If the
+                      provider is unreachable, the review stays open — that is safer than losing
+                      money silently.
                     </p>
                   </div>
                 </div>

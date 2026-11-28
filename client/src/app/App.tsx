@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { AppShell } from './AppShell';
 import { ProtectedRoute } from './ProtectedRoute';
+import { RouteTitle } from './RouteTitle';
 
 const AccountPage = lazy(() =>
   import('../pages/AccountPage').then((module) => ({ default: module.AccountPage })),
@@ -99,48 +100,51 @@ const TicketVerifyPage = lazy(() =>
 
 export function App() {
   return (
-    <Routes>
-      <Route element={<AppShell />}>
-        <Route index element={<HomePage />} />
-        <Route path="events" element={<EventsPage />} />
-        <Route path="events/:id/seats" element={<SeatSelectionPage />} />
-        <Route path="events/:id" element={<EventDetailPage />} />
-        <Route path="login" element={<LoginPage />} />
-        <Route path="register" element={<RegisterPage />} />
-        <Route element={<ProtectedRoute />}>
-          <Route path="account" element={<AccountPage />} />
-          <Route path="bookings" element={<BookingsPage />} />
-          <Route path="bookings/:id" element={<BookingDetailPage />} />
-          <Route path="checkout/:bookingId" element={<CheckoutPage />} />
-          <Route path="tickets/:ticketId" element={<TicketPage />} />
+    <>
+      <RouteTitle />
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route index element={<HomePage />} />
+          <Route path="events" element={<EventsPage />} />
+          <Route path="events/:id/seats" element={<SeatSelectionPage />} />
+          <Route path="events/:id" element={<EventDetailPage />} />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="account" element={<AccountPage />} />
+            <Route path="bookings" element={<BookingsPage />} />
+            <Route path="bookings/:id" element={<BookingDetailPage />} />
+            <Route path="checkout/:bookingId" element={<CheckoutPage />} />
+            <Route path="tickets/:ticketId" element={<TicketPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['ORGANIZER']} />}>
+            <Route path="organizer" element={<OrganizerDashboardPage />} />
+            <Route path="organizer/events" element={<OrganizerEventsPage />} />
+            <Route path="organizer/events/new" element={<OrganizerEventCreatePage />} />
+            <Route path="organizer/events/:id" element={<OrganizerEventManagePage />} />
+            <Route
+              path="organizer/events/:id/analytics"
+              element={<OrganizerEventAnalyticsPage />}
+            />
+          </Route>
+          <Route element={<ProtectedRoute roles={['ADMIN']} />}>
+            <Route path="admin" element={<AdminOverviewPage />} />
+            <Route path="admin/users" element={<AdminUsersPage />} />
+            <Route path="admin/events" element={<AdminEventsPage />} />
+            <Route path="admin/bookings" element={<AdminBookingsPage />} />
+            <Route path="admin/bookings/:id" element={<AdminBookingDetailPage />} />
+            <Route path="admin/payment-reviews" element={<AdminPaymentReviewsPage />} />
+            <Route
+              path="admin/payment-reviews/:paymentId"
+              element={<AdminPaymentReviewDetailPage />}
+            />
+          </Route>
+          <Route element={<ProtectedRoute roles={['ORGANIZER', 'ADMIN']} />}>
+            <Route path="organizer/tickets" element={<TicketVerifyPage />} />
+          </Route>
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
-        <Route element={<ProtectedRoute roles={['ORGANIZER']} />}>
-          <Route path="organizer" element={<OrganizerDashboardPage />} />
-          <Route path="organizer/events" element={<OrganizerEventsPage />} />
-          <Route path="organizer/events/new" element={<OrganizerEventCreatePage />} />
-          <Route path="organizer/events/:id" element={<OrganizerEventManagePage />} />
-          <Route
-            path="organizer/events/:id/analytics"
-            element={<OrganizerEventAnalyticsPage />}
-          />
-        </Route>
-        <Route element={<ProtectedRoute roles={['ADMIN']} />}>
-          <Route path="admin" element={<AdminOverviewPage />} />
-          <Route path="admin/users" element={<AdminUsersPage />} />
-          <Route path="admin/events" element={<AdminEventsPage />} />
-          <Route path="admin/bookings" element={<AdminBookingsPage />} />
-          <Route path="admin/bookings/:id" element={<AdminBookingDetailPage />} />
-          <Route path="admin/payment-reviews" element={<AdminPaymentReviewsPage />} />
-          <Route
-            path="admin/payment-reviews/:paymentId"
-            element={<AdminPaymentReviewDetailPage />}
-          />
-        </Route>
-        <Route element={<ProtectedRoute roles={['ORGANIZER', 'ADMIN']} />}>
-          <Route path="organizer/tickets" element={<TicketVerifyPage />} />
-        </Route>
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }

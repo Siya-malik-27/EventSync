@@ -168,8 +168,8 @@ export function AccountPage() {
               <div className="mt-7 flex items-start gap-2.5 rounded-xl bg-white/[0.07] px-4 py-3">
                 <ShieldCheck size={15} className="mt-0.5 shrink-0 text-glow-strong" />
                 <p className="text-[11px] leading-5 text-white/65">
-                  Your access token is short-lived. The refresh token is rotated on every use and
-                  kept in an httpOnly cookie, never in localStorage.
+                  Your session is protected with secure cookies and expires automatically. Your
+                  password is never stored in the browser.
                 </p>
               </div>
             </div>
@@ -201,7 +201,9 @@ export function AccountPage() {
                       <span className="block text-[13px] font-semibold text-ink-900 group-hover:text-action-hover">
                         {title}
                       </span>
-                      <span className="mt-0.5 block text-[11px] leading-4 text-ink-500">{body}</span>
+                      <span className="mt-0.5 block text-[11px] leading-4 text-ink-500">
+                        {body}
+                      </span>
                     </span>
                     <ArrowUpRight
                       size={15}

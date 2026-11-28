@@ -79,7 +79,10 @@ function NoticeBanner({ notice, onDismiss }: { notice: Notice; onDismiss: () => 
   return (
     <div
       role={notice.tone === 'error' ? 'alert' : 'status'}
-      className={cn('mb-6 flex items-start justify-between gap-4 px-4 py-3', noticeStyles[notice.tone])}
+      className={cn(
+        'mb-6 flex items-start justify-between gap-4 px-4 py-3',
+        noticeStyles[notice.tone],
+      )}
     >
       <div>
         <p className="text-[10px] font-semibold opacity-70">{noticeLabels[notice.tone]}</p>
@@ -365,17 +368,11 @@ export function SeatSelectionPage() {
   }, [hold, id]);
 
   const allSeats = useMemo(
-    () =>
-      seatMap?.sections.flatMap((section) =>
-        section.rows.flatMap((row) => row.seats),
-      ) ?? [],
+    () => seatMap?.sections.flatMap((section) => section.rows.flatMap((row) => row.seats)) ?? [],
     [seatMap],
   );
 
-  const seatLookup = useMemo(
-    () => new Map(allSeats.map((seat) => [seat.id, seat])),
-    [allSeats],
-  );
+  const seatLookup = useMemo(() => new Map(allSeats.map((seat) => [seat.id, seat])), [allSeats]);
 
   const maxSeats = Math.min(
     MAX_SEATS_PER_HOLD,
@@ -410,22 +407,18 @@ export function SeatSelectionPage() {
     // endpoint before clearing anything locally.
     let active = true;
 
-    getSeatHold(hold.id)
-      .catch((error) => {
-        if (!active) return;
-        if (
-          error instanceof ApiError &&
-          (error.status === 404 || error.status === 403)
-        ) {
-          if (id) clearStoredSeatHold(id);
-          setHold(null);
-          setSelectedSeatIds([]);
-          setNotice({
-            tone: 'warning',
-            message: 'Your hold was released elsewhere. The seats are open again.',
-          });
-        }
-      });
+    getSeatHold(hold.id).catch((error) => {
+      if (!active) return;
+      if (error instanceof ApiError && (error.status === 404 || error.status === 403)) {
+        if (id) clearStoredSeatHold(id);
+        setHold(null);
+        setSelectedSeatIds([]);
+        setNotice({
+          tone: 'warning',
+          message: 'Your hold was released elsewhere. The seats are open again.',
+        });
+      }
+    });
 
     return () => {
       active = false;
@@ -808,7 +801,7 @@ export function SeatSelectionPage() {
                 {
                   number: '03',
                   title: 'Pay, then carry the ticket',
-                  body: 'Payment is verified server-side. Signed QR tickets are issued only after capture.',
+                  body: 'Tickets are issued once payment is confirmed. Your QR entry code is ready immediately.',
                 },
               ].map((step) => (
                 <div key={step.number} className="rounded-2xl border border-line bg-surface p-4">
@@ -863,7 +856,11 @@ export function SeatSelectionPage() {
               <>
                 <div>
                   <p className="text-[10px] font-medium text-ink-500">
-                    Held · <span className="tabular font-semibold text-action-hover">{formatCountdown(remainingSeconds)}</span> left
+                    Held ·{' '}
+                    <span className="tabular font-semibold text-action-hover">
+                      {formatCountdown(remainingSeconds)}
+                    </span>{' '}
+                    left
                   </p>
                   <p className="tabular mt-0.5 font-display text-[22px] font-extrabold leading-none tracking-[-0.04em] text-ink-950">
                     {formatMoney(totalMinor, currency)}

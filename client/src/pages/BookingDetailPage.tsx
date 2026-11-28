@@ -188,11 +188,7 @@ export function BookingDetailPage() {
             <div className="flex min-w-0 items-start gap-4 sm:gap-5">
               <div className="relative hidden h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-surface-soft sm:block">
                 {booking.event.imageUrl ? (
-                  <img
-                    src={booking.event.imageUrl}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
+                  <img src={booking.event.imageUrl} alt="" className="h-full w-full object-cover" />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-night text-white/60">
                     <Ticket size={20} />
@@ -230,12 +226,13 @@ export function BookingDetailPage() {
                   <div>
                     <p className="text-[10px] font-semibold text-action-hover">Entry passes</p>
                     <h2 className="mt-1 font-display text-[24px] font-extrabold leading-none tracking-[-0.03em] text-ink-950">
-                      {booking.tickets.length} QR {booking.tickets.length === 1 ? 'ticket' : 'tickets'}
+                      {booking.tickets.length} QR{' '}
+                      {booking.tickets.length === 1 ? 'ticket' : 'tickets'}
                     </h2>
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-success-100 px-2.5 py-1 text-[10px] font-semibold text-success-700">
                     <Check size={11} />
-                    Paid · test mode
+                    Paid · test payment
                   </span>
                 </div>
 
@@ -256,8 +253,7 @@ export function BookingDetailPage() {
                             {ticket.seat.seatNumber}
                           </p>
                           <p className="mt-0.5 text-[10px] text-ink-400">
-                            Issued {new Date(ticket.issuedAt).toLocaleString('en-IN')} · QR v
-                            {ticket.qrVersion}
+                            Issued {new Date(ticket.issuedAt).toLocaleString('en-IN')}
                           </p>
                         </div>
                       </div>
@@ -274,8 +270,8 @@ export function BookingDetailPage() {
 
                 <div className="border-t border-dashed border-line-strong bg-canvas/60 px-5 py-3.5 sm:px-6">
                   <p className="text-[11px] leading-5 text-ink-500">
-                    Open each ticket for its signed QR code. The door verifies the code online and
-                    redeems it once — a screenshot works, a duplicate does not.
+                    Open each ticket for its QR entry code. The door checks the code online and
+                    admits it once — a screenshot works, a duplicate does not.
                   </p>
                 </div>
               </section>
@@ -284,17 +280,19 @@ export function BookingDetailPage() {
                 <div className="flex items-start gap-3">
                   <AlertTriangle size={18} className="mt-0.5 shrink-0 text-danger-600" />
                   <div>
-                    <p className="text-[10px] font-semibold text-danger-600">Payment under review</p>
+                    <p className="text-[10px] font-semibold text-danger-600">
+                      Payment under review
+                    </p>
                     <h2 className="mt-2 font-display text-[26px] font-bold tracking-[-0.03em] text-ink-950">
                       No tickets have been issued.
                     </h2>
                     <p className="mt-2 max-w-xl text-[12px] leading-6 text-ink-700">
-                      A captured payment could not be matched safely to these seats, or the amount
-                      or currency did not match. The payment is flagged for refund review instead of
+                      A payment could not be matched safely to these seats, or the amount or
+                      currency did not match. The payment is flagged for refund review instead of
                       risking a double booking.
                     </p>
                     <p className="mt-3 text-[10px] font-medium text-ink-500">
-                      Reference {booking.reference} · Support can reconcile this record
+                      Reference {booking.reference} · Contact support with this reference
                     </p>
                   </div>
                 </div>
@@ -316,7 +314,7 @@ export function BookingDetailPage() {
                     </h2>
                     <p className="mt-2 max-w-lg text-[12px] leading-6 text-ink-600">
                       {canPay
-                        ? 'Complete the test payment before the timer reaches zero. Tickets are issued only after the server verifies the payment signature and amount.'
+                        ? 'Complete the test payment before the timer reaches zero. Tickets are issued once your payment is confirmed.'
                         : 'The payment window expired, so the seats were released. Nothing was charged from this booking.'}
                     </p>
                   </div>
@@ -454,7 +452,7 @@ export function BookingDetailPage() {
                     Confirmed{' '}
                     {booking.confirmedAt
                       ? new Date(booking.confirmedAt).toLocaleString('en-IN')
-                      : 'after verified payment'}
+                      : 'after payment was confirmed'}
                     . Keep the QR tickets handy at the door.
                   </p>
                 </div>
@@ -479,11 +477,11 @@ export function BookingDetailPage() {
             <div className="rounded-2xl border border-dashed border-line-strong px-5 py-4">
               <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
                 <ShieldCheck size={12} className="text-accent-strong" />
-                Server-verified checkout
+                Secure checkout
               </p>
               <p className="mt-2 text-[11px] leading-5 text-ink-500">
-                Prices come from the database at checkout time. Signature, payment status, amount,
-                and currency are verified before seats are allocated or QR codes are signed.
+                The amount is confirmed before seats are assigned. Your QR tickets are issued only
+                after payment is confirmed.
               </p>
             </div>
 

@@ -61,12 +61,7 @@ function MetricCard({
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <p
-          className={cn(
-            'text-[11px] font-medium',
-            accent ? 'text-on-action/60' : 'text-ink-500',
-          )}
-        >
+        <p className={cn('text-[11px] font-medium', accent ? 'text-on-action/60' : 'text-ink-500')}>
           {label}
         </p>
         <span
@@ -141,8 +136,8 @@ export function AdminOverviewPage() {
   return (
     <AdminLayout
       eyebrow="Platform overview"
-      title="The whole platform, one honest view."
-      description="Every figure is aggregated from PostgreSQL in real time. Privileged actions are appended to the audit trail instead of silently changing records."
+      title="The whole platform at a glance."
+      description="Live totals across events, bookings, payments, and door activity. Privileged actions are recorded in the audit trail."
       actions={
         <Link to="/admin/payment-reviews" className={buttonStyles({ size: 'sm' })}>
           <ShieldAlert size={13} />
@@ -172,7 +167,7 @@ export function AdminOverviewPage() {
                 Platform totals
               </h2>
               <p className="text-[10px] text-ink-400">
-                Generated {formatUpdatedAt(overview.generatedAt)}
+                Updated {formatUpdatedAt(overview.generatedAt)}
               </p>
             </div>
 
@@ -212,9 +207,9 @@ export function AdminOverviewPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p>
                     {overview.reviews.open}{' '}
-                    {overview.reviews.open === 1 ? 'payment needs' : 'payments need'} a
-                    provider-verified resolution. Refunds close only after the provider reports
-                    them processed.
+                    {overview.reviews.open === 1 ? 'payment needs' : 'payments need'} a Payments in
+                    review need a verified resolution. Refunds close only after the payment
+                    processor confirms them.
                   </p>
                   <Link
                     to="/admin/payment-reviews"
@@ -306,7 +301,10 @@ export function AdminOverviewPage() {
                     Bookings
                   </p>
                   <dl className="mt-1">
-                    <BreakdownRow label="Awaiting payment" value={overview.bookings.pendingPayment} />
+                    <BreakdownRow
+                      label="Awaiting payment"
+                      value={overview.bookings.pendingPayment}
+                    />
                     <BreakdownRow label="Payment review" value={overview.bookings.paymentReview} />
                     <BreakdownRow label="Cancelled" value={overview.bookings.cancelled} />
                     <BreakdownRow label="Expired" value={overview.bookings.expired} />
@@ -348,11 +346,11 @@ export function AdminOverviewPage() {
                   Recent audit trail
                 </h2>
                 <p className="mt-0.5 text-[11px] text-ink-500">
-                  Append-only · latest {overview.recentAudit.length}
+                  Latest {overview.recentAudit.length} actions
                 </p>
               </div>
               <span className="rounded-full bg-surface-soft px-2.5 py-1 text-[10px] font-semibold text-ink-500">
-                Immutable
+                Permanent record
               </span>
             </div>
 

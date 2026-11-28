@@ -65,9 +65,7 @@ export function AdminUsersPage() {
         );
       } catch (caught) {
         if (active) {
-          setError(
-            caught instanceof ApiError ? caught.message : 'Could not load users right now.',
-          );
+          setError(caught instanceof ApiError ? caught.message : 'Could not load users right now.');
         }
       } finally {
         if (active) setLoading(false);
@@ -103,16 +101,13 @@ export function AdminUsersPage() {
 
     try {
       const response = await changeUserRole(user.id, { role: nextRole });
-      setUsers((current) =>
-        current.map((entry) => (entry.id === user.id ? response.user : entry)),
-      );
+      setUsers((current) => current.map((entry) => (entry.id === user.id ? response.user : entry)));
       setRoleDrafts((current) => ({ ...current, [user.id]: response.user.role }));
       setNotice({ tone: 'success', text: response.message });
     } catch (caught) {
       setNotice({
         tone: 'error',
-        text:
-          caught instanceof ApiError ? caught.message : 'Could not change this role right now.',
+        text: caught instanceof ApiError ? caught.message : 'Could not change this role right now.',
       });
       setRoleDrafts((current) => ({ ...current, [user.id]: user.role }));
     } finally {
@@ -156,7 +151,7 @@ export function AdminUsersPage() {
                 type="search"
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
-                placeholder="e.g. asha or organizer@eventsync.dev"
+                placeholder="Name or email"
                 className="field-input pl-9"
               />
             </div>
@@ -212,7 +207,10 @@ export function AdminUsersPage() {
       ) : loading ? (
         <div className="mt-3 space-y-2" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((row) => (
-            <div key={row} className="h-16 animate-pulse rounded-xl border border-line bg-surface-soft" />
+            <div
+              key={row}
+              className="h-16 animate-pulse rounded-xl border border-line bg-surface-soft"
+            />
           ))}
         </div>
       ) : users.length === 0 ? (
@@ -255,7 +253,10 @@ export function AdminUsersPage() {
                   const busy = busyId === user.id;
 
                   return (
-                    <tr key={user.id} className="align-middle transition-colors hover:bg-surface-soft/50">
+                    <tr
+                      key={user.id}
+                      className="align-middle transition-colors hover:bg-surface-soft/50"
+                    >
                       <td className="px-3 py-3.5 first:pl-5">
                         <p className="text-[12px] font-medium text-ink-900">
                           {user.name}
@@ -353,8 +354,7 @@ export function AdminUsersPage() {
           Previous
         </button>
         <p className="text-[10px] text-ink-400">
-          Page {Math.floor(offset / PAGE_SIZE) + 1} of{' '}
-          {Math.max(1, Math.ceil(total / PAGE_SIZE))}
+          Page {Math.floor(offset / PAGE_SIZE) + 1} of {Math.max(1, Math.ceil(total / PAGE_SIZE))}
         </p>
         <button
           type="button"

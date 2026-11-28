@@ -16,11 +16,7 @@ import { buttonStyles } from '../components/ui/button-styles';
 import { BookingStatusBadge } from '../features/bookings/BookingStatusBadge';
 import { EventStatusBadge } from '../features/events/EventStatusBadge';
 import { OrganizerLayout } from '../features/events/OrganizerLayout';
-import {
-  formatDateTime,
-  formatEventDateLong,
-  formatMoney,
-} from '../features/events/event-format';
+import { formatDateTime, formatEventDateLong, formatMoney } from '../features/events/event-format';
 import { getOrganizerEventAnalytics } from '../features/organizer-dashboard/organizer-dashboard-api';
 import { PaymentStatusBadge } from '../features/payments/PaymentStatusBadge';
 import { TicketStatusBadge } from '../features/tickets/TicketStatusBadge';
@@ -64,12 +60,7 @@ function MetricCard({
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <p
-          className={cn(
-            'text-[11px] font-medium',
-            accent ? 'text-on-action/60' : 'text-ink-500',
-          )}
-        >
+        <p className={cn('text-[11px] font-medium', accent ? 'text-on-action/60' : 'text-ink-500')}>
           {label}
         </p>
         <span
@@ -207,7 +198,7 @@ export function OrganizerEventAnalyticsPage() {
                 Captured for this room
               </h2>
               <p className="text-[10px] text-ink-400">
-                Generated {formatDateTime(analytics.generatedAt)}
+                Updated {formatDateTime(analytics.generatedAt)}
               </p>
             </div>
 
@@ -243,8 +234,8 @@ export function OrganizerEventAnalyticsPage() {
               <PaperNotice tone="warning" className="mt-3">
                 {summary.reviewBookings}{' '}
                 {summary.reviewBookings === 1 ? 'booking is' : 'bookings are'} in payment review.
-                These seats are not counted as sold or confirmed until an admin verifies the
-                provider outcome.
+                These seats are not counted as sold or confirmed until an admin confirms the payment
+                outcome.
               </PaperNotice>
             ) : null}
           </section>
@@ -393,7 +384,10 @@ export function OrganizerEventAnalyticsPage() {
                   </thead>
                   <tbody className="divide-y divide-line">
                     {analytics.bookings.map((booking) => (
-                      <tr key={booking.id} className="align-top transition-colors hover:bg-surface-soft/50">
+                      <tr
+                        key={booking.id}
+                        className="align-top transition-colors hover:bg-surface-soft/50"
+                      >
                         <td className="px-3 py-3 first:pl-5 sm:first:pl-6">
                           <span className="tabular text-[10px] font-semibold text-ink-800">
                             {booking.reference}

@@ -1,13 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowUpRight,
-  CalendarDays,
-  CreditCard,
-  MapPin,
-  RefreshCw,
-  Ticket,
-} from 'lucide-react';
+import { ArrowUpRight, CalendarDays, CreditCard, MapPin, RefreshCw, Ticket } from 'lucide-react';
 import type { BookingStatus, BookingSummary } from '@eventsync/shared';
 import { buttonStyles } from '../components/ui/button-styles';
 import { BookingStatusBadge } from '../features/bookings/BookingStatusBadge';
@@ -116,8 +109,8 @@ export function BookingsPage() {
                 Every seat you own.
               </h1>
               <p className="mt-3 max-w-xl text-[13px] leading-6 text-ink-600">
-                Payment is verified on the server before any ticket is issued. Confirmed passes
-                carry a signed QR code that redeems once at the door.
+                Tickets are issued once payment is confirmed. Every confirmed pass carries a QR
+                entry code that works once at the door.
               </p>
             </div>
 
@@ -163,7 +156,9 @@ export function BookingsPage() {
                     <span
                       className={cn(
                         'ml-1.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold',
-                        isActive ? 'bg-on-action/15 text-on-action' : 'bg-surface-soft text-ink-500',
+                        isActive
+                          ? 'bg-on-action/15 text-on-action'
+                          : 'bg-surface-soft text-ink-500',
                       )}
                     >
                       {counts.get(item.key) ?? 0}
@@ -180,10 +175,7 @@ export function BookingsPage() {
         {loading ? (
           <BookingSkeleton />
         ) : error ? (
-          <div
-            role="alert"
-            className="rounded-2xl border border-danger-500/25 bg-danger-100 p-6"
-          >
+          <div role="alert" className="rounded-2xl border border-danger-500/25 bg-danger-100 p-6">
             <p className="text-[10px] font-semibold text-danger-600">Could not load bookings</p>
             <p className="mt-2 text-[13px] leading-6 text-danger-600">{error}</p>
             <button
@@ -205,7 +197,7 @@ export function BookingsPage() {
             </h2>
             <p className="mx-auto mt-2 max-w-md text-[12px] leading-6 text-ink-500">
               Choose a published event, pick your seats, and hold them while you pay. Confirmed
-              tickets appear here the moment payment is verified.
+              tickets appear here the moment payment is confirmed.
             </p>
             <Link to="/events" className={buttonStyles({ size: 'md', className: 'mt-6' })}>
               Browse events
@@ -278,7 +270,9 @@ export function BookingsPage() {
                     <div className="min-w-0 px-5 py-5 sm:px-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-[10px] font-medium text-ink-400">{booking.reference}</p>
+                          <p className="text-[10px] font-medium text-ink-400">
+                            {booking.reference}
+                          </p>
                           <h2 className="mt-1.5 truncate font-display text-[22px] font-extrabold leading-tight tracking-[-0.03em] text-ink-950 sm:text-[26px]">
                             <Link
                               to={`/bookings/${booking.id}`}
@@ -355,8 +349,7 @@ export function BookingsPage() {
         )}
 
         <p className="mt-8 text-[10px] leading-5 text-ink-400">
-          Payments run in Razorpay test mode · No real money is captured · QR codes are verified
-          online at the door
+          Test payments only · No real money is charged · QR codes are checked online at the door
         </p>
       </section>
     </div>

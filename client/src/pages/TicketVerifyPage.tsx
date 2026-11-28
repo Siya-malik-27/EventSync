@@ -34,6 +34,14 @@ type HistoryEntry = {
   at: Date;
 };
 
+const errorLabels: Record<string, string> = {
+  TOKEN_REQUIRED: 'Entry code required',
+  TICKET_REISSUED: 'Ticket reissued',
+  TICKET_INVALID: 'Invalid ticket',
+  TICKET_VOID: 'Ticket void',
+  NETWORK_ERROR: 'Connection problem',
+};
+
 function timeLabel(date: Date): string {
   return date.toLocaleTimeString('en-IN', {
     hour: 'numeric',
@@ -61,15 +69,15 @@ export function TicketVerifyPage() {
       setResult({
         response: null,
         error:
-          'Paste the full QR token first. It is much longer than the short code shown on the ticket.',
+          'Paste the complete entry code from the ticket first. It is longer than the booking reference.',
         errorCode: 'TOKEN_REQUIRED',
         redeem,
         checkedAt,
       });
       remember({
         outcome: 'invalid',
-        label: 'Token required',
-        detail: 'No valid token pasted',
+        label: 'Entry code required',
+        detail: 'No entry code pasted',
         at: checkedAt,
       });
       return;
@@ -82,11 +90,7 @@ export function TicketVerifyPage() {
       const checkedAt = new Date();
       setResult({ response, error: null, errorCode: null, redeem, checkedAt });
       remember({
-        outcome: response.redeemedNow
-          ? 'admitted'
-          : response.alreadyRedeemed
-            ? 'already'
-            : 'valid',
+        outcome: response.redeemedNow ? 'admitted' : response.alreadyRedeemed ? 'already' : 'valid',
         label: response.redeemedNow
           ? 'Admitted'
           : response.alreadyRedeemed
@@ -111,7 +115,7 @@ export function TicketVerifyPage() {
       remember({
         outcome: 'invalid',
         label: 'Not valid',
-        detail: code,
+        detail: 'Could not verify this code',
         at: checkedAt,
       });
     } finally {
@@ -130,7 +134,7 @@ export function TicketVerifyPage() {
       backTo={user?.role === 'ADMIN' ? '/admin' : '/organizer'}
       backLabel={user?.role === 'ADMIN' ? 'Admin desk' : 'Organizer desk'}
       title="Check the door. Once."
-      description="Paste the signed QR token from a ticket. Check first, then redeem. Redemption is atomic and idempotent, so a double scan can never create a second entry."
+      description="Paste the entry code from a ticket. Check it first, then redeem. Each ticket can only be redeemed once."
       actions={
         <Link
           to={user?.role === 'ADMIN' ? '/admin' : '/organizer/events'}
@@ -159,7 +163,7 @@ export function TicketVerifyPage() {
             htmlFor="ticket-token"
             className="mt-5 block text-[12px] font-semibold text-ink-700"
           >
-            Signed QR token
+            QR entry code
           </label>
           <textarea
             id="ticket-token"
@@ -168,12 +172,12 @@ export function TicketVerifyPage() {
             rows={5}
             spellCheck={false}
             autoComplete="off"
-            placeholder="es1.…"
+            placeholder="Paste the entry code from the ticket"
             className="mt-2 w-full resize-y rounded-xl border border-line-strong bg-surface px-4 py-3 text-[12px] leading-5 text-ink-950 outline-none transition placeholder:text-ink-300 hover:border-ink-300 focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/15"
           />
           <p className="mt-2 text-[10px] leading-5 text-ink-400">
-            The token is issued only after payment is verified. It is opaque, signed, and carries
-            no personal data. Old or altered tokens are rejected by the server.
+            The code is issued only after payment is confirmed. It contains no personal data, and
+            altered or outdated codes are rejected.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -187,12 +191,7 @@ export function TicketVerifyPage() {
               <ShieldAlert size={14} />
               {busy === 'check' ? 'Checking…' : 'Check only'}
             </Button>
-            <Button
-              type="button"
-              size="md"
-              onClick={() => void run(true)}
-              disabled={busy !== null}
-            >
+            <Button type="button" size="md" onClick={() => void run(true)} disabled={busy !== null}>
               <CheckCircle2 size={14} />
               {busy === 'redeem' ? 'Redeeming…' : 'Check & redeem'}
             </Button>
@@ -209,11 +208,11 @@ export function TicketVerifyPage() {
           </div>
 
           <div className="mt-6 rounded-xl bg-surface-soft px-4 py-4">
-            <p className="text-[11px] font-semibold text-ink-700">How to pull the token</p>
+            <p className="text-[11px] font-semibold text-ink-700">Where to find the code</p>
             <p className="mt-1.5 text-[11px] leading-5 text-ink-500">
-              The customer opens their ticket in EventSync and shows the QR. Scan it with any QR
+              The guest opens their ticket in EventSync and shows the QR. Scan it with any QR
               reader, or copy the entry code from the ticket page, then paste it here. A screenshot
-              works; the server still enforces a single redemption.
+              works; each code can still be redeemed only once.
             </p>
           </div>
         </div>
@@ -228,8 +227,8 @@ export function TicketVerifyPage() {
                 No ticket checked yet.
               </p>
               <p className="mx-auto mt-1.5 max-w-xs text-[11px] leading-5 text-ink-400">
-                Paste a token and check it first. Nothing is redeemed until you press “Check &amp;
-                redeem”.
+                Paste an entry code and check it first. Nothing is redeemed until you press “Check
+                &amp; redeem”.
               </p>
             </div>
           ) : response ? (
@@ -305,7 +304,9 @@ export function TicketVerifyPage() {
                 </div>
                 <div className="flex items-start justify-between gap-3">
                   <dt className="shrink-0 text-ink-500">Status</dt>
-                  <dd className="text-right font-semibold text-ink-900">{response.ticket.status}</dd>
+                  <dd className="text-right font-semibold text-ink-900">
+                    {response.ticket.status}
+                  </dd>
                 </div>
                 {response.ticket.redeemedAt ? (
                   <div className="flex items-start justify-between gap-3">
@@ -346,7 +347,9 @@ export function TicketVerifyPage() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold text-danger-600">
-                    {result.errorCode ?? 'Not valid'}
+                    {result.errorCode
+                      ? (errorLabels[result.errorCode] ?? 'Not valid')
+                      : 'Not valid'}
                   </p>
                   <h2 className="mt-0.5 font-display text-[24px] font-extrabold leading-tight tracking-[-0.035em] text-ink-950">
                     Do not admit.
@@ -382,9 +385,7 @@ export function TicketVerifyPage() {
                       )}
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[10px] font-medium text-ink-800">
-                        {entry.label}
-                      </p>
+                      <p className="truncate text-[10px] font-medium text-ink-800">{entry.label}</p>
                       <p className="truncate text-[9px] text-ink-400">{entry.detail}</p>
                     </div>
                     <span className="tabular shrink-0 text-[9px] text-ink-400">
@@ -399,8 +400,8 @@ export function TicketVerifyPage() {
           <div className="rounded-2xl bg-night px-5 py-4 text-white">
             <p className="text-[11px] font-semibold">One-time redemption</p>
             <p className="mt-1.5 text-[10px] leading-5 text-white/55">
-              The first successful redeem marks the ticket REDEEMED in PostgreSQL under a row lock.
-              Every later scan returns “already redeemed” without creating another entry.
+              The first successful scan redeems the ticket. Every later scan shows “already
+              redeemed” and does not admit anyone again.
             </p>
           </div>
         </div>

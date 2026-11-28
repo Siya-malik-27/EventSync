@@ -23,11 +23,7 @@ import type {
 import { Button } from '../components/ui/Button';
 import { buttonStyles } from '../components/ui/button-styles';
 import { BookingStatusBadge } from '../features/bookings/BookingStatusBadge';
-import {
-  completeMockPayment,
-  getBooking,
-  verifyPayment,
-} from '../features/bookings/booking-api';
+import { completeMockPayment, getBooking, verifyPayment } from '../features/bookings/booking-api';
 import { formatCountdown, secondsRemaining } from '../features/bookings/booking-format';
 import { formatEventDateLong, formatMoney } from '../features/events/event-format';
 import { loadRazorpayCheckout } from '../features/payments/razorpay';
@@ -86,7 +82,7 @@ function ConfirmedPanel({ booking, fresh }: { booking: BookingDetail; fresh: boo
             <Check size={24} strokeWidth={3} />
           </span>
           <p className="mt-5 text-[11px] font-semibold text-success-700">
-            {fresh ? 'Payment verified · booking confirmed' : 'Booking already confirmed'}
+            {fresh ? 'Payment confirmed · booking confirmed' : 'Booking already confirmed'}
           </p>
           <h1 className="mt-2 font-display text-[clamp(2.3rem,5vw,3.8rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-ink-950">
             You&apos;re in.
@@ -94,10 +90,9 @@ function ConfirmedPanel({ booking, fresh }: { booking: BookingDetail; fresh: boo
             The seats are yours.
           </h1>
           <p className="mt-4 max-w-xl text-[13px] leading-6 text-ink-600">
-            {booking.ticketCount} signed QR{' '}
-            {booking.ticketCount === 1 ? 'ticket has' : 'tickets have'} been issued for{' '}
-            {booking.event.title}. They stay available in your bookings, and each one can be
-            redeemed only once at the door.
+            {booking.ticketCount} QR {booking.ticketCount === 1 ? 'ticket has' : 'tickets have'}{' '}
+            been issued for {booking.event.title}. They stay available in your bookings, and each
+            one can be redeemed only once at the door.
           </p>
 
           <div className="mt-6 grid gap-2 rounded-2xl border border-line bg-canvas p-2 sm:grid-cols-3">
@@ -122,7 +117,10 @@ function ConfirmedPanel({ booking, fresh }: { booking: BookingDetail; fresh: boo
 
           <div className="mt-6 flex flex-wrap gap-2.5">
             {booking.tickets[0] ? (
-              <Link to={`/tickets/${booking.tickets[0].id}`} className={buttonStyles({ size: 'md' })}>
+              <Link
+                to={`/tickets/${booking.tickets[0].id}`}
+                className={buttonStyles({ size: 'md' })}
+              >
                 Open first QR ticket
                 <ArrowUpRight size={14} />
               </Link>
@@ -149,7 +147,7 @@ function ConfirmedPanel({ booking, fresh }: { booking: BookingDetail; fresh: boo
             </span>
             <span className="inline-flex items-center gap-1.5">
               <FlaskConical size={12} className="text-accent-strong" />
-              Test payment · no real money
+              Test payment · no real charge
             </span>
           </div>
         </div>
@@ -251,7 +249,7 @@ export function CheckoutPage() {
       setNotice({
         tone: 'warning',
         message:
-          'Payment was captured but could not be confirmed safely. The booking is under review and no tickets were issued.',
+          'We received your payment but could not confirm it automatically. The booking is under review and no tickets were issued.',
       });
     }
 
@@ -277,7 +275,7 @@ export function CheckoutPage() {
         setNotice({
           tone: 'error',
           message:
-            'The mock gateway declined this payment. No tickets were issued and your seats are still held — try again or use the success path.',
+            'The test payment was declined. No tickets were issued and your seats are still held — try again or simulate a successful payment.',
         });
         return;
       }
@@ -293,7 +291,7 @@ export function CheckoutPage() {
         message:
           cause instanceof ApiError
             ? cause.message
-            : 'The payment verification call failed. Nothing was confirmed; check your bookings before retrying.',
+            : 'We could not confirm the payment. Nothing was confirmed; check your bookings before retrying.',
       });
     } finally {
       setIsPaying(false);
@@ -306,7 +304,7 @@ export function CheckoutPage() {
     if (!session.keyId) {
       setNotice({
         tone: 'error',
-        message: 'Razorpay is selected but no test Key ID is configured on the server.',
+        message: 'Online payments are not configured yet. Your seats are still held.',
       });
       return;
     }
@@ -321,7 +319,7 @@ export function CheckoutPage() {
         setNotice({
           tone: 'error',
           message:
-            'Razorpay checkout could not load. Check your connection, or ask the operator to use mock mode locally.',
+            'The payment window could not load. Check your connection and try again. Your seats are still held.',
         });
         setIsPaying(false);
         return;
@@ -352,7 +350,7 @@ export function CheckoutPage() {
                 message:
                   cause instanceof ApiError
                     ? cause.message
-                    : 'We could not verify the Razorpay payment. Check your bookings before paying again.',
+                    : 'We could not confirm this payment. Check your bookings before paying again.',
               });
             })
             .finally(() => setIsPaying(false));
@@ -363,7 +361,7 @@ export function CheckoutPage() {
             setNotice({
               tone: 'info',
               message:
-                'Razorpay checkout closed. Your seats are still held until the timer ends; you can retry before then.',
+                'Payment was closed. Your seats are still held until the timer ends; you can retry before then.',
             });
           },
         },
@@ -374,7 +372,7 @@ export function CheckoutPage() {
         setNotice({
           tone: 'error',
           message:
-            'Razorpay reported a failed payment. No tickets were issued. You can retry while the hold lasts.',
+            'The payment did not go through. No tickets were issued. You can retry while the hold lasts.',
         });
       });
 
@@ -386,7 +384,7 @@ export function CheckoutPage() {
         message:
           cause instanceof ApiError
             ? cause.message
-            : 'Could not open Razorpay checkout. Your seats are still held.',
+            : 'Could not open the payment window. Your seats are still held.',
       });
     }
   }
@@ -441,7 +439,12 @@ export function CheckoutPage() {
 
   const closed = booking.status !== 'PENDING_PAYMENT' || !checkout || expiredNow;
   const urgent = remainingSeconds <= 60;
-  const modeLabel = checkout?.mode === 'razorpay' ? 'Razorpay test mode' : 'Mock gateway';
+  const modeLabel =
+    checkout?.mode === 'razorpay'
+      ? 'Razorpay test mode · No real charge'
+      : import.meta.env.DEV
+        ? 'Test gateway · No real charge'
+        : 'Payments unavailable';
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
@@ -454,7 +457,7 @@ export function CheckoutPage() {
           Back to booking
         </Link>
         <span className="rounded-full border border-line bg-surface px-3 py-1.5 text-[10px] font-semibold text-ink-500">
-          {modeLabel} · Test only
+          {modeLabel}
         </span>
       </div>
 
@@ -465,8 +468,8 @@ export function CheckoutPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-[13px] leading-6 text-ink-600">
           {closed
-            ? 'The payment window closed before a verified payment arrived. The seats were released and no tickets were issued.'
-            : 'Your seats are held while you pay. EventSync verifies the payment signature, status, amount, and currency on the server before it allocates seats and signs tickets.'}
+            ? 'The payment window closed before payment was confirmed. The seats were released and no tickets were issued.'
+            : 'Your seats are held while you pay. We confirm your payment before issuing tickets and releasing your seats.'}
         </p>
       </div>
 
@@ -476,7 +479,7 @@ export function CheckoutPage() {
             <AlertTriangle size={18} className="mt-0.5 shrink-0 text-danger-600" />
             <div>
               <p className="text-[10px] font-semibold text-danger-600">
-                Payment captured · review required
+                Payment received · review required
               </p>
               <h2 className="mt-2 font-display text-[26px] font-bold tracking-[-0.03em] text-ink-950">
                 No tickets were issued.
@@ -552,7 +555,7 @@ export function CheckoutPage() {
 
               <div className="mt-3 flex items-end justify-between gap-4 border-t border-line pt-4">
                 <div>
-                  <p className="text-[10px] font-semibold text-ink-500">Server total</p>
+                  <p className="text-[10px] font-semibold text-ink-500">Order total</p>
                   <p className="mt-0.5 text-[10px] text-ink-400">No fees added</p>
                 </div>
                 <p className="tabular font-display text-[30px] font-extrabold leading-none tracking-[-0.04em] text-ink-950">
@@ -565,10 +568,10 @@ export function CheckoutPage() {
               <p className="text-[11px] font-semibold text-ink-500">What happens when you pay</p>
               <ol className="mt-4 space-y-3">
                 {[
-                  'The gateway returns a payment ID and signature.',
-                  'EventSync verifies the signature, status, amount, and currency on the server.',
-                  'Seats are allocated inside one locked transaction and QR tickets are signed.',
-                  'The webhook can replay safely; duplicate events never issue extra tickets.',
+                  'You complete payment with our payment partner.',
+                  'We confirm the payment before issuing anything.',
+                  'Your seats are assigned and your QR tickets are issued.',
+                  'Your tickets are ready instantly in your EventSync account.',
                 ].map((step, index) => (
                   <li key={step} className="grid grid-cols-[28px_1fr] gap-3">
                     <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-wash-soft text-[9px] font-bold text-action-hover">
@@ -634,21 +637,25 @@ export function CheckoutPage() {
                   </Link>
                   <Link
                     to="/bookings"
-                    className={buttonStyles({ variant: 'secondary', size: 'md', className: 'w-full' })}
+                    className={buttonStyles({
+                      variant: 'secondary',
+                      size: 'md',
+                      className: 'w-full',
+                    })}
                   >
                     My bookings
                   </Link>
                 </div>
-              ) : checkout?.mode === 'mock' ? (
+              ) : checkout?.mode === 'mock' && import.meta.env.DEV ? (
                 <div className="mt-4 space-y-3">
                   <div className="rounded-xl border border-dashed border-line-strong bg-canvas px-3 py-3">
                     <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
                       <FlaskConical size={12} />
-                      Local mock gateway
+                      Test payment mode
                     </p>
                     <p className="mt-1.5 text-[10px] leading-4 text-ink-500">
-                      No Razorpay keys are configured. Use the test controls below to exercise the
-                      real verification and booking pipeline.
+                      No real payment will be taken. Choose an outcome below to continue through the
+                      booking flow.
                     </p>
                   </div>
                   <Button
@@ -659,7 +666,7 @@ export function CheckoutPage() {
                     disabled={isPaying}
                   >
                     <CreditCard size={15} />
-                    {isPaying ? 'Verifying payment…' : 'Pay with mock success'}
+                    {isPaying ? 'Confirming payment…' : 'Pay with test success'}
                   </Button>
                   <Button
                     type="button"
@@ -672,6 +679,29 @@ export function CheckoutPage() {
                     Simulate failed payment
                   </Button>
                 </div>
+              ) : checkout?.mode === 'mock' ? (
+                <div className="mt-4 space-y-3">
+                  <div className="rounded-xl border border-dashed border-line-strong bg-canvas px-3 py-3">
+                    <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
+                      <CreditCard size={12} />
+                      Online payment unavailable
+                    </p>
+                    <p className="mt-1.5 text-[10px] leading-4 text-ink-500">
+                      Payments are not enabled on this site yet. Your seats stay held until the
+                      timer ends, and nothing will be charged.
+                    </p>
+                  </div>
+                  <Link
+                    to={`/bookings/${booking.id}`}
+                    className={buttonStyles({
+                      variant: 'secondary',
+                      size: 'md',
+                      className: 'w-full',
+                    })}
+                  >
+                    Back to booking
+                  </Link>
+                </div>
               ) : (
                 <div className="mt-4 space-y-3">
                   <Button
@@ -682,10 +712,10 @@ export function CheckoutPage() {
                     disabled={isPaying}
                   >
                     <CreditCard size={15} />
-                    {isPaying ? 'Opening Razorpay…' : 'Pay with Razorpay'}
+                    {isPaying ? 'Opening payment…' : 'Pay securely'}
                   </Button>
                   <p className="text-center text-[10px] leading-4 text-ink-400">
-                    Standard Checkout · Razorpay test keys
+                    Secure checkout · Test payments only
                   </p>
                 </div>
               )}
@@ -693,15 +723,15 @@ export function CheckoutPage() {
               <div className="mt-5 flex items-start gap-2 border-t border-line pt-4">
                 <ShieldCheck size={14} className="mt-0.5 shrink-0 text-accent-strong" />
                 <p className="text-[10px] leading-4 text-ink-500">
-                  Prices come from the server. A frontend amount or success callback is never
-                  trusted.
+                  The amount above is final for this order. No extra fees are added at payment.
                 </p>
               </div>
             </div>
 
             {!closed && booking.status === 'PENDING_PAYMENT' ? (
               <p className="mt-3 px-1 text-[10px] leading-4 text-ink-400">
-                Unpaid holds expire automatically · Tickets are issued only after verified capture
+                Unpaid holds expire automatically · Tickets are issued only after payment is
+                confirmed
               </p>
             ) : null}
           </aside>

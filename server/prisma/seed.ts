@@ -4,7 +4,7 @@ import { PrismaClient, type EventStatus, type Role } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-const demoUsers: Array<{
+const seedUsers: Array<{
   name: string;
   email: string;
   password: string;
@@ -23,7 +23,7 @@ const demoUsers: Array<{
     role: 'ORGANIZER',
   },
   {
-    name: 'Dev Admin',
+    name: 'Riya Sharma',
     email: 'admin@eventsync.dev',
     password: 'Admin@1234',
     role: 'ADMIN',
@@ -59,7 +59,7 @@ type EventSeed = {
 const unsplash = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=85`;
 
-const demoEvents: EventSeed[] = [
+const seedEvents: EventSeed[] = [
   {
     id: '8f1e2a10-0001-4c01-8a01-000000000001',
     title: 'Midnight Frequencies',
@@ -118,7 +118,9 @@ const demoEvents: EventSeed[] = [
     durationHours: 3,
     status: 'PUBLISHED',
     maxSeatsPerOrder: 2,
-    sections: [{ name: 'Studio Seat', priceMinor: 180_000, rowCount: 3, seatsPerRow: 6, sortOrder: 0 }],
+    sections: [
+      { name: 'Studio Seat', priceMinor: 180_000, rowCount: 3, seatsPerRow: 6, sortOrder: 0 },
+    ],
   },
   {
     id: '8f1e2a10-0004-4c01-8a01-000000000004',
@@ -178,7 +180,9 @@ const demoEvents: EventSeed[] = [
     durationHours: 2,
     status: 'PUBLISHED',
     maxSeatsPerOrder: 2,
-    sections: [{ name: 'Listening Room', priceMinor: 60_000, rowCount: 4, seatsPerRow: 8, sortOrder: 0 }],
+    sections: [
+      { name: 'Listening Room', priceMinor: 60_000, rowCount: 4, seatsPerRow: 8, sortOrder: 0 },
+    ],
   },
   {
     id: '8f1e2a10-0007-4c01-8a01-000000000007',
@@ -223,7 +227,7 @@ const demoEvents: EventSeed[] = [
     id: '8f1e2a10-0009-4c01-8a01-000000000009',
     title: 'Rooftop Brass & Bourbon',
     description:
-      'A six-piece brass band, a rooftop, and a short cocktail list. Still shaping the room and the second set.',
+      'A six-piece brass band, a rooftop at golden hour, and a short cocktail list built for the set break. An easy Friday with room to dance and a view over the city.',
     category: 'Live Music',
     venueName: 'The Terrace at Hudson',
     address: 'Indiranagar, Bengaluru',
@@ -286,9 +290,7 @@ async function seedEvent(organizerId: string, seed: EventSeed) {
       data: {
         ...metadata,
         publishedAt:
-          seed.status === 'PUBLISHED'
-            ? (existing.publishedAt ?? new Date())
-            : existing.publishedAt,
+          seed.status === 'PUBLISHED' ? (existing.publishedAt ?? new Date()) : existing.publishedAt,
       },
     });
     return;
@@ -335,21 +337,21 @@ async function seedEvent(organizerId: string, seed: EventSeed) {
 async function main() {
   const rounds = Number(process.env.BCRYPT_ROUNDS ?? 12);
 
-  for (const demo of demoUsers) {
-    const passwordHash = await bcrypt.hash(demo.password, rounds);
+  for (const account of seedUsers) {
+    const passwordHash = await bcrypt.hash(account.password, rounds);
 
     await prisma.user.upsert({
-      where: { email: demo.email },
+      where: { email: account.email },
       update: {
-        name: demo.name,
+        name: account.name,
         passwordHash,
-        role: demo.role,
+        role: account.role,
       },
       create: {
-        name: demo.name,
-        email: demo.email,
+        name: account.name,
+        email: account.email,
         passwordHash,
-        role: demo.role,
+        role: account.role,
       },
     });
   }
@@ -358,12 +360,12 @@ async function main() {
     where: { email: 'organizer@eventsync.dev' },
   });
 
-  for (const seed of demoEvents) {
+  for (const seed of seedEvents) {
     await seedEvent(organizer.id, seed);
   }
 
-  const published = demoEvents.filter((seed) => seed.status === 'PUBLISHED').length;
-  const seats = demoEvents.reduce(
+  const published = seedEvents.filter((seed) => seed.status === 'PUBLISHED').length;
+  const seats = seedEvents.reduce(
     (total, seed) =>
       total +
       seed.sections.reduce(
@@ -373,9 +375,9 @@ async function main() {
     0,
   );
 
-  console.log('Seeded demo accounts:');
-  for (const demo of demoUsers) {
-    console.log(`  ${demo.role.padEnd(9)} ${demo.email} / ${demo.password}`);
+  console.log('Seeded test accounts:');
+  for (const account of seedUsers) {
+    console.log(`  ${account.role.padEnd(9)} ${account.email} / ${account.password}`);
   }
   console.log(`Seeded ${published} published events and 1 draft (${seats} seats).`);
 }

@@ -24,7 +24,9 @@ const confirmCopy: Record<ModerationAction, (title: string) => string> = {
 };
 
 function isEventStatus(value: string | null): value is EventStatus {
-  return value === 'DRAFT' || value === 'PUBLISHED' || value === 'UNPUBLISHED' || value === 'ARCHIVED';
+  return (
+    value === 'DRAFT' || value === 'PUBLISHED' || value === 'UNPUBLISHED' || value === 'ARCHIVED'
+  );
 }
 
 export function AdminEventsPage() {
@@ -102,9 +104,7 @@ export function AdminEventsPage() {
       setNotice({
         tone: 'error',
         text:
-          caught instanceof ApiError
-            ? caught.message
-            : 'Could not moderate this event right now.',
+          caught instanceof ApiError ? caught.message : 'Could not moderate this event right now.',
       });
     } finally {
       setBusyId(null);
@@ -118,7 +118,7 @@ export function AdminEventsPage() {
     <AdminLayout
       eyebrow="Moderation"
       title="Moderate rooms, not history."
-      description="Unpublishing and archiving stop new sales. Confirmed tickets stay valid, and every moderation action lands in the append-only audit trail."
+      description="Unpublishing and archiving stop new sales. Confirmed tickets stay valid, and every moderation action lands in the permanent audit trail."
     >
       {notice ? (
         <PaperNotice tone={notice.tone} className="mb-5">
@@ -204,7 +204,10 @@ export function AdminEventsPage() {
       ) : loading ? (
         <div className="mt-3 space-y-2" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((row) => (
-            <div key={row} className="h-20 animate-pulse rounded-xl border border-line bg-surface-soft" />
+            <div
+              key={row}
+              className="h-20 animate-pulse rounded-xl border border-line bg-surface-soft"
+            />
           ))}
         </div>
       ) : events.length === 0 ? (
@@ -243,7 +246,10 @@ export function AdminEventsPage() {
                   const busy = busyId === event.id;
 
                   return (
-                    <tr key={event.id} className="align-middle transition-colors hover:bg-surface-soft/50">
+                    <tr
+                      key={event.id}
+                      className="align-middle transition-colors hover:bg-surface-soft/50"
+                    >
                       <td className="px-3 py-3.5 first:pl-5">
                         <p className="max-w-64 truncate text-[12px] font-medium text-ink-900">
                           {event.title}
@@ -347,8 +353,7 @@ export function AdminEventsPage() {
           Previous
         </button>
         <p className="text-[10px] text-ink-400">
-          Page {Math.floor(offset / PAGE_SIZE) + 1} of{' '}
-          {Math.max(1, Math.ceil(total / PAGE_SIZE))}
+          Page {Math.floor(offset / PAGE_SIZE) + 1} of {Math.max(1, Math.ceil(total / PAGE_SIZE))}
         </p>
         <button
           type="button"

@@ -60,7 +60,7 @@ const steps = [
   {
     icon: ScanLine,
     title: 'Walk in with a ticket',
-    body: 'Your QR entry code is issued after payment is verified, then checked against the server at the door.',
+    body: 'Your QR entry code is issued after payment is confirmed, then checked at the door.',
   },
 ];
 
@@ -68,7 +68,7 @@ const principles = [
   {
     icon: LockKeyhole,
     title: 'One seat, one owner',
-    body: 'PostgreSQL allocates each seat exactly once. Redis coordinates the race; the database is the final word.',
+    body: 'Every seat is reserved for one person at a time, so two people can never buy the same seat.',
   },
   {
     icon: ShieldCheck,
@@ -78,7 +78,7 @@ const principles = [
   {
     icon: Ticket,
     title: 'Tickets that verify',
-    body: 'Signed, versioned QR codes are checked server-side. A ticket is only real when the room says it is.',
+    body: 'Every QR code is unique and checked at the door. A ticket is only valid once.',
   },
 ];
 
@@ -189,9 +189,7 @@ export function HomePage() {
   const featuredIds = new Set(featuredRow.map((event) => event.id));
   const weekEvents = events.filter((event) => isThisWeek(event.startsAt));
   const candidatePool = weekEvents.length > 0 ? weekEvents : events;
-  let trending = candidatePool
-    .filter((event) => !featuredIds.has(event.id))
-    .slice(0, 4);
+  let trending = candidatePool.filter((event) => !featuredIds.has(event.id)).slice(0, 4);
 
   if (trending.length === 0) {
     trending = events.filter((event) => !featuredIds.has(event.id)).slice(0, 4);
@@ -288,7 +286,10 @@ export function HomePage() {
                   </select>
                 </div>
 
-                <button type="submit" className={buttonStyles({ size: 'md', className: 'w-full sm:w-auto' })}>
+                <button
+                  type="submit"
+                  className={buttonStyles({ size: 'md', className: 'w-full sm:w-auto' })}
+                >
                   Find events
                   <ArrowRight size={15} />
                 </button>
@@ -318,7 +319,7 @@ export function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={13} className="text-accent-strong" />
-                  Server-verified entry
+                  Verified entry
                 </span>
               </div>
             </div>
@@ -390,7 +391,9 @@ export function HomePage() {
                     <p className="text-[11px] font-semibold text-ink-950">
                       {featured.seatCount.toLocaleString('en-IN')} seats in this room
                     </p>
-                    <p className="text-[10px] text-ink-500">Live availability, updated in real time</p>
+                    <p className="text-[10px] text-ink-500">
+                      Live availability, updated in real time
+                    </p>
                   </div>
                 </div>
               ) : null}
@@ -487,7 +490,9 @@ export function HomePage() {
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
             <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
               <div>
-                <p className="eyebrow">{weekEvents.length > 0 ? 'Trending this week' : 'Coming up next'}</p>
+                <p className="eyebrow">
+                  {weekEvents.length > 0 ? 'Trending this week' : 'Coming up next'}
+                </p>
                 <h2 className="mt-2 max-w-sm font-display text-[30px] font-extrabold leading-[1.02] tracking-[-0.04em] text-ink-950 sm:text-[38px]">
                   The calendar is filling up
                 </h2>
@@ -532,7 +537,9 @@ export function HomePage() {
                   <div>
                     <p className="text-[13px] font-semibold text-ink-950">{category}</p>
                     <p className="text-[10px] text-ink-400">
-                      {loading ? 'Loading listings' : `${categoryCounts.get(category) ?? 0} events listed`}
+                      {loading
+                        ? 'Loading listings'
+                        : `${categoryCounts.get(category) ?? 0} events listed`}
                     </p>
                   </div>
                 </div>
@@ -609,15 +616,14 @@ export function HomePage() {
             </h2>
             <p className="mt-5 max-w-lg text-[14px] leading-7 text-ink-600">
               No mystery attachments. No “check your email” dead ends. Your entry code is issued
-              only after payment is verified and checked against the server every time it is
-              scanned.
+              after payment is confirmed and checked every time it is scanned at the door.
             </p>
 
             <div className="mt-7 space-y-3 border-t border-line pt-6">
               {[
                 'One ticket per confirmed seat',
-                'Signed, versioned QR payload',
-                'Redeemed once, recorded server-side',
+                'Unique QR entry code',
+                'Redeemed once at the door',
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
@@ -642,7 +648,9 @@ export function HomePage() {
                     {featured?.title ?? 'Your next live event'}
                   </p>
                   <p className="mt-1 text-[11px] text-ink-500">
-                    {featured ? formatEventDateLong(featured.startsAt, featured.timezone) : 'Date shown after booking'}
+                    {featured
+                      ? formatEventDateLong(featured.startsAt, featured.timezone)
+                      : 'Date shown after booking'}
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full bg-volt px-2.5 py-1 text-[9px] font-bold text-night">
@@ -669,14 +677,19 @@ export function HomePage() {
                 </div>
                 <div>
                   <p className="text-[9px] font-semibold text-ink-400">Status</p>
-                  <p className="mt-1 text-[12px] font-semibold text-success-700">Issued after payment</p>
+                  <p className="mt-1 text-[12px] font-semibold text-success-700">
+                    Issued after payment
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4 border-t border-dashed border-line-strong pt-5">
-                <div className="qr-fabric h-20 w-20 shrink-0 rounded-lg border border-line" aria-hidden="true" />
+                <div
+                  className="qr-fabric h-20 w-20 shrink-0 rounded-lg border border-line"
+                  aria-hidden="true"
+                />
                 <div>
-                  <p className="text-[11px] font-semibold text-ink-900">Signed entry code</p>
+                  <p className="text-[11px] font-semibold text-ink-900">QR entry code</p>
                   <p className="mt-1 text-[10px] leading-5 text-ink-500">
                     Checked against EventSync at the door. One scan, one entry.
                   </p>
@@ -690,12 +703,12 @@ export function HomePage() {
       <section className="border-t border-line bg-surface-soft/70">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="max-w-2xl">
-            <p className="eyebrow">The quiet engineering</p>
+            <p className="eyebrow">The EventSync standard</p>
             <h2 className="mt-2 font-display text-[30px] font-extrabold leading-[1.02] tracking-[-0.04em] text-ink-950 sm:text-[38px]">
-              Built for the room, not the demo.
+              Built for the room.
             </h2>
             <p className="mt-3 text-[13px] leading-6 text-ink-600">
-              Every seat has one owner, every hold has a clock, and every payment has a paper trail.
+              Every seat has one owner, every hold has a clock, and every payment is accounted for.
             </p>
           </div>
 

@@ -96,8 +96,8 @@ export function EventDetailPage() {
           This event is closed or never existed.
         </h1>
         <p className="mt-4 max-w-lg text-[13px] leading-6 text-ink-600">
-          Only published events appear here. The organizer may have unpublished it, or the link
-          may be old.
+          Only published events appear here. The organizer may have unpublished it, or the link may
+          be old.
         </p>
         <Link to="/events" className={`${buttonStyles({ size: 'md' })} mt-7 self-start`}>
           <ArrowLeft size={14} />
@@ -359,22 +359,22 @@ export function EventDetailPage() {
 
             {event.seatCount > 0 ? (
               <p className="mt-3 text-center text-[10px] text-ink-400">
-                Payment is taken at checkout · test mode only
+                Test payment at checkout · No real money is charged
               </p>
             ) : null}
 
             <div className="mt-5 space-y-2.5 border-t border-line pt-4">
               <p className="flex items-center gap-2 text-[11px] text-ink-600">
                 <ShieldCheck size={14} className="text-accent-strong" />
-                Verified payment before tickets are issued
+                Tickets issued after payment is confirmed
               </p>
               <p className="flex items-center gap-2 text-[11px] text-ink-600">
                 <LockKeyhole size={14} className="text-accent-strong" />
-                One owner per seat, enforced in the database
+                One owner per seat — no double bookings
               </p>
               <p className="flex items-center gap-2 text-[11px] text-ink-600">
                 <ScanLine size={14} className="text-accent-strong" />
-                Signed QR entry checked at the door
+                QR entry checked at the door
               </p>
             </div>
 

@@ -123,11 +123,11 @@ export function OrganizerLayout({
                 <ShieldCheck size={15} />
               </span>
               <p className="mt-3 font-display text-[15px] font-bold leading-snug">
-                Live data only
+                Your numbers, live
               </p>
               <p className="mt-1.5 text-[11px] leading-5 text-white/55">
-                Every number on this desk is read from PostgreSQL. No demo metrics, no simulated
-                revenue.
+                Revenue, bookings, and door activity update as they happen across every event you
+                run.
               </p>
             </div>
           </aside>
@@ -164,7 +164,9 @@ export function OrganizerLayout({
                   {title}
                 </h1>
                 {description ? (
-                  <p className="mt-2.5 max-w-2xl text-[12px] leading-6 text-ink-500">{description}</p>
+                  <p className="mt-2.5 max-w-2xl text-[12px] leading-6 text-ink-500">
+                    {description}
+                  </p>
                 ) : null}
               </div>
               {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}

@@ -13,15 +13,15 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <Brand />
             <p className="mt-4 text-[13px] leading-6 text-ink-500">
-              Discover live events, hold your seats in real time, and walk in with a ticket that
-              is verified at the door.
+              Discover live events, hold your seats in real time, and walk in with a ticket that is
+              verified at the door.
             </p>
             <a
-              href="mailto:hello@eventsync.dev"
+              href="mailto:support@eventsync.dev"
               className="mt-5 inline-flex items-center gap-2 text-[12px] font-medium text-ink-700 transition-colors hover:text-action-hover"
             >
               <Mail size={14} />
-              hello@eventsync.dev
+              support@eventsync.dev
             </a>
           </div>
 
@@ -67,10 +67,16 @@ export function SiteFooter() {
               <Link to="/organizer" className="block transition-colors hover:text-action-hover">
                 Organizer dashboard
               </Link>
-              <Link to="/organizer/events" className="block transition-colors hover:text-action-hover">
+              <Link
+                to="/organizer/events"
+                className="block transition-colors hover:text-action-hover"
+              >
                 Manage events
               </Link>
-              <Link to="/organizer/tickets" className="block transition-colors hover:text-action-hover">
+              <Link
+                to="/organizer/tickets"
+                className="block transition-colors hover:text-action-hover"
+              >
                 Door desk
               </Link>
               <a
@@ -88,7 +94,7 @@ export function SiteFooter() {
           <span>© {new Date().getFullYear()} EventSync. Built for real rooms and real seats.</span>
           <span className="inline-flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-volt-strong" aria-hidden="true" />
-            Live seat holds and QR tickets · Payments in test mode
+            Live seat holds and QR tickets · Test payments only
           </span>
         </div>
       </div>

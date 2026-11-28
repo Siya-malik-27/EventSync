@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EventSync">
+  <rect width="64" height="64" rx="14" fill="#12100d" />
+  <path d="M18 16h28v8H27v6h16v8H27v6h19v8H18z" fill="#d4f000" />
+  <circle cx="47" cy="47" r="4" fill="#f7f3ec" />
+</svg>

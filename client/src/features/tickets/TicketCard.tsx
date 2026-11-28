@@ -17,13 +17,7 @@ const ticketStatusLabels: Record<TicketStatus, string> = {
   VOID: 'Void',
 };
 
-export function TicketCard({
-  ticket,
-  large = false,
-}: {
-  ticket: TicketDetail;
-  large?: boolean;
-}) {
+export function TicketCard({ ticket, large = false }: { ticket: TicketDetail; large?: boolean }) {
   const [copied, setCopied] = useState(false);
 
   async function copyToken() {
@@ -116,14 +110,14 @@ export function TicketCard({
           <div className="min-w-0">
             <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#17150f]">
               <ScanLine size={12} />
-              Signed entry code
+              QR entry code
             </p>
             <p className="mt-2 break-all text-[9px] leading-4 text-[#867a6e]">
               {ticket.qrToken.slice(0, 42)}…
             </p>
             <p className="mt-2.5 text-[10px] leading-4 text-[#6c6156]">
-              The door verifies this online and redeems it once. Screenshots work, duplicates do
-              not.
+              The door checks this code online and admits it once. A screenshot works; a duplicate
+              does not.
             </p>
             <button
               type="button"
@@ -141,7 +135,9 @@ export function TicketCard({
         <span className="text-[9px] font-medium text-[#867a6e]">
           {ticket.status === 'REDEEMED' && ticket.redeemedAt
             ? `Redeemed ${new Date(ticket.redeemedAt).toLocaleString('en-IN')}`
-            : `QR v${ticket.qrVersion} · Test mode`}
+            : ticket.status === 'VOID'
+              ? 'This ticket is no longer valid'
+              : 'Test payment · no real charge'}
         </span>
         <span className="text-[9px] font-semibold text-[#17150f]">One seat · one scan</span>
       </div>

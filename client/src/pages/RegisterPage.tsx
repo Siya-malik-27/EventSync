@@ -74,7 +74,7 @@ export function RegisterPage() {
         <Field
           label="Your name"
           autoComplete="name"
-          placeholder="Aarav Mehta"
+          placeholder="Your full name"
           error={errors.name?.message}
           {...register('name')}
         />
@@ -115,7 +115,7 @@ export function RegisterPage() {
       </form>
 
       <p className="mt-6 border-t border-line pt-5 text-[10px] leading-5 text-ink-400">
-        Accounts are free. Payments are test-mode only while EventSync is in development.
+        Accounts are free. Payments are currently in test mode — no real money is charged.
       </p>
     </AuthLayout>
   );

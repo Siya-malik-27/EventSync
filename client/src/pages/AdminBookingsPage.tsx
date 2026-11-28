@@ -1,11 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, RefreshCw, Search } from 'lucide-react';
-import type {
-  AdminBookingSummary,
-  BookingStatus,
-  PaymentStatus,
-} from '@eventsync/shared';
+import type { AdminBookingSummary, BookingStatus, PaymentStatus } from '@eventsync/shared';
 import { PaperNotice } from '../components/paper/PaperNotice';
 import { buttonStyles } from '../components/ui/button-styles';
 import { AdminLayout } from '../features/admin/AdminLayout';
@@ -84,9 +80,7 @@ export function AdminBookingsPage() {
       } catch (caught) {
         if (active) {
           setError(
-            caught instanceof ApiError
-              ? caught.message
-              : 'Could not load bookings right now.',
+            caught instanceof ApiError ? caught.message : 'Could not load bookings right now.',
           );
         }
       } finally {
@@ -137,7 +131,7 @@ export function AdminBookingsPage() {
                 type="search"
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
-                placeholder="e.g. ES-… or asha@example.com"
+                placeholder="Reference, customer, or event"
                 className="field-input pl-9"
               />
             </div>
@@ -217,7 +211,10 @@ export function AdminBookingsPage() {
       ) : loading ? (
         <div className="mt-3 space-y-2" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((row) => (
-            <div key={row} className="h-20 animate-pulse rounded-xl border border-line bg-surface-soft" />
+            <div
+              key={row}
+              className="h-20 animate-pulse rounded-xl border border-line bg-surface-soft"
+            />
           ))}
         </div>
       ) : bookings.length === 0 ? (
@@ -260,7 +257,10 @@ export function AdminBookingsPage() {
               </thead>
               <tbody className="divide-y divide-line">
                 {bookings.map((booking) => (
-                  <tr key={booking.id} className="align-middle transition-colors hover:bg-surface-soft/50">
+                  <tr
+                    key={booking.id}
+                    className="align-middle transition-colors hover:bg-surface-soft/50"
+                  >
                     <td className="px-3 py-3.5 first:pl-5">
                       <p className="tabular text-[10px] font-semibold text-ink-900">
                         {booking.reference}
@@ -330,8 +330,7 @@ export function AdminBookingsPage() {
           Previous
         </button>
         <p className="text-[10px] text-ink-400">
-          Page {Math.floor(offset / PAGE_SIZE) + 1} of{' '}
-          {Math.max(1, Math.ceil(total / PAGE_SIZE))}
+          Page {Math.floor(offset / PAGE_SIZE) + 1} of {Math.max(1, Math.ceil(total / PAGE_SIZE))}
         </p>
         <button
           type="button"

@@ -134,7 +134,7 @@ export function TicketPage() {
               All bookings
             </Link>
             <span className="rounded-full border border-line bg-canvas px-3 py-1.5 text-[10px] font-semibold text-ink-500">
-              {ticket.bookingReference} · QR v{ticket.qrVersion}
+              {ticket.bookingReference}
             </span>
           </div>
 
@@ -144,8 +144,8 @@ export function TicketPage() {
               One seat. One scan.
             </h1>
             <p className="mt-3 max-w-2xl text-[13px] leading-6 text-ink-600">
-              Show this QR at the door. The organizer verifies it online, and the server redeems it
-              exactly once — screenshots are fine, duplicate entries are not.
+              Show this QR at the door. The organizer checks it online and admits it exactly once —
+              screenshots are fine, duplicate entries are not.
             </p>
           </div>
 
@@ -172,11 +172,11 @@ export function TicketPage() {
             <div className="rounded-2xl border border-line bg-surface p-5">
               <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-action-hover">
                 <ShieldCheck size={12} />
-                Signed, not guessable
+                Secure entry code
               </p>
               <p className="mt-2 text-[11px] leading-5 text-ink-500">
-                The QR contains an opaque, HMAC-signed token bound to this ticket and its QR
-                version. It carries no personal data, and the server rejects altered or old tokens.
+                Every ticket has a unique entry code. It contains no personal data, and altered or
+                outdated codes are rejected at the door.
               </p>
             </div>
 

@@ -1,6 +1,7 @@
 import type { AuditLogEntry } from '@eventsync/shared';
 import { History } from 'lucide-react';
 import { formatDateTime } from '../events/event-format';
+import { formatPaymentProvider } from '../payments/payment-format';
 
 const actionLabels: Record<string, string> = {
   USER_ROLE_CHANGED: 'User role changed',
@@ -42,9 +43,11 @@ function humanizeKey(key: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-function formatValue(value: unknown): string {
+function formatValue(value: unknown, key: string): string {
   if (value === null || value === undefined) return '—';
-  if (typeof value === 'string') return value;
+  if (typeof value === 'string') {
+    return key === 'provider' ? formatPaymentProvider(value) : value;
+  }
   if (typeof value === 'number' || typeof value === 'boolean') return String(value);
 
   try {
@@ -104,7 +107,7 @@ export function AuditTrail({
                 {metadata.map(([key, value]) => (
                   <div key={key} className="flex min-w-0 gap-2">
                     <dt className="shrink-0 text-ink-400">{humanizeKey(key)}:</dt>
-                    <dd className="min-w-0 break-words text-ink-600">{formatValue(value)}</dd>
+                    <dd className="min-w-0 break-words text-ink-600">{formatValue(value, key)}</dd>
                   </div>
                 ))}
               </dl>

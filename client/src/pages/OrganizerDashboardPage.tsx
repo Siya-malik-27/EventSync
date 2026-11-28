@@ -63,12 +63,7 @@ function MetricCard({
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <p
-          className={cn(
-            'text-[11px] font-medium',
-            accent ? 'text-on-action/60' : 'text-ink-500',
-          )}
-        >
+        <p className={cn('text-[11px] font-medium', accent ? 'text-on-action/60' : 'text-ink-500')}>
           {label}
         </p>
         <span
@@ -146,10 +141,13 @@ export function OrganizerDashboardPage() {
       eyebrow="Organizer dashboard"
       backTo={null}
       title="Every seat, accounted for."
-      description="Live totals from PostgreSQL: captured revenue, confirmed bookings, seat sell-through, and door redemptions across every room you own."
+      description="Live totals across every room you run: revenue, confirmed bookings, seat sell-through, and door check-ins."
       actions={
         <>
-          <Link to="/organizer/events" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+          <Link
+            to="/organizer/events"
+            className={buttonStyles({ variant: 'secondary', size: 'sm' })}
+          >
             Manage events
             <ArrowUpRight size={13} />
           </Link>
@@ -182,7 +180,7 @@ export function OrganizerDashboardPage() {
                 Captured across all rooms
               </h2>
               <p className="text-[10px] text-ink-400">
-                Generated {formatUpdatedAt(dashboard.generatedAt)}
+                Updated {formatUpdatedAt(dashboard.generatedAt)}
               </p>
             </div>
 
@@ -235,9 +233,9 @@ export function OrganizerDashboardPage() {
             {totals.reviewBookings > 0 ? (
               <PaperNotice tone="warning" className="mt-3">
                 {totals.reviewBookings}{' '}
-                {totals.reviewBookings === 1 ? 'booking is' : 'bookings are'} in payment review.
-                An admin must verify the provider refund before the booking closes. No seats or
-                revenue are counted for it here.
+                {totals.reviewBookings === 1 ? 'booking is' : 'bookings are'} in payment review. An
+                admin must confirm the refund with the payment provider before the booking closes.
+                No seats or revenue are counted for it here.
               </PaperNotice>
             ) : null}
           </section>
@@ -249,7 +247,10 @@ export function OrganizerDashboardPage() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h2 id="revenue-chart" className="font-display text-[18px] font-bold tracking-[-0.025em] text-ink-950">
+                  <h2
+                    id="revenue-chart"
+                    className="font-display text-[18px] font-bold tracking-[-0.025em] text-ink-950"
+                  >
                     Revenue by event
                   </h2>
                   <p className="mt-1 text-[11px] text-ink-500">Captured payments, top rooms</p>
@@ -361,8 +362,8 @@ export function OrganizerDashboardPage() {
                   Event performance
                 </h2>
                 <p className="mt-0.5 text-[11px] text-ink-500">
-                  {dashboard.events.length}{' '}
-                  {dashboard.events.length === 1 ? 'room' : 'rooms'} in your workspace
+                  {dashboard.events.length} {dashboard.events.length === 1 ? 'room' : 'rooms'} in
+                  your workspace
                 </p>
               </div>
               <Link
@@ -380,8 +381,8 @@ export function OrganizerDashboardPage() {
                   No rooms yet.
                 </p>
                 <p className="mx-auto mt-2 max-w-md text-[12px] leading-6 text-ink-500">
-                  Create a draft, shape the seats, and publish. This dashboard fills itself from
-                  real bookings — nothing is simulated.
+                  Create an event, set up your seats, and publish. Your dashboard will fill with
+                  real bookings and door activity.
                 </p>
                 <Link
                   to="/organizer/events/new"
@@ -504,22 +505,31 @@ export function OrganizerDashboardPage() {
                   </caption>
                   <thead>
                     <tr className="border-b border-line">
-                      {['Reference', 'Customer', 'Event', 'Seats', 'Amount', 'Status', 'Placed'].map(
-                        (heading) => (
-                          <th
-                            key={heading}
-                            scope="col"
-                            className="px-3 py-2.5 text-[9px] font-semibold text-ink-400 first:pl-5 last:pr-5 sm:first:pl-6 sm:last:pr-6"
-                          >
-                            {heading}
-                          </th>
-                        ),
-                      )}
+                      {[
+                        'Reference',
+                        'Customer',
+                        'Event',
+                        'Seats',
+                        'Amount',
+                        'Status',
+                        'Placed',
+                      ].map((heading) => (
+                        <th
+                          key={heading}
+                          scope="col"
+                          className="px-3 py-2.5 text-[9px] font-semibold text-ink-400 first:pl-5 last:pr-5 sm:first:pl-6 sm:last:pr-6"
+                        >
+                          {heading}
+                        </th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
                     {dashboard.recentBookings.map((booking) => (
-                      <tr key={booking.id} className="align-top transition-colors hover:bg-surface-soft/50">
+                      <tr
+                        key={booking.id}
+                        className="align-top transition-colors hover:bg-surface-soft/50"
+                      >
                         <td className="px-3 py-3 first:pl-5 sm:first:pl-6">
                           <Link
                             to={`/organizer/events/${booking.event.id}/analytics`}
@@ -528,7 +538,9 @@ export function OrganizerDashboardPage() {
                             {booking.reference}
                           </Link>
                         </td>
-                        <td className="px-3 py-3 text-[11px] text-ink-600">{booking.customerName}</td>
+                        <td className="px-3 py-3 text-[11px] text-ink-600">
+                          {booking.customerName}
+                        </td>
                         <td className="max-w-52 truncate px-3 py-3 text-[11px] text-ink-600">
                           {booking.event.title}
                         </td>

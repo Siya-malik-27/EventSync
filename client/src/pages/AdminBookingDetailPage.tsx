@@ -18,6 +18,7 @@ import { AuditTrail } from '../features/audit/AuditTrail';
 import { BookingStatusBadge } from '../features/bookings/BookingStatusBadge';
 import { paymentStatusLabels } from '../features/bookings/booking-format';
 import { formatDateTime, formatMoney } from '../features/events/event-format';
+import { formatPaymentMethod, formatPaymentProvider } from '../features/payments/payment-format';
 import { PaymentStatusBadge } from '../features/payments/PaymentStatusBadge';
 import { TicketStatusBadge } from '../features/tickets/TicketStatusBadge';
 import { ApiError } from '../lib/api';
@@ -101,9 +102,7 @@ export function AdminBookingDetailPage() {
         if (caught instanceof ApiError && caught.status === 404) {
           setNotFound(true);
         } else {
-          setError(
-            caught instanceof ApiError ? caught.message : 'Could not load this booking.',
-          );
+          setError(caught instanceof ApiError ? caught.message : 'Could not load this booking.');
         }
       } finally {
         if (active) setLoading(false);
@@ -154,9 +153,7 @@ export function AdminBookingDetailPage() {
       setNotice({
         tone: 'error',
         text:
-          caught instanceof ApiError
-            ? caught.message
-            : 'Could not cancel this booking right now.',
+          caught instanceof ApiError ? caught.message : 'Could not cancel this booking right now.',
       });
     } finally {
       setBusy(false);
@@ -279,7 +276,8 @@ export function AdminBookingDetailPage() {
                   <div className="mb-3 flex flex-wrap items-center gap-2">
                     <PaymentStatusBadge status={payment.status} />
                     <span className="text-[10px] text-ink-400">
-                      {payment.provider} · {payment.method ?? 'method unknown'}
+                      {formatPaymentProvider(payment.provider)} ·{' '}
+                      {formatPaymentMethod(payment.method)}
                     </span>
                   </div>
                   <dl className="grid gap-x-8 sm:grid-cols-2">
@@ -315,9 +313,7 @@ export function AdminBookingDetailPage() {
                       value={
                         payment.reviewResolvedAt
                           ? `${formatDateTime(payment.reviewResolvedAt)}${
-                              payment.reviewResolvedBy
-                                ? ` · ${payment.reviewResolvedBy.name}`
-                                : ''
+                              payment.reviewResolvedBy ? ` · ${payment.reviewResolvedBy.name}` : ''
                             }`
                           : '—'
                       }
