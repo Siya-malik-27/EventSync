@@ -117,9 +117,9 @@ function ConnectionPill({
     <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[10px] font-semibold text-ink-500">
       <span className="relative flex h-2 w-2">
         {connection === 'live' ? (
-          <span className="absolute inline-flex h-full w-full animate-ping bg-ember-600/50" />
+          <span className="absolute inline-flex h-full w-full animate-ping bg-accent/50" />
         ) : null}
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-ember-700" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-strong" />
       </span>
       {connection === 'connecting' ? 'Connecting live updates' : 'Live seat map'}
       {isRefreshing ? <RefreshCw size={10} className="ml-1 animate-spin" /> : null}
@@ -702,7 +702,7 @@ export function SeatSelectionPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               to={`/events/${seatMap.event.id}`}
-              className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+              className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-action-hover"
             >
               <ArrowLeft size={13} />
               Back to event
@@ -718,11 +718,11 @@ export function SeatSelectionPage() {
               </h1>
               <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-medium text-ink-500">
                 <span className="inline-flex items-center gap-2">
-                  <CalendarDays size={13} className="text-ember-700" />
+                  <CalendarDays size={13} className="text-accent-strong" />
                   {formatEventDateLong(seatMap.event.startsAt, seatMap.event.timezone)}
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <MapPin size={13} className="text-ember-700" />
+                  <MapPin size={13} className="text-accent-strong" />
                   {seatMap.event.venueName}, {seatMap.event.city}
                 </span>
               </div>
@@ -812,7 +812,7 @@ export function SeatSelectionPage() {
                 },
               ].map((step) => (
                 <div key={step.number} className="rounded-2xl border border-line bg-surface p-4">
-                  <p className="text-[10px] font-bold text-ember-700">{step.number}</p>
+                  <p className="text-[10px] font-bold text-accent-strong">{step.number}</p>
                   <p className="mt-1.5 font-display text-[16px] font-bold tracking-[-0.02em] text-ink-950">
                     {step.title}
                   </p>
@@ -842,13 +842,13 @@ export function SeatSelectionPage() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
           <p className="inline-flex items-center gap-2 text-[10px] text-ink-500">
-            <Users size={12} className="text-ember-700" />
+            <Users size={12} className="text-accent-strong" />
             {seatMap.event.seatCount} seats · {seatMap.sections.length} section
             {seatMap.sections.length === 1 ? '' : 's'}
           </p>
           <Link
             to={`/events/${seatMap.event.id}`}
-            className="inline-flex items-center gap-1 text-[10px] font-semibold text-ink-500 transition-colors hover:text-ember-800"
+            className="inline-flex items-center gap-1 text-[10px] font-semibold text-ink-500 transition-colors hover:text-action-hover"
           >
             Read the event details
             <ArrowUpRight size={11} />
@@ -863,7 +863,7 @@ export function SeatSelectionPage() {
               <>
                 <div>
                   <p className="text-[10px] font-medium text-ink-500">
-                    Held · <span className="tabular font-semibold text-ember-800">{formatCountdown(remainingSeconds)}</span> left
+                    Held · <span className="tabular font-semibold text-action-hover">{formatCountdown(remainingSeconds)}</span> left
                   </p>
                   <p className="tabular mt-0.5 font-display text-[22px] font-extrabold leading-none tracking-[-0.04em] text-ink-950">
                     {formatMoney(totalMinor, currency)}

@@ -63,7 +63,7 @@ export function RegisterPage() {
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-ember-800 underline decoration-sun-400 decoration-2 underline-offset-4 transition-colors hover:text-ember-700"
+            className="font-semibold text-action-hover underline decoration-volt decoration-2 underline-offset-4 transition-colors hover:text-accent-strong"
           >
             Sign in
           </Link>

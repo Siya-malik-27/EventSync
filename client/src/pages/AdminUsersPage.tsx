@@ -18,8 +18,8 @@ const roleLabels: Record<UserRole, string> = {
 
 const roleStyles: Record<UserRole, string> = {
   CUSTOMER: 'border-line-strong bg-surface-soft text-ink-600',
-  ORGANIZER: 'border-ember-700/20 bg-ember-50 text-ember-800',
-  ADMIN: 'border-ember-900 bg-ember-900 text-white',
+  ORGANIZER: 'border-accent-strong/20 bg-accent-wash-soft text-action-hover',
+  ADMIN: 'border-action bg-action text-on-action',
 };
 
 const PAGE_SIZE = 25;
@@ -260,7 +260,7 @@ export function AdminUsersPage() {
                         <p className="text-[12px] font-medium text-ink-900">
                           {user.name}
                           {isSelf ? (
-                            <span className="ml-2 rounded-full bg-sun-400 px-2 py-0.5 text-[9px] font-semibold text-ember-950">
+                            <span className="ml-2 rounded-full bg-volt px-2 py-0.5 text-[9px] font-semibold text-night">
                               You
                             </span>
                           ) : null}
@@ -303,7 +303,7 @@ export function AdminUsersPage() {
                                 [user.id]: event.target.value as UserRole,
                               }))
                             }
-                            className="h-9 rounded-lg border border-line-strong bg-surface px-2 text-[11px] text-ink-800 outline-none transition focus:border-ember-700 disabled:opacity-50"
+                            className="h-9 rounded-lg border border-line-strong bg-surface px-2 text-[11px] text-ink-800 outline-none transition focus:border-accent-strong disabled:opacity-50"
                           >
                             <option value="CUSTOMER">Customer</option>
                             <option value="ORGANIZER">Organizer</option>

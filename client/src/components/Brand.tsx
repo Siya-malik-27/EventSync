@@ -17,8 +17,8 @@ export function Brand({
         className,
       )}
     >
-      <span className="relative flex h-9 w-9 items-center justify-center rounded-[10px] bg-ember-900 transition-transform duration-300 group-hover:-rotate-6">
-        <span className="h-2 w-2 rotate-45 bg-sun-400" />
+      <span className="relative flex h-9 w-9 items-center justify-center rounded-[10px] bg-night transition-transform duration-300 group-hover:-rotate-6">
+        <span className="h-2 w-2 rotate-45 bg-volt" />
         <span className="absolute bottom-2 right-2 h-1.5 w-1.5 rounded-full bg-white/80" />
       </span>
       <span

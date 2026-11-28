@@ -58,18 +58,23 @@ function MetricCard({
       className={cn(
         'rounded-2xl border p-5',
         accent
-          ? 'border-ember-900 bg-ember-900 text-white shadow-[var(--shadow-card)]'
+          ? 'border-action bg-action text-on-action shadow-[var(--shadow-card)]'
           : 'border-line bg-surface shadow-[var(--shadow-card)]',
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className={cn('text-[11px] font-medium', accent ? 'text-white/60' : 'text-ink-500')}>
+        <p
+          className={cn(
+            'text-[11px] font-medium',
+            accent ? 'text-on-action/60' : 'text-ink-500',
+          )}
+        >
           {label}
         </p>
         <span
           className={cn(
             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
-            accent ? 'bg-white/10 text-sun-300' : 'bg-ember-50 text-ember-800',
+            accent ? 'bg-on-action/10 text-on-action' : 'bg-accent-wash-soft text-action-hover',
           )}
         >
           {icon}
@@ -78,12 +83,14 @@ function MetricCard({
       <p
         className={cn(
           'tabular mt-3 font-display text-[28px] font-extrabold leading-none tracking-[-0.04em]',
-          accent ? 'text-white' : 'text-ink-950',
+          accent ? 'text-on-action' : 'text-ink-950',
         )}
       >
         {value}
       </p>
-      <p className={cn('mt-2 text-[10px]', accent ? 'text-white/50' : 'text-ink-400')}>{hint}</p>
+      <p className={cn('mt-2 text-[10px]', accent ? 'text-on-action/50' : 'text-ink-400')}>
+        {hint}
+      </p>
     </div>
   );
 }
@@ -247,7 +254,7 @@ export function OrganizerDashboardPage() {
                   </h2>
                   <p className="mt-1 text-[11px] text-ink-500">Captured payments, top rooms</p>
                 </div>
-                <BarChart3 size={17} className="shrink-0 text-ember-700" aria-hidden="true" />
+                <BarChart3 size={17} className="shrink-0 text-accent-strong" aria-hidden="true" />
               </div>
 
               {revenueEvents.length === 0 ? (
@@ -264,7 +271,7 @@ export function OrganizerDashboardPage() {
                       <div className="flex items-baseline justify-between gap-3">
                         <Link
                           to={`/organizer/events/${event.id}/analytics`}
-                          className="truncate text-[11px] font-semibold text-ink-800 transition-colors hover:text-ember-800"
+                          className="truncate text-[11px] font-semibold text-ink-800 transition-colors hover:text-action-hover"
                         >
                           {event.title}
                         </Link>
@@ -274,7 +281,7 @@ export function OrganizerDashboardPage() {
                       </div>
                       <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-soft">
                         <div
-                          className="h-full rounded-full bg-ember-800"
+                          className="h-full rounded-full bg-action"
                           style={{
                             width: `${Math.max(3, (event.revenueMinor / maxRevenue) * 100)}%`,
                           }}
@@ -300,7 +307,7 @@ export function OrganizerDashboardPage() {
                   </h2>
                   <p className="mt-1 text-[11px] text-ink-500">Seats sold against capacity</p>
                 </div>
-                <UsersRound size={17} className="shrink-0 text-ember-700" aria-hidden="true" />
+                <UsersRound size={17} className="shrink-0 text-accent-strong" aria-hidden="true" />
               </div>
 
               {sellThroughEvents.length === 0 ? (
@@ -317,7 +324,7 @@ export function OrganizerDashboardPage() {
                       <div className="flex items-baseline justify-between gap-3">
                         <Link
                           to={`/organizer/events/${event.id}/analytics`}
-                          className="truncate text-[11px] font-semibold text-ink-800 transition-colors hover:text-ember-800"
+                          className="truncate text-[11px] font-semibold text-ink-800 transition-colors hover:text-action-hover"
                         >
                           {event.title}
                         </Link>
@@ -329,7 +336,7 @@ export function OrganizerDashboardPage() {
                         <div
                           className={cn(
                             'h-full rounded-full',
-                            event.sellThroughPct >= 75 ? 'bg-sun-500' : 'bg-ember-700',
+                            event.sellThroughPct >= 75 ? 'bg-volt-strong' : 'bg-accent-strong',
                           )}
                           style={{ width: `${Math.min(100, Math.max(2, event.sellThroughPct))}%` }}
                         />
@@ -360,7 +367,7 @@ export function OrganizerDashboardPage() {
               </div>
               <Link
                 to="/organizer/events"
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-action-hover transition-colors hover:text-accent-strong"
               >
                 Open event desk
                 <ArrowUpRight size={12} />
@@ -396,7 +403,7 @@ export function OrganizerDashboardPage() {
                         {event.imageUrl ? (
                           <img src={event.imageUrl} alt="" className="h-full w-full object-cover" />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-ember-900 text-white/50">
+                          <div className="flex h-full w-full items-center justify-center bg-night text-white/50">
                             <CalendarDays size={15} />
                           </div>
                         )}
@@ -422,7 +429,7 @@ export function OrganizerDashboardPage() {
                             aria-label={`${event.sellThroughPct}% of seats sold`}
                           >
                             <div
-                              className="h-full rounded-full bg-ember-700"
+                              className="h-full rounded-full bg-action"
                               style={{ width: `${Math.min(100, event.sellThroughPct)}%` }}
                             />
                           </div>
@@ -477,7 +484,7 @@ export function OrganizerDashboardPage() {
               </div>
               <Link
                 to="/organizer/events"
-                className="text-[11px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
+                className="text-[11px] font-semibold text-action-hover transition-colors hover:text-accent-strong"
               >
                 All events
               </Link>
@@ -516,7 +523,7 @@ export function OrganizerDashboardPage() {
                         <td className="px-3 py-3 first:pl-5 sm:first:pl-6">
                           <Link
                             to={`/organizer/events/${booking.event.id}/analytics`}
-                            className="text-[10px] font-semibold text-ink-800 underline decoration-line-strong underline-offset-4 transition-colors hover:text-ember-800"
+                            className="text-[10px] font-semibold text-ink-800 underline decoration-line-strong underline-offset-4 transition-colors hover:text-action-hover"
                           >
                             {booking.reference}
                           </Link>

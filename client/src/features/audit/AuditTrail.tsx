@@ -78,7 +78,7 @@ export function AuditTrail({
         return (
           <li key={entry.id} className="relative border-l border-line pl-4">
             <span
-              className="absolute -left-[4.5px] top-1.5 h-2 w-2 rounded-full bg-ember-700"
+              className="absolute -left-[4.5px] top-1.5 h-2 w-2 rounded-full bg-accent-strong"
               aria-hidden="true"
             />
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

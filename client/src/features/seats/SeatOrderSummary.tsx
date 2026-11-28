@@ -74,7 +74,7 @@ export function SeatOrderSummary({
         <div className="px-5 py-5">
           {restoringHold ? (
             <div className="flex items-center gap-2.5 rounded-xl border border-line bg-surface-soft px-4 py-5">
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink-200 border-t-ember-800" />
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink-200 border-t-action-hover" />
               <p className="text-[11px] font-medium text-ink-600">Restoring your saved hold</p>
             </div>
           ) : count === 0 ? (
@@ -94,18 +94,18 @@ export function SeatOrderSummary({
                   role="timer"
                   aria-label={`Hold expires in ${formatCountdown(remainingSeconds)}`}
                   className={cn(
-                    'mb-5 flex items-end justify-between gap-4 rounded-xl px-4 py-3.5 text-white',
-                    urgent ? 'bg-danger-500' : 'bg-ember-900',
+                    'mb-5 flex items-end justify-between gap-4 rounded-xl px-4 py-3.5 text-on-action',
+                    urgent ? 'bg-danger-500' : 'bg-action',
                   )}
                 >
                   <div>
-                    <p className="text-[9px] font-medium text-white/65">Hold expires in</p>
+                    <p className="text-[9px] font-medium text-on-action/65">Hold expires in</p>
                     <p className="tabular mt-0.5 font-display text-[36px] font-extrabold leading-none tracking-[-0.04em]">
                       {formatCountdown(remainingSeconds)}
                     </p>
-                    <p className="mt-1 text-[9px] text-white/60">Until {holdExpiryTime}</p>
+                    <p className="mt-1 text-[9px] text-on-action/60">Until {holdExpiryTime}</p>
                   </div>
-                  <Clock3 size={18} className="mb-1 shrink-0 text-white/70" />
+                  <Clock3 size={18} className="mb-1 shrink-0 text-on-action/70" />
                 </div>
               ) : null}
 
@@ -113,7 +113,7 @@ export function SeatOrderSummary({
                 {selectedSeats.map((seat) => (
                   <li key={seat.id} className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-2 text-[11px] font-medium text-ink-800">
-                      <span className="flex h-5 w-5 items-center justify-center rounded bg-ember-900 text-[8px] font-bold text-white">
+                      <span className="flex h-5 w-5 items-center justify-center rounded bg-action text-[8px] font-bold text-on-action">
                         {seat.rowLabel}
                       </span>
                       Seat {seat.seatNumber}
@@ -155,7 +155,7 @@ export function SeatOrderSummary({
                 {isReleasing ? 'Releasing…' : 'Release hold'}
               </Button>
               <div className="flex items-start gap-2 rounded-xl border border-dashed border-line-strong px-3 py-2.5">
-                <ShieldCheck size={13} className="mt-0.5 shrink-0 text-ember-700" />
+                <ShieldCheck size={13} className="mt-0.5 shrink-0 text-accent-strong" />
                 <p className="text-[10px] leading-4 text-ink-500">
                   Holds last 5 minutes, then checkout extends the window to 10. Payment is verified
                   on the server before tickets are issued.

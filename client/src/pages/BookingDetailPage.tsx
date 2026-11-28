@@ -174,7 +174,7 @@ export function BookingDetailPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               to="/bookings"
-              className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+              className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-action-hover"
             >
               <ArrowLeft size={13} />
               All bookings
@@ -194,7 +194,7 @@ export function BookingDetailPage() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-ember-900 text-white/60">
+                  <div className="flex h-full w-full items-center justify-center bg-night text-white/60">
                     <Ticket size={20} />
                   </div>
                 )}
@@ -206,11 +206,11 @@ export function BookingDetailPage() {
                 </h1>
                 <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-ink-500">
                   <span className="inline-flex items-center gap-1.5">
-                    <CalendarDays size={12} className="text-ember-700" />
+                    <CalendarDays size={12} className="text-accent-strong" />
                     {formatEventDateLong(booking.event.startsAt, booking.event.timezone)}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin size={12} className="text-ember-700" />
+                    <MapPin size={12} className="text-accent-strong" />
                     {booking.event.venueName}, {booking.event.city}
                   </span>
                 </div>
@@ -228,7 +228,7 @@ export function BookingDetailPage() {
               <section className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)]">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
                   <div>
-                    <p className="text-[10px] font-semibold text-ember-800">Entry passes</p>
+                    <p className="text-[10px] font-semibold text-action-hover">Entry passes</p>
                     <h2 className="mt-1 font-display text-[24px] font-extrabold leading-none tracking-[-0.03em] text-ink-950">
                       {booking.tickets.length} QR {booking.tickets.length === 1 ? 'ticket' : 'tickets'}
                     </h2>
@@ -247,7 +247,7 @@ export function BookingDetailPage() {
                       className="group flex flex-wrap items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface-soft/60 sm:px-6"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ember-900 text-[10px] font-bold text-white">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-action text-[10px] font-bold text-on-action">
                           {ticket.seat.rowLabel}
                         </span>
                         <div>
@@ -265,7 +265,7 @@ export function BookingDetailPage() {
                         <TicketStatusBadge status={ticket.status} />
                         <ArrowUpRight
                           size={15}
-                          className="text-ink-300 transition-colors group-hover:text-ember-800"
+                          className="text-ink-300 transition-colors group-hover:text-action-hover"
                         />
                       </div>
                     </Link>
@@ -325,11 +325,11 @@ export function BookingDetailPage() {
                       role="timer"
                       aria-label={`Payment window closes in ${formatCountdown(remainingSeconds)}`}
                       className={cn(
-                        'rounded-xl px-4 py-3 text-right text-white',
-                        remainingSeconds <= 60 ? 'bg-danger-500' : 'bg-ember-900',
+                        'rounded-xl px-4 py-3 text-right text-on-action',
+                        remainingSeconds <= 60 ? 'bg-danger-500' : 'bg-action',
                       )}
                     >
-                      <p className="text-[9px] font-medium text-white/65">Time left</p>
+                      <p className="text-[9px] font-medium text-on-action/65">Time left</p>
                       <p className="tabular mt-0.5 font-display text-[28px] font-extrabold leading-none tracking-[-0.04em]">
                         {formatCountdown(remainingSeconds)}
                       </p>
@@ -478,7 +478,7 @@ export function BookingDetailPage() {
 
             <div className="rounded-2xl border border-dashed border-line-strong px-5 py-4">
               <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
-                <ShieldCheck size={12} className="text-ember-700" />
+                <ShieldCheck size={12} className="text-accent-strong" />
                 Server-verified checkout
               </p>
               <p className="mt-2 text-[11px] leading-5 text-ink-500">

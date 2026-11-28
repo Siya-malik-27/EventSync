@@ -1,6 +1,6 @@
 # EventSync — Event Booking & Real-Time Seat Management
 
-> **Status: M1–M5 implemented and verified locally (19–25 November 2026).** Foundation, authentication, RBAC, organizer event management, public discovery, live seat maps, Redis-backed seat holds, Socket.IO availability updates, server-verified test payments, confirmed bookings, signed QR tickets, organizer dashboards, audited admin workflows, payment-review refunds, security hardening, CI, smoke/load checks, and production container assets exist. A frontend-only redesign followed on 26–27 November 2026 (light-first ember/sun system, persistent dark mode, responsive customer/organizer/admin surfaces). Real Razorpay test-mode checkout and refunds are implemented but were **not exercised without user-supplied `rzp_test_...` keys**; the local mock adapter was used.
+> **Status: M1–M5 implemented and verified locally (19–25 November 2026).** Foundation, authentication, RBAC, organizer event management, public discovery, live seat maps, Redis-backed seat holds, Socket.IO availability updates, server-verified test payments, confirmed bookings, signed QR tickets, organizer dashboards, audited admin workflows, payment-review refunds, security hardening, CI, smoke/load checks, and production container assets exist. A frontend-only redesign followed on 26–28 November 2026 (light-first ink/chartreuse system, persistent dark mode, responsive customer/organizer/admin surfaces). Real Razorpay test-mode checkout and refunds are implemented but were **not exercised without user-supplied `rzp_test_...` keys**; the local mock adapter was used.
 
 EventSync is a full-stack event discovery and seat-booking application designed to demonstrate **concurrency control, transactional data integrity, real-time availability, payment lifecycle engineering, and audited operations**.
 
@@ -16,7 +16,7 @@ Customers can discover published events, pick exact seats, hold them for five mi
 - Role-based access control and an admin-only user list.
 - Zod validation, structured errors, request IDs, Redis-backed auth rate limits.
 - Health/readiness endpoints.
-- Light-first, fully responsive app shell with a vibrant ember/sun palette, Plus Jakarta Sans and Inter typography, a persistent light/dark theme, and mobile navigation.
+- Light-first, fully responsive app shell with a near-black and electric-chartreuse palette, Plus Jakarta Sans and Inter typography, a persistent light/dark theme, and mobile navigation.
 - Organizer desk: create drafts, edit metadata, list own events, unpublish, and archive.
 - Seat sections with generated row/seat labels, price tiers, a 1,000-seat cap, and layout/pricing frozen after publish.
 - Publish checklist and server validation; ownership-scoped organizer APIs; non-published events return `404` publicly.
@@ -246,7 +246,7 @@ Organizer and admin roles are seeded only for local demonstration. Public regist
 
 ## UI direction
 
-A light-first, editorial event marketplace built on a warm sand canvas, white surfaces, warm near-black ink, a vibrant vermilion **ember** primary (`#a32a0b` for solid actions, `#c23310` for hover, `#3d0e04` for deep photographic panels), and a golden **sun** accent (`#ffd95c`). Event photography leads every customer surface; typography is Plus Jakarta Sans for display and Inter for body/UI. The same custom-property tokens drive a persistent dark theme, toggled from the header and stored under `eventsync-theme`.
+A light-first, editorial event marketplace built on a warm sand canvas, white surfaces, warm near-black ink, near-black **action** buttons (`#17150f`, hover `#2b261c`), and an electric-chartreuse **volt** accent (`#d4f000`). Deep photographic panels use a fixed **night** tone (`#12100d`), and status colors are reserved for success, warning, and danger. In dark mode the action role inverts to chartreuse with near-black text. Event photography leads every customer surface; typography is Plus Jakarta Sans for display and Inter for body/UI. The same custom-property tokens drive a persistent dark theme, toggled from the header and stored under `eventsync-theme`.
 
 Organizer and admin tools use structured, sticky sidebars with KPI cards, real charts, and searchable tables rather than a separate "paper" theme. Status is communicated with text plus color, focus rings are visible, and every page is checked at 375px, 768px, and 1440px. Route-level lazy loading and Vite manual chunks keep the customer entry path lean.
 
@@ -290,19 +290,20 @@ The suite uses the real `eventsync_test` PostgreSQL database and Redis database 
 - payment-review recheck, provider refund initiation, processed-refund verification, mismatch rejection, and closure only from provider truth
 - security hardening: root health probe, defensive headers/CSP, CORS allowlist, structured unknown-route/JSON errors, and production origin policy
 
-### Frontend redesign results (26–27 Nov 2026)
+### Frontend redesign results (26–28 Nov 2026)
 
-The redesign was frontend-only; APIs, database models, authentication, Redis holds, payments, and QR logic were unchanged.
+The redesign was frontend-only; APIs, database models, authentication, Redis holds, payments, and QR logic were unchanged. The palette was revised from the earlier ember/sun system to near-black actions with an electric-chartreuse accent, including a full light/dark inversion pass.
 
 | Check | Result |
 |---|---|
 | Responsive sweep | 80 viewport/full-page captures across 25 routes at 375/768/1440 in light mode, plus key dark pages; 0 console errors or uncaught exceptions |
-| Seat map | Venue-style stage with stacked section blocks and section-colour seats; all 12 seats per row visible at 1440 and 768; no horizontal overflow at 375/768/1440; selecting "Row A, seat 6" updated the summary and open count |
+| Seat map | Venue-style stage with stacked section blocks, lime/sand/slate section seats, and a live availability donut; all 12 seats per row visible at 1440 and 768; no horizontal overflow at 375/768/1440; selecting "Row A, seat 7" updated the summary and open count |
 | Discovery filters | `/events?city=Bengaluru&category=Live%20Music` preserved the query string and active-filter UI |
 | Door desk | A real signed ticket was checked without redeeming it: `valid-not-redeemed`, `inspectionOnly: true`; the ticket stayed `VALID` |
-| Checkout | Mobile order is summary → amount due/payment → explainer; the Razorpay modal theme uses ember |
-| Theme | Persistent toggle stored as `eventsync-theme` with a pre-paint script; dark captures covered home, discovery, event detail, organizer, and admin |
-| Code gates | `npm run typecheck` and `npm run lint` passed; production build passed for client and server; 18 files / 92 tests passed (156.62s); `npm audit` reported 0 vulnerabilities; live smoke passed 9/9 |
+| Checkout | Mobile order is summary → amount due/payment → explainer; the Razorpay modal uses the near-black brand `#17150f` |
+| Theme | Persistent toggle stored as `eventsync-theme` with a pre-paint script; computed styles confirm near-black actions in light mode and chartreuse actions with near-black text in dark mode |
+| Palette audit | No `ember-*` or `sun-*` references remain in `client/src`; fixed `night` panels stay dark in both themes |
+| Code gates | `npm run typecheck` and `npm run lint` passed; production build passed for client and server; 18 files / 92 tests passed; `npm audit` reported 0 vulnerabilities; live smoke passed 9/9 |
 
 The sweep used headless Chrome because the in-app browser could not resize below roughly 1112px. Screenshots remain in the local verification harness and are not committed. Real Razorpay test-mode checkout and refunds are still **not verified** without `rzp_test_...` keys.
 

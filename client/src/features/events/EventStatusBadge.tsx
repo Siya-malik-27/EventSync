@@ -3,7 +3,7 @@ import { cn } from '../../lib/cn';
 
 const styles: Record<EventStatus, string> = {
   DRAFT: 'border-line bg-surface-soft text-ink-500',
-  PUBLISHED: 'border-ember-900 bg-ember-900 text-white',
+  PUBLISHED: 'border-action bg-action text-on-action',
   UNPUBLISHED: 'border-amber-500/25 bg-amber-100 text-amber-600',
   ARCHIVED: 'border-line-strong bg-surface-strong text-ink-700',
 };

@@ -350,7 +350,7 @@ export function AdminPaymentReviewDetailPage() {
                   {payment.provider} · {payment.method ?? 'method unknown'}
                 </span>
                 {providerStatus ? (
-                  <span className="rounded-full bg-ember-50 px-2 py-0.5 text-[9px] font-semibold text-ember-800">
+                  <span className="rounded-full bg-accent-wash-soft px-2 py-0.5 text-[9px] font-semibold text-action-hover">
                     Provider: {providerStatusLabels[providerStatus] ?? providerStatus}
                   </span>
                 ) : null}
@@ -495,7 +495,7 @@ export function AdminPaymentReviewDetailPage() {
                 id="review-actions"
                 className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <ShieldCheck size={12} className="text-ember-700" />
+                <ShieldCheck size={12} className="text-accent-strong" />
                 Provider-verified actions
               </h2>
 
@@ -620,20 +620,20 @@ export function AdminPaymentReviewDetailPage() {
                 id="review-links"
                 className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <CreditCard size={12} className="text-ember-700" />
+                <CreditCard size={12} className="text-accent-strong" />
                 Related records
               </h2>
               <div className="mt-2 space-y-1">
                 <Link
                   to={`/admin/bookings/${review.booking.id}`}
-                  className="flex items-center justify-between gap-2 border-b border-line py-2.5 text-[10px] font-medium text-ink-600 transition-colors hover:text-ember-800"
+                  className="flex items-center justify-between gap-2 border-b border-line py-2.5 text-[10px] font-medium text-ink-600 transition-colors hover:text-action-hover"
                 >
                   Booking {review.booking.reference}
                   <ArrowUpRight size={11} />
                 </Link>
                 <Link
                   to={`/events/${review.event.id}`}
-                  className="flex items-center justify-between gap-2 py-2.5 text-[10px] font-medium text-ink-600 transition-colors hover:text-ember-800"
+                  className="flex items-center justify-between gap-2 py-2.5 text-[10px] font-medium text-ink-600 transition-colors hover:text-action-hover"
                 >
                   Event page
                   <ArrowUpRight size={11} />

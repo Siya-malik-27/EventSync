@@ -128,7 +128,7 @@ export function TicketPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               to="/bookings"
-              className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+              className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-action-hover"
             >
               <ArrowLeft size={13} />
               All bookings
@@ -151,11 +151,11 @@ export function TicketPage() {
 
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ink-500">
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays size={12} className="text-ember-700" />
+              <CalendarDays size={12} className="text-accent-strong" />
               {formatEventDateLong(ticket.event.startsAt, ticket.event.timezone)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin size={12} className="text-ember-700" />
+              <MapPin size={12} className="text-accent-strong" />
               {ticket.event.venueName}, {ticket.event.city}
             </span>
           </div>
@@ -170,7 +170,7 @@ export function TicketPage() {
 
           <aside className="space-y-4 print:hidden">
             <div className="rounded-2xl border border-line bg-surface p-5">
-              <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ember-800">
+              <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-action-hover">
                 <ShieldCheck size={12} />
                 Signed, not guessable
               </p>
@@ -206,7 +206,7 @@ export function TicketPage() {
 
             <div className="rounded-2xl border border-dashed border-line-strong px-4 py-4">
               <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
-                <ScanLine size={12} className="text-ember-700" />
+                <ScanLine size={12} className="text-accent-strong" />
                 At the door
               </p>
               <p className="mt-2 text-[11px] leading-5 text-ink-500">

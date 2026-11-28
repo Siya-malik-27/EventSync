@@ -63,7 +63,7 @@ export function EventForm({
     <form onSubmit={handleSubmit(submit)} className="space-y-5" noValidate>
       <section className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6">
         <div className="flex items-start gap-3 border-b border-line pb-4">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ember-50 text-[10px] font-bold text-ember-800">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-wash-soft text-[10px] font-bold text-action-hover">
             01
           </span>
           <div>
@@ -117,7 +117,7 @@ export function EventForm({
 
       <section className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6">
         <div className="flex items-start gap-3 border-b border-line pb-4">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ember-50 text-[10px] font-bold text-ember-800">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-wash-soft text-[10px] font-bold text-action-hover">
             02
           </span>
           <div>

@@ -1,7 +1,7 @@
 export function TicketPreview() {
   return (
     <div className="relative w-full max-w-[390px] rotate-[2.5deg] transition-transform duration-500 hover:rotate-0">
-      <div className="absolute -inset-4 -z-10 bg-sun-400/20 blur-2xl" />
+      <div className="absolute -inset-4 -z-10 bg-volt/20 blur-2xl" />
       <div className="rounded-2xl border border-line bg-surface p-6 text-ink-950 shadow-[var(--shadow-float)]">
         <div className="flex items-start justify-between border-b border-line pb-4">
           <div>
@@ -10,7 +10,7 @@ export function TicketPreview() {
               Midnight / FM
             </p>
           </div>
-          <span className="rounded-full bg-sun-400 px-2.5 py-1 text-[9px] font-bold text-ember-950">
+          <span className="rounded-full bg-volt px-2.5 py-1 text-[9px] font-bold text-night">
             Admit one
           </span>
         </div>

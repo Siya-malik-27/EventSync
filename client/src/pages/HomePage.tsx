@@ -116,7 +116,7 @@ function CompactEventCard({ event }: { event: EventSummary }) {
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-ember-900 text-white">
+          <div className="flex h-full w-full items-center justify-center bg-night text-white">
             <CalendarDays size={22} />
           </div>
         )}
@@ -126,8 +126,8 @@ function CompactEventCard({ event }: { event: EventSummary }) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col py-0.5">
-        <p className="text-[10px] font-semibold text-ember-800">{event.category}</p>
-        <h3 className="mt-1 line-clamp-2 font-display text-[15px] font-bold leading-snug tracking-[-0.02em] text-ink-950 group-hover:text-ember-800">
+        <p className="text-[10px] font-semibold text-action-hover">{event.category}</p>
+        <h3 className="mt-1 line-clamp-2 font-display text-[15px] font-bold leading-snug tracking-[-0.02em] text-ink-950 group-hover:text-action-hover">
           {event.title}
         </h3>
         <p className="mt-1 truncate text-[11px] text-ink-500">
@@ -137,7 +137,7 @@ function CompactEventCard({ event }: { event: EventSummary }) {
           <span className="text-[12px] font-semibold text-ink-900">
             {formatMoney(event.minPriceMinor, event.currency)}
           </span>
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-soft text-ink-600 transition-colors group-hover:bg-ember-900 group-hover:text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-soft text-ink-600 transition-colors group-hover:bg-action group-hover:text-on-action">
             <ArrowUpRight size={13} />
           </span>
         </div>
@@ -219,14 +219,14 @@ export function HomePage() {
     <div className="bg-canvas">
       <section className="relative overflow-hidden">
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(ellipse_at_75%_0%,var(--color-sun-200),transparent_55%)] opacity-70"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(ellipse_at_75%_0%,var(--color-glow-soft),transparent_55%)] opacity-70"
           aria-hidden="true"
         />
         <div className="mx-auto max-w-7xl px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:pt-20">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             <div>
               <div className="reveal inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-medium text-ink-600">
-                <Sparkles size={13} className="text-ember-700" />
+                <Sparkles size={13} className="text-accent-strong" />
                 Live events, real seats, verified tickets
               </div>
 
@@ -236,7 +236,7 @@ export function HomePage() {
                 <span className="relative inline-block">
                   great night out
                   <span
-                    className="absolute -bottom-1 left-0 -z-10 h-3 w-full rounded-full bg-sun-400/80 sm:h-4"
+                    className="absolute -bottom-1 left-0 -z-10 h-3 w-full rounded-full bg-volt/80 sm:h-4"
                     aria-hidden="true"
                   />
                 </span>
@@ -300,7 +300,7 @@ export function HomePage() {
                   <Link
                     key={category}
                     to={`/events?category=${encodeURIComponent(category)}`}
-                    className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-medium text-ink-700 transition-colors hover:border-ember-800 hover:text-ember-800"
+                    className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-medium text-ink-700 transition-colors hover:border-action-hover hover:text-action-hover"
                   >
                     {category}
                   </Link>
@@ -309,15 +309,15 @@ export function HomePage() {
 
               <div className="reveal reveal-delay-3 mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ink-500">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={13} className="text-ember-700" />
+                  <CheckCircle2 size={13} className="text-accent-strong" />
                   Exact seat selection
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={13} className="text-ember-700" />
+                  <CheckCircle2 size={13} className="text-accent-strong" />
                   Live availability
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={13} className="text-ember-700" />
+                  <CheckCircle2 size={13} className="text-accent-strong" />
                   Server-verified entry
                 </span>
               </div>
@@ -329,7 +329,7 @@ export function HomePage() {
               ) : featured ? (
                 <Link
                   to={`/events/${featured.id}`}
-                  className="group relative block aspect-[4/4.6] overflow-hidden rounded-3xl bg-ember-950 shadow-[var(--shadow-float)]"
+                  className="group relative block aspect-[4/4.6] overflow-hidden rounded-3xl bg-night shadow-[var(--shadow-float)]"
                 >
                   {featured.imageUrl ? (
                     <img
@@ -340,7 +340,7 @@ export function HomePage() {
                   ) : null}
                   <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
 
-                  <span className="absolute left-4 top-4 rounded-full bg-sun-400 px-3 py-1.5 text-[10px] font-bold text-ember-950">
+                  <span className="absolute left-4 top-4 rounded-full bg-volt px-3 py-1.5 text-[10px] font-bold text-night">
                     Featured tonight
                   </span>
 
@@ -369,7 +369,7 @@ export function HomePage() {
                 </Link>
               ) : (
                 <div className="flex aspect-[4/4.6] flex-col items-center justify-center rounded-3xl border border-line bg-surface p-8 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
                     <CalendarDays size={22} />
                   </div>
                   <p className="mt-4 font-display text-lg font-bold text-ink-950">
@@ -383,7 +383,7 @@ export function HomePage() {
 
               {featured ? (
                 <div className="absolute -bottom-5 left-4 hidden items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-[var(--shadow-float)] sm:flex">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
                     <UsersRound size={17} />
                   </span>
                   <div>
@@ -412,7 +412,7 @@ export function HomePage() {
                   to={`/events?category=${encodeURIComponent(category)}`}
                   className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-soft"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ember-50 text-ember-800 transition-colors group-hover:bg-ember-900 group-hover:text-white">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover transition-colors group-hover:bg-action group-hover:text-on-action">
                     <Icon size={16} />
                   </span>
                   <span className="min-w-0">
@@ -440,7 +440,7 @@ export function HomePage() {
           </div>
           <Link
             to="/events"
-            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
+            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-action-hover transition-colors hover:text-accent-strong"
           >
             See all events
             <ArrowUpRight size={14} />
@@ -523,10 +523,10 @@ export function HomePage() {
               <Link
                 key={category}
                 to={`/events?category=${encodeURIComponent(category)}`}
-                className="group flex items-center justify-between rounded-2xl border border-line bg-surface px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-ember-800"
+                className="group flex items-center justify-between rounded-2xl border border-line bg-surface px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-action-hover"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
                     <Icon size={18} />
                   </span>
                   <div>
@@ -538,7 +538,7 @@ export function HomePage() {
                 </div>
                 <ArrowUpRight
                   size={16}
-                  className="text-ink-300 transition-colors group-hover:text-ember-800"
+                  className="text-ink-300 transition-colors group-hover:text-action-hover"
                 />
               </Link>
             );
@@ -546,13 +546,16 @@ export function HomePage() {
 
           <Link
             to="/events"
-            className="group flex items-center justify-between rounded-2xl bg-ember-900 px-5 py-4 text-white transition duration-200 hover:-translate-y-0.5 hover:bg-ember-800"
+            className="group flex items-center justify-between rounded-2xl bg-night px-5 py-4 text-white transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
           >
             <div>
               <p className="text-[13px] font-semibold">See everything</p>
               <p className="text-[10px] text-white/60">Search the full calendar</p>
             </div>
-            <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+            <ArrowRight
+              size={17}
+              className="text-volt transition-transform group-hover:translate-x-1"
+            />
           </Link>
         </div>
       </section>
@@ -578,7 +581,7 @@ export function HomePage() {
                   key={title}
                   className="flex gap-4 rounded-2xl border border-line bg-canvas p-5 sm:gap-5 sm:p-6"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun-400 text-ember-950">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-volt text-night">
                     <Icon size={19} />
                   </span>
                   <div>
@@ -617,7 +620,7 @@ export function HomePage() {
                 'Redeemed once, recorded server-side',
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
                     <CheckCircle2 size={12} />
                   </span>
                   <span className="text-[13px] text-ink-700">{item}</span>
@@ -628,7 +631,7 @@ export function HomePage() {
 
           <div className="relative mx-auto w-full max-w-[420px]">
             <div
-              className="absolute -inset-6 -z-10 rounded-[40px] bg-sun-200/60 blur-2xl"
+              className="absolute -inset-6 -z-10 rounded-[40px] bg-glow-soft/60 blur-2xl"
               aria-hidden="true"
             />
             <div className="ticket-cutouts relative rotate-[-1.5deg] overflow-hidden rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-float)] transition-transform duration-500 hover:rotate-0">
@@ -642,7 +645,7 @@ export function HomePage() {
                     {featured ? formatEventDateLong(featured.startsAt, featured.timezone) : 'Date shown after booking'}
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full bg-sun-400 px-2.5 py-1 text-[9px] font-bold text-ember-950">
+                <span className="shrink-0 rounded-full bg-volt px-2.5 py-1 text-[9px] font-bold text-night">
                   ADMIT ONE
                 </span>
               </div>
@@ -699,7 +702,7 @@ export function HomePage() {
           <div className="mt-8 grid gap-3 md:grid-cols-3">
             {principles.map(({ icon: Icon, title, body }) => (
               <div key={title} className="rounded-2xl border border-line bg-surface p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
                   <Icon size={18} />
                 </span>
                 <h3 className="mt-5 font-display text-[17px] font-bold tracking-[-0.02em] text-ink-950">
@@ -713,14 +716,14 @@ export function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-        <div className="relative overflow-hidden rounded-3xl bg-ember-900 px-6 py-10 text-white sm:px-10 sm:py-14">
+        <div className="relative overflow-hidden rounded-3xl bg-night px-6 py-10 text-white sm:px-10 sm:py-14">
           <div
-            className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-sun-400/20 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-volt/20 blur-3xl"
             aria-hidden="true"
           />
           <div className="relative flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-[11px] font-semibold text-sun-300">The rooms are open</p>
+              <p className="text-[11px] font-semibold text-glow-strong">The rooms are open</p>
               <h2 className="mt-2 max-w-2xl font-display text-[30px] font-extrabold leading-[1.02] tracking-[-0.045em] sm:text-[42px]">
                 Be early to the good rooms.
               </h2>

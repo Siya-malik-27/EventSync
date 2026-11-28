@@ -56,18 +56,23 @@ function MetricCard({
       className={cn(
         'rounded-2xl border p-5',
         accent
-          ? 'border-ember-900 bg-ember-900 text-white shadow-[var(--shadow-card)]'
+          ? 'border-action bg-action text-on-action shadow-[var(--shadow-card)]'
           : 'border-line bg-surface shadow-[var(--shadow-card)]',
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className={cn('text-[11px] font-medium', accent ? 'text-white/60' : 'text-ink-500')}>
+        <p
+          className={cn(
+            'text-[11px] font-medium',
+            accent ? 'text-on-action/60' : 'text-ink-500',
+          )}
+        >
           {label}
         </p>
         <span
           className={cn(
             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
-            accent ? 'bg-white/10 text-sun-300' : 'bg-ember-50 text-ember-800',
+            accent ? 'bg-on-action/10 text-on-action' : 'bg-accent-wash-soft text-action-hover',
           )}
         >
           {icon}
@@ -76,12 +81,14 @@ function MetricCard({
       <p
         className={cn(
           'tabular mt-3 font-display text-[28px] font-extrabold leading-none tracking-[-0.04em]',
-          accent ? 'text-white' : 'text-ink-950',
+          accent ? 'text-on-action' : 'text-ink-950',
         )}
       >
         {value}
       </p>
-      <p className={cn('mt-2 text-[10px]', accent ? 'text-white/50' : 'text-ink-400')}>{hint}</p>
+      <p className={cn('mt-2 text-[10px]', accent ? 'text-on-action/50' : 'text-ink-400')}>
+        {hint}
+      </p>
     </div>
   );
 }
@@ -235,7 +242,7 @@ export function AdminOverviewPage() {
                 </h2>
                 <Link
                   to="/admin/users"
-                  className="inline-flex items-center gap-1 text-[10px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
+                  className="inline-flex items-center gap-1 text-[10px] font-semibold text-action-hover transition-colors hover:text-accent-strong"
                 >
                   Manage users
                   <ArrowUpRight size={11} />
@@ -245,7 +252,7 @@ export function AdminOverviewPage() {
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
-                    <Users size={11} className="text-ember-700" />
+                    <Users size={11} className="text-accent-strong" />
                     Accounts
                   </p>
                   <dl className="mt-1">
@@ -258,7 +265,7 @@ export function AdminOverviewPage() {
 
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
-                    <CalendarDays size={11} className="text-ember-700" />
+                    <CalendarDays size={11} className="text-accent-strong" />
                     Events
                   </p>
                   <dl className="mt-1">
@@ -285,7 +292,7 @@ export function AdminOverviewPage() {
                 </h2>
                 <Link
                   to="/admin/bookings?status=PENDING_PAYMENT"
-                  className="inline-flex items-center gap-1 text-[10px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
+                  className="inline-flex items-center gap-1 text-[10px] font-semibold text-action-hover transition-colors hover:text-accent-strong"
                 >
                   Pending checkouts
                   <ArrowUpRight size={11} />
@@ -295,7 +302,7 @@ export function AdminOverviewPage() {
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
-                    <CalendarClock size={11} className="text-ember-700" />
+                    <CalendarClock size={11} className="text-accent-strong" />
                     Bookings
                   </p>
                   <dl className="mt-1">
@@ -308,7 +315,7 @@ export function AdminOverviewPage() {
 
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
-                    <CreditCard size={11} className="text-ember-700" />
+                    <CreditCard size={11} className="text-accent-strong" />
                     Payment ledger
                   </p>
                   <dl className="mt-1">

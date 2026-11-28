@@ -25,28 +25,28 @@
   --color-line: #e5ded2;
   --color-line-strong: #d3c9ba;
 
-  /* Brand */
-  --color-ember-950: #3d0e04;
-  --color-ember-900: #a32a0b;
-  --color-ember-800: #c23310;
-  --color-ember-700: #d63a12;
-  --color-ember-600: #e8491d;
-  --color-ember-500: #f55327;
-  --color-ember-400: #ff7a4f;
-  --color-ember-300: #ffa27e;
-  --color-ember-200: #ffc9b0;
-  --color-ember-100: #ffe4d6;
-  --color-ember-50: #fff3ec;
-
-  --color-sun-200: #fff3c4;
-  --color-sun-300: #ffe88f;
-  --color-sun-400: #ffd95c;
-  --color-sun-500: #f5c832;
-  --color-sun-600: #d9a916;
+  /* Brand: near-black actions with an electric chartreuse accent */
+  --color-night: #12100d;
+  --color-action: #17150f;
+  --color-action-hover: #2b261c;
+  --color-on-action: #ffffff;
+  --color-accent: #b8d400;
+  --color-accent-strong: #6f8000;
+  --color-accent-soft: #d9e38f;
+  --color-accent-line: #c9d97a;
+  --color-accent-wash: #edf3c8;
+  --color-accent-wash-strong: #f5f9df;
+  --color-accent-wash-soft: #fbfdee;
+  --color-volt: #d4f000;
+  --color-volt-strong: #b8d400;
+  --color-volt-deep: #93aa00;
+  --color-volt-hover: #e4ff3d;
+  --color-glow-soft: #f2f8c8;
+  --color-glow-strong: #d9f24a;
 
   /* Support */
-  --color-clay-500: #c56b45;
-  --color-clay-100: #f8e9e1;
+  --color-clay-500: #64748b;
+  --color-clay-100: #e9eef4;
   --color-danger-600: #a12c24;
   --color-danger-500: #b3332a;
   --color-danger-400: #b3332a;
@@ -90,26 +90,26 @@
   --color-line: #2b2620;
   --color-line-strong: #3d362e;
 
-  --color-ember-950: #2b0a02;
-  --color-ember-900: #c9451c;
-  --color-ember-800: #e45a2d;
-  --color-ember-700: #f2754b;
-  --color-ember-600: #ff946e;
-  --color-ember-500: #ff7a4f;
-  --color-ember-400: #ffa27e;
-  --color-ember-300: #ffc2a6;
-  --color-ember-200: #ffd8c7;
-  --color-ember-100: #3b1a0e;
-  --color-ember-50: #2c130a;
+  --color-night: #1e1c16;
+  --color-action: #d4f000;
+  --color-action-hover: #e4ff3d;
+  --color-on-action: #12100d;
+  --color-accent: #d4f000;
+  --color-accent-strong: #d4f000;
+  --color-accent-soft: #eaff85;
+  --color-accent-line: #f4ffc2;
+  --color-accent-wash: #3a4210;
+  --color-accent-wash-strong: #2b300c;
+  --color-accent-wash-soft: #23260d;
+  --color-volt: #d4f000;
+  --color-volt-strong: #c8e600;
+  --color-volt-deep: #a8c400;
+  --color-volt-hover: #e4ff3d;
+  --color-glow-soft: #3a4210;
+  --color-glow-strong: #e4ff3d;
 
-  --color-sun-200: #3d3210;
-  --color-sun-300: #6d5a1d;
-  --color-sun-400: #ffd95c;
-  --color-sun-500: #f5c832;
-  --color-sun-600: #d9a916;
-
-  --color-clay-500: #dd8a62;
-  --color-clay-100: #3a241b;
+  --color-clay-500: #94a3b8;
+  --color-clay-100: #232b35;
   --color-danger-600: #ff9d94;
   --color-danger-500: #f27d72;
   --color-danger-400: #f27d72;
@@ -147,12 +147,12 @@
   }
 
   ::selection {
-    color: var(--color-ember-950);
-    background: var(--color-sun-400);
+    color: var(--color-night);
+    background: var(--color-volt);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ember-700);
+    outline: 2px solid var(--color-accent-strong);
     outline-offset: 3px;
   }
 
@@ -203,7 +203,7 @@
   }
 
   .field-input {
-    @apply h-11 w-full rounded-xl border border-line-strong bg-surface px-3.5 text-[14px] text-ink-950 outline-none transition placeholder:text-ink-400 hover:border-ink-300 focus:border-ember-700 focus:ring-2 focus:ring-ember-700/15;
+    @apply h-11 w-full rounded-xl border border-line-strong bg-surface px-3.5 text-[14px] text-ink-950 outline-none transition placeholder:text-ink-400 hover:border-ink-300 focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/15;
   }
 
   .marquee-track {
@@ -241,10 +241,10 @@
   .qr-fabric {
     background-color: var(--color-surface);
     background-image:
-      linear-gradient(90deg, var(--color-ember-900) 50%, transparent 50%),
-      linear-gradient(var(--color-ember-900) 50%, transparent 50%),
-      radial-gradient(circle at 20% 20%, var(--color-ember-900) 0 12%, transparent 13%),
-      radial-gradient(circle at 80% 80%, var(--color-ember-900) 0 16%, transparent 17%);
+      linear-gradient(90deg, var(--color-night) 50%, transparent 50%),
+      linear-gradient(var(--color-night) 50%, transparent 50%),
+      radial-gradient(circle at 20% 20%, var(--color-night) 0 12%, transparent 13%),
+      radial-gradient(circle at 80% 80%, var(--color-night) 0 16%, transparent 17%);
     background-size:
       18px 18px,
       18px 18px,

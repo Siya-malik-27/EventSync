@@ -112,7 +112,7 @@ export function AdminPaymentReviewsPage() {
               className={cn(
                 'h-8 rounded-lg px-3.5 text-[11px] font-semibold transition-colors',
                 state === tab.value
-                  ? 'bg-ember-900 text-white'
+                  ? 'bg-action text-on-action'
                   : 'text-ink-500 hover:bg-surface-soft hover:text-ink-900',
               )}
             >

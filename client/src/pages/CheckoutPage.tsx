@@ -78,7 +78,7 @@ function ConfirmedPanel({ booking, fresh }: { booking: BookingDetail; fresh: boo
     <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
       <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-7 shadow-[var(--shadow-float)] sm:p-10">
         <div
-          className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-sun-200/60 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-glow-soft/60 blur-3xl"
           aria-hidden="true"
         />
         <div className="relative">
@@ -140,15 +140,15 @@ function ConfirmedPanel({ booking, fresh }: { booking: BookingDetail; fresh: boo
 
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-[10px] text-ink-500">
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays size={12} className="text-ember-700" />
+              <CalendarDays size={12} className="text-accent-strong" />
               {formatEventDateLong(booking.event.startsAt, booking.event.timezone)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin size={12} className="text-ember-700" />
+              <MapPin size={12} className="text-accent-strong" />
               {booking.event.venueName}, {booking.event.city}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <FlaskConical size={12} className="text-ember-700" />
+              <FlaskConical size={12} className="text-accent-strong" />
               Test payment · no real money
             </span>
           </div>
@@ -339,7 +339,7 @@ export function CheckoutPage() {
           bookingId: booking.id,
           bookingReference: session.bookingReference,
         },
-        theme: { color: '#a32a0b' },
+        theme: { color: '#17150f' },
         handler: (response) => {
           void verify({
             orderId: response.razorpay_order_id,
@@ -448,7 +448,7 @@ export function CheckoutPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to={`/bookings/${booking.id}`}
-          className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+          className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-action-hover"
         >
           <ArrowLeft size={13} />
           Back to booking
@@ -514,11 +514,11 @@ export function CheckoutPage() {
                   </h2>
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-ink-500">
                     <span className="inline-flex items-center gap-1.5">
-                      <CalendarDays size={12} className="text-ember-700" />
+                      <CalendarDays size={12} className="text-accent-strong" />
                       {formatEventDateLong(booking.event.startsAt, booking.event.timezone)}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin size={12} className="text-ember-700" />
+                      <MapPin size={12} className="text-accent-strong" />
                       {booking.event.venueName}, {booking.event.city}
                     </span>
                   </div>
@@ -533,7 +533,7 @@ export function CheckoutPage() {
                     className="flex flex-wrap items-center justify-between gap-3 py-3"
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ember-900 text-[9px] font-bold text-white">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-action text-[9px] font-bold text-on-action">
                         {seat.rowLabel}
                       </span>
                       <div>
@@ -571,7 +571,7 @@ export function CheckoutPage() {
                   'The webhook can replay safely; duplicate events never issue extra tickets.',
                 ].map((step, index) => (
                   <li key={step} className="grid grid-cols-[28px_1fr] gap-3">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ember-50 text-[9px] font-bold text-ember-800">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-wash-soft text-[9px] font-bold text-action-hover">
                       0{index + 1}
                     </span>
                     <span className="text-[11px] leading-5 text-ink-600">{step}</span>
@@ -590,7 +590,7 @@ export function CheckoutPage() {
                     {formatMoney(booking.amountMinor, booking.currency)}
                   </p>
                 </div>
-                <span className="rounded-full bg-sun-400 px-2.5 py-1 text-[9px] font-bold text-ember-950">
+                <span className="rounded-full bg-volt px-2.5 py-1 text-[9px] font-bold text-night">
                   TEST
                 </span>
               </div>
@@ -600,17 +600,17 @@ export function CheckoutPage() {
                   role="timer"
                   aria-label={`Checkout expires in ${formatCountdown(remainingSeconds)}`}
                   className={cn(
-                    'mt-4 flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-white',
-                    urgent ? 'bg-danger-500' : 'bg-ember-900',
+                    'mt-4 flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-on-action',
+                    urgent ? 'bg-danger-500' : 'bg-action',
                   )}
                 >
                   <div>
-                    <p className="text-[9px] font-medium text-white/65">Seats held for</p>
+                    <p className="text-[9px] font-medium text-on-action/65">Seats held for</p>
                     <p className="tabular mt-0.5 font-display text-[32px] font-extrabold leading-none tracking-[-0.04em]">
                       {formatCountdown(remainingSeconds)}
                     </p>
                   </div>
-                  <LockKeyhole size={18} className="shrink-0 text-white/70" />
+                  <LockKeyhole size={18} className="shrink-0 text-on-action/70" />
                 </div>
               ) : null}
 
@@ -691,7 +691,7 @@ export function CheckoutPage() {
               )}
 
               <div className="mt-5 flex items-start gap-2 border-t border-line pt-4">
-                <ShieldCheck size={14} className="mt-0.5 shrink-0 text-ember-700" />
+                <ShieldCheck size={14} className="mt-0.5 shrink-0 text-accent-strong" />
                 <p className="text-[10px] leading-4 text-ink-500">
                   Prices come from the server. A frontend amount or success callback is never
                   trusted.

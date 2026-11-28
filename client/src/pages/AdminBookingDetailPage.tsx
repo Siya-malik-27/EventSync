@@ -266,7 +266,7 @@ export function AdminBookingDetailPage() {
                   payment.reviewResolvedAt) ? (
                   <Link
                     to={`/admin/payment-reviews/${payment.id}`}
-                    className="inline-flex items-center gap-1 text-[10px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
+                    className="inline-flex items-center gap-1 text-[10px] font-semibold text-action-hover transition-colors hover:text-accent-strong"
                   >
                     Open payment review
                     <ArrowUpRight size={11} />
@@ -393,7 +393,7 @@ export function AdminBookingDetailPage() {
                 id="customer-card"
                 className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <Users size={12} className="text-ember-700" />
+                <Users size={12} className="text-accent-strong" />
                 Customer
               </h2>
               <p className="mt-2 font-display text-[20px] font-bold tracking-[-0.03em] text-ink-950">
@@ -411,7 +411,7 @@ export function AdminBookingDetailPage() {
                 id="event-card"
                 className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <Ticket size={12} className="text-ember-700" />
+                <Ticket size={12} className="text-accent-strong" />
                 Event
               </h2>
               <p className="mt-2 font-display text-[20px] font-bold leading-tight tracking-[-0.03em] text-ink-950">
@@ -425,7 +425,7 @@ export function AdminBookingDetailPage() {
               </p>
               <Link
                 to={`/events/${booking.event.id}`}
-                className="mt-3 inline-flex items-center gap-1 text-[10px] font-semibold text-ember-800 transition-colors hover:text-ember-700"
+                className="mt-3 inline-flex items-center gap-1 text-[10px] font-semibold text-action-hover transition-colors hover:text-accent-strong"
               >
                 Public event page
                 <ArrowUpRight size={11} />
@@ -440,7 +440,7 @@ export function AdminBookingDetailPage() {
                 id="booking-actions"
                 className="inline-flex items-center gap-2 text-[10px] font-semibold text-ink-500"
               >
-                <CreditCard size={12} className="text-ember-700" />
+                <CreditCard size={12} className="text-accent-strong" />
                 Safe actions
               </h2>
 

@@ -7,7 +7,7 @@ type Tone = 'success' | 'error' | 'info' | 'warning';
 const styles: Record<Tone, string> = {
   success: 'border-success-600/25 bg-success-100 text-success-700',
   error: 'border-danger-500/25 bg-danger-100 text-danger-600',
-  info: 'border-ember-800/20 bg-ember-50 text-ember-900',
+  info: 'border-action-hover/20 bg-accent-wash-soft text-action',
   warning: 'border-amber-500/25 bg-amber-100 text-amber-600',
 };
 

@@ -360,7 +360,7 @@ export function OrganizerEventManagePage() {
             className="min-w-0 rounded-2xl border border-line bg-surface px-4 py-4 shadow-[var(--shadow-card)] sm:px-5"
           >
             <p className="flex items-center gap-1.5 text-[10px] font-medium text-ink-400">
-              <Icon size={11} className="shrink-0 text-ember-700" aria-hidden="true" />
+              <Icon size={11} className="shrink-0 text-accent-strong" aria-hidden="true" />
               {label}
             </p>
             <p className="mt-2 truncate text-[12px] font-semibold text-ink-900">{value}</p>
@@ -385,15 +385,15 @@ export function OrganizerEventManagePage() {
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-4 text-[11px] text-ink-500">
                 <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays size={12} className="text-ember-700" />
+                  <CalendarDays size={12} className="text-accent-strong" />
                   {formatEventDateLong(event.startsAt, event.timezone)}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin size={12} className="text-ember-700" />
+                  <MapPin size={12} className="text-accent-strong" />
                   {event.city}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Users size={12} className="text-ember-700" />
+                  <Users size={12} className="text-accent-strong" />
                   {event.seatCount} seats
                 </span>
               </div>
@@ -563,7 +563,7 @@ export function OrganizerEventManagePage() {
             ) : null}
           </div>
 
-          <div className="mt-4 rounded-2xl bg-ember-900 p-5 text-white">
+          <div className="mt-4 rounded-2xl bg-night p-5 text-white">
             <p className="text-[12px] font-semibold">Layout locks on publish</p>
             <p className="mt-1.5 text-[11px] leading-5 text-white/55">
               Seat sections and prices freeze the moment the room goes live, so no customer ever
@@ -591,7 +591,7 @@ export function OrganizerEventManagePage() {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
         <Link
           to="/organizer/events"
-          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-500 transition-colors hover:text-action-hover"
         >
           <ArrowLeft size={12} />
           All events
@@ -599,7 +599,7 @@ export function OrganizerEventManagePage() {
         {event.status === 'PUBLISHED' ? (
           <Link
             to={`/events/${event.id}`}
-            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-500 transition-colors hover:text-action-hover"
           >
             View customer page
             <ArrowUpRight size={12} />

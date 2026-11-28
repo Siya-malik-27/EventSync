@@ -21,7 +21,7 @@ function RouteFallback() {
     <div className="flex min-h-[60svh] items-center justify-center bg-canvas">
       <div role="status" className="flex items-center gap-3 text-[12px] font-medium text-ink-500">
         <span
-          className="h-4 w-4 animate-spin rounded-full border-2 border-ink-200 border-t-ember-800"
+          className="h-4 w-4 animate-spin rounded-full border-2 border-ink-200 border-t-action-hover"
           aria-hidden="true"
         />
         Loading
@@ -59,7 +59,7 @@ export function AppShell() {
     <div className="flex min-h-svh flex-col bg-canvas">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ember-900 focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-action focus:px-4 focus:py-2 focus:text-sm focus:text-on-action"
       >
         Skip to content
       </a>
@@ -108,7 +108,7 @@ export function AppShell() {
                     to="/account"
                     className="flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3 transition-colors hover:border-line-strong"
                   >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ember-900 text-[10px] font-bold text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-action text-[10px] font-bold text-on-action">
                       {initials}
                     </span>
                     <span className="max-w-[110px] truncate text-[12px] font-medium text-ink-800">

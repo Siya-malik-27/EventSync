@@ -27,7 +27,7 @@ export function AuthLayout({
 }: AuthLayoutProps) {
   return (
     <div className="grid min-h-[calc(100svh-72px)] bg-canvas lg:grid-cols-[0.95fr_1.05fr]">
-      <aside className="relative hidden overflow-hidden bg-ember-950 lg:block">
+      <aside className="relative hidden overflow-hidden bg-night lg:block">
         <img
           src={imageUrl}
           alt=""
@@ -40,7 +40,7 @@ export function AuthLayout({
 
           <div className="max-w-lg">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-semibold text-white/80">
-              <CheckCircle2 size={12} className="text-sun-300" />
+              <CheckCircle2 size={12} className="text-glow-strong" />
               Live events · exact seats · verified entry
             </span>
             <p className="mt-5 font-display text-[34px] font-extrabold leading-[1.05] tracking-[-0.04em] xl:text-[42px]">

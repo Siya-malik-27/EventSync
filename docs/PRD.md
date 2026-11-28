@@ -1,4 +1,4 @@
-> **Product specification — M1–M5 are implemented and verified locally (19–25 November 2026).** A frontend-only redesign followed on 26–27 November 2026 (light-first ember/sun design system, persistent dark mode, responsive customer/organizer/admin surfaces).
+> **Product specification — M1–M5 are implemented and verified locally (19–25 November 2026).** A frontend-only redesign followed on 26–28 November 2026 (light-first ink/chartreuse design system, persistent dark mode, responsive customer/organizer/admin surfaces).
 
 # EventSync — Product Requirements (PRD)
 
@@ -39,7 +39,7 @@ Rules:
 - Zod request validation, structured errors, request IDs.
 - Redis-backed auth rate limiting.
 - Health/liveness and readiness endpoints.
-- Light-first, responsive app shell with a vibrant ember/sun palette, Plus Jakarta Sans and Inter typography, and a persistent light/dark theme.
+- Light-first, responsive app shell with a near-black and electric-chartreuse palette, Plus Jakarta Sans and Inter typography, and a persistent light/dark theme.
 - Integration tests for auth, RBAC, rate limiting, health, and database constraints.
 
 ### Event management and discovery (M2)
@@ -231,7 +231,7 @@ All M4 items above were exercised in the 21 November 2026 automated and browser 
 
 Premium, commercially credible event marketplace with a light-first default:
 
-- Warm sand canvas, white surfaces, warm near-black ink, a vibrant vermilion **ember** primary, and a golden **sun** accent. The same custom properties power a persistent dark theme.
+- Warm sand canvas, white surfaces, warm near-black ink, near-black primary actions (`#17150f`), and an electric-chartreuse **volt** accent (`#d4f000`); deep photographic panels use a fixed near-black **night** tone. Dark mode inverts the action role to chartreuse with near-black text. The same custom properties power a persistent dark theme.
 - Plus Jakarta Sans for display and Inter for body/UI. No decorative serif or monospace typography.
 - Event photography leads discovery and detail pages; editorial hierarchy, restrained rounding, and ticket perforation motifs only on entry passes.
 - Interactive seat map presented as a professional venue blueprint with clear available, held, sold, and selected states.

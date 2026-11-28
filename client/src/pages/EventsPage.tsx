@@ -200,7 +200,7 @@ export function EventsPage() {
             </div>
 
             <div className="flex items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2 text-[11px] font-medium text-ink-600">
-              <span className="h-1.5 w-1.5 rounded-full bg-sun-500" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-volt-strong" aria-hidden="true" />
               Live public listings only
             </div>
           </div>
@@ -219,7 +219,7 @@ export function EventsPage() {
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
                 placeholder="Search events, artists, or venues"
-                className="h-11 w-full rounded-xl border border-transparent bg-surface pl-10 pr-3 text-[13px] text-ink-950 outline-none transition placeholder:text-ink-400 focus:border-ember-700"
+                className="h-11 w-full rounded-xl border border-transparent bg-surface pl-10 pr-3 text-[13px] text-ink-950 outline-none transition placeholder:text-ink-400 focus:border-accent-strong"
               />
             </label>
 
@@ -234,7 +234,7 @@ export function EventsPage() {
                 onChange={(event) => setCityInput(event.target.value)}
                 placeholder="City"
                 list="events-city-options"
-                className="h-11 w-full rounded-xl border border-transparent bg-surface pl-10 pr-3 text-[13px] text-ink-950 outline-none transition placeholder:text-ink-400 focus:border-ember-700"
+                className="h-11 w-full rounded-xl border border-transparent bg-surface pl-10 pr-3 text-[13px] text-ink-950 outline-none transition placeholder:text-ink-400 focus:border-accent-strong"
               />
               <datalist id="events-city-options">
                 {cities.map((city) => (
@@ -254,7 +254,7 @@ export function EventsPage() {
                 onChange={(event) =>
                   updateFilters({ range: event.target.value as DateRange })
                 }
-                className="h-11 w-full rounded-xl border border-transparent bg-surface pl-10 pr-8 text-[13px] font-medium text-ink-800 outline-none transition focus:border-ember-700 lg:w-[170px]"
+                className="h-11 w-full rounded-xl border border-transparent bg-surface pl-10 pr-8 text-[13px] font-medium text-ink-800 outline-none transition focus:border-accent-strong lg:w-[170px]"
               >
                 <option value="all">Any upcoming</option>
                 <option value="7">Next 7 days</option>
@@ -275,8 +275,8 @@ export function EventsPage() {
               className={cn(
                 'rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors',
                 !filters.category
-                  ? 'border-ember-900 bg-ember-900 text-white'
-                  : 'border-line bg-surface text-ink-600 hover:border-ember-800 hover:text-ember-800',
+                  ? 'border-action bg-action text-on-action'
+                  : 'border-line bg-surface text-ink-600 hover:border-action-hover hover:text-action-hover',
               )}
             >
               All events
@@ -289,8 +289,8 @@ export function EventsPage() {
                 className={cn(
                   'rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors',
                   filters.category === category
-                    ? 'border-ember-900 bg-ember-900 text-white'
-                    : 'border-line bg-surface text-ink-600 hover:border-ember-800 hover:text-ember-800',
+                    ? 'border-action bg-action text-on-action'
+                    : 'border-line bg-surface text-ink-600 hover:border-action-hover hover:text-action-hover',
                 )}
               >
                 {category}
@@ -411,7 +411,7 @@ export function EventsPage() {
           </div>
         ) : events.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-16 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
               <Search size={21} />
             </div>
             <p className="mt-4 font-display text-[24px] font-bold tracking-[-0.03em] text-ink-950">

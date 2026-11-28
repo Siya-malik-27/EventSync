@@ -147,7 +147,7 @@ export function OrganizerEventsPage() {
           </div>
         ) : events.length === 0 ? (
           <div className="mt-4 rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-16 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
               <CalendarDays size={22} />
             </div>
             <p className="mt-4 font-display text-[26px] font-bold tracking-[-0.03em] text-ink-950">
@@ -181,7 +181,7 @@ export function OrganizerEventsPage() {
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-ember-900 text-white/45">
+                    <div className="flex h-full w-full items-center justify-center bg-night text-white/45">
                       <CalendarDays size={26} />
                     </div>
                   )}
@@ -201,15 +201,15 @@ export function OrganizerEventsPage() {
 
                   <div className="mt-2.5 space-y-1.5 text-[11px] text-ink-500">
                     <p className="flex items-center gap-1.5">
-                      <CalendarDays size={12} className="shrink-0 text-ember-700" />
+                      <CalendarDays size={12} className="shrink-0 text-accent-strong" />
                       {formatEventDate(event.startsAt)}
                     </p>
                     <p className="flex items-center gap-1.5">
-                      <MapPin size={12} className="shrink-0 text-ember-700" />
+                      <MapPin size={12} className="shrink-0 text-accent-strong" />
                       <span className="truncate">{event.city}</span>
                     </p>
                     <p className="flex items-center gap-1.5">
-                      <Users size={12} className="shrink-0 text-ember-700" />
+                      <Users size={12} className="shrink-0 text-accent-strong" />
                       {event.seatCount} seats · {event.sectionCount}{' '}
                       {event.sectionCount === 1 ? 'section' : 'sections'}
                     </p>

@@ -135,7 +135,7 @@ export function EventDetailPage() {
 
   return (
     <div className="bg-canvas">
-      <section className="relative isolate overflow-hidden bg-ember-950">
+      <section className="relative isolate overflow-hidden bg-night">
         {event.imageUrl ? (
           <img
             src={event.imageUrl}
@@ -143,7 +143,7 @@ export function EventDetailPage() {
             className="absolute inset-0 -z-20 h-full w-full object-cover"
           />
         ) : (
-          <div className="absolute inset-0 -z-20 bg-ember-900" />
+          <div className="absolute inset-0 -z-20 bg-night" />
         )}
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/95 via-black/55 to-black/25" />
 
@@ -159,7 +159,7 @@ export function EventDetailPage() {
           <div className="mt-20 flex flex-wrap items-end justify-between gap-8">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-sun-400 px-3 py-1.5 text-[10px] font-bold text-ember-950">
+                <span className="rounded-full bg-volt px-3 py-1.5 text-[10px] font-bold text-night">
                   {event.category}
                 </span>
                 <span className="rounded-full bg-white/15 px-3 py-1.5 text-[10px] font-medium text-white/85">
@@ -173,18 +173,18 @@ export function EventDetailPage() {
 
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] font-medium text-white/75">
                 <span className="inline-flex items-center gap-2">
-                  <CalendarDays size={14} className="text-sun-300" />
+                  <CalendarDays size={14} className="text-glow-strong" />
                   {formatEventDateLong(event.startsAt, event.timezone)}
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <MapPin size={14} className="text-sun-300" />
+                  <MapPin size={14} className="text-glow-strong" />
                   {event.venueName}, {event.city}
                 </span>
               </div>
             </div>
 
             <div className="hidden items-stretch overflow-hidden rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm sm:flex">
-              <div className="flex min-w-20 flex-col items-center justify-center bg-sun-400 px-4 py-3 text-ember-950">
+              <div className="flex min-w-20 flex-col items-center justify-center bg-volt px-4 py-3 text-night">
                 <span className="tabular font-display text-3xl font-extrabold leading-none">
                   {day.day}
                 </span>
@@ -204,7 +204,7 @@ export function EventDetailPage() {
       <section className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="relative -mt-6 grid gap-2 rounded-2xl border border-line bg-surface p-2 shadow-[var(--shadow-float)] sm:grid-cols-3">
           <div className="flex items-center gap-3 rounded-xl px-3 py-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
               <CalendarDays size={16} />
             </span>
             <div className="min-w-0">
@@ -215,7 +215,7 @@ export function EventDetailPage() {
             </div>
           </div>
           <div className="flex items-center gap-3 rounded-xl px-3 py-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
               <MapPin size={16} />
             </span>
             <div className="min-w-0">
@@ -226,7 +226,7 @@ export function EventDetailPage() {
             </div>
           </div>
           <div className="flex items-center gap-3 rounded-xl px-3 py-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
               <Users size={16} />
             </span>
             <div className="min-w-0">
@@ -254,7 +254,7 @@ export function EventDetailPage() {
             </div>
             <dl className="mt-5 grid gap-3 sm:grid-cols-2">
               <div className="flex gap-3 rounded-xl border border-line bg-surface p-4">
-                <CalendarDays size={17} className="mt-0.5 shrink-0 text-ember-700" />
+                <CalendarDays size={17} className="mt-0.5 shrink-0 text-accent-strong" />
                 <div>
                   <dt className="text-[10px] font-medium text-ink-400">Date and time</dt>
                   <dd className="mt-1 text-[12px] leading-5 text-ink-800">
@@ -263,14 +263,14 @@ export function EventDetailPage() {
                 </div>
               </div>
               <div className="flex gap-3 rounded-xl border border-line bg-surface p-4">
-                <Clock size={17} className="mt-0.5 shrink-0 text-ember-700" />
+                <Clock size={17} className="mt-0.5 shrink-0 text-accent-strong" />
                 <div>
                   <dt className="text-[10px] font-medium text-ink-400">Timezone</dt>
                   <dd className="mt-1 text-[12px] leading-5 text-ink-800">{event.timezone}</dd>
                 </div>
               </div>
               <div className="flex gap-3 rounded-xl border border-line bg-surface p-4 sm:col-span-2">
-                <MapPin size={17} className="mt-0.5 shrink-0 text-ember-700" />
+                <MapPin size={17} className="mt-0.5 shrink-0 text-accent-strong" />
                 <div>
                   <dt className="text-[10px] font-medium text-ink-400">Venue</dt>
                   <dd className="mt-1 text-[12px] leading-5 text-ink-800">
@@ -330,9 +330,9 @@ export function EventDetailPage() {
               {event.maxSeatsPerOrder} per order
             </p>
 
-            <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-ember-50 px-3.5 py-3">
-              <Ticket size={15} className="mt-0.5 shrink-0 text-ember-800" />
-              <p className="text-[11px] leading-5 text-ember-900">
+            <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-accent-wash-soft px-3.5 py-3">
+              <Ticket size={15} className="mt-0.5 shrink-0 text-action-hover" />
+              <p className="text-[11px] leading-5 text-action">
                 {event.seatCount > 0
                   ? 'Pick exact seats. They are held for five minutes, then extended while you pay.'
                   : 'The seat map has not been released yet.'}
@@ -365,15 +365,15 @@ export function EventDetailPage() {
 
             <div className="mt-5 space-y-2.5 border-t border-line pt-4">
               <p className="flex items-center gap-2 text-[11px] text-ink-600">
-                <ShieldCheck size={14} className="text-ember-700" />
+                <ShieldCheck size={14} className="text-accent-strong" />
                 Verified payment before tickets are issued
               </p>
               <p className="flex items-center gap-2 text-[11px] text-ink-600">
-                <LockKeyhole size={14} className="text-ember-700" />
+                <LockKeyhole size={14} className="text-accent-strong" />
                 One owner per seat, enforced in the database
               </p>
               <p className="flex items-center gap-2 text-[11px] text-ink-600">
-                <ScanLine size={14} className="text-ember-700" />
+                <ScanLine size={14} className="text-accent-strong" />
                 Signed QR entry checked at the door
               </p>
             </div>
@@ -403,7 +403,7 @@ export function EventDetailPage() {
               There are more events this week.
             </p>
             <p className="mt-1 flex items-center gap-1.5 text-[11px] text-ink-500">
-              <CheckCircle2 size={12} className="text-ember-700" />
+              <CheckCircle2 size={12} className="text-accent-strong" />
               Live listings, exact seats, verified entry
             </p>
           </div>

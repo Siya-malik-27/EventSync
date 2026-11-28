@@ -18,7 +18,7 @@ export function SiteFooter() {
             </p>
             <a
               href="mailto:hello@eventsync.dev"
-              className="mt-5 inline-flex items-center gap-2 text-[12px] font-medium text-ink-700 transition-colors hover:text-ember-800"
+              className="mt-5 inline-flex items-center gap-2 text-[12px] font-medium text-ink-700 transition-colors hover:text-action-hover"
             >
               <Mail size={14} />
               hello@eventsync.dev
@@ -28,14 +28,14 @@ export function SiteFooter() {
           <div>
             <p className="text-[12px] font-semibold text-ink-950">Explore</p>
             <div className="mt-4 space-y-2.5 text-[13px] text-ink-500">
-              <Link to="/events" className="block transition-colors hover:text-ember-800">
+              <Link to="/events" className="block transition-colors hover:text-action-hover">
                 All events
               </Link>
               {categoryLinks.map((category) => (
                 <Link
                   key={category}
                   to={`/events?category=${encodeURIComponent(category)}`}
-                  className="block transition-colors hover:text-ember-800"
+                  className="block transition-colors hover:text-action-hover"
                 >
                   {category}
                 </Link>
@@ -46,16 +46,16 @@ export function SiteFooter() {
           <div>
             <p className="text-[12px] font-semibold text-ink-950">Your account</p>
             <div className="mt-4 space-y-2.5 text-[13px] text-ink-500">
-              <Link to="/bookings" className="block transition-colors hover:text-ember-800">
+              <Link to="/bookings" className="block transition-colors hover:text-action-hover">
                 My bookings
               </Link>
-              <Link to="/account" className="block transition-colors hover:text-ember-800">
+              <Link to="/account" className="block transition-colors hover:text-action-hover">
                 Account settings
               </Link>
-              <Link to="/login" className="block transition-colors hover:text-ember-800">
+              <Link to="/login" className="block transition-colors hover:text-action-hover">
                 Sign in
               </Link>
-              <Link to="/register" className="block transition-colors hover:text-ember-800">
+              <Link to="/register" className="block transition-colors hover:text-action-hover">
                 Create account
               </Link>
             </div>
@@ -64,18 +64,18 @@ export function SiteFooter() {
           <div>
             <p className="text-[12px] font-semibold text-ink-950">For organizers</p>
             <div className="mt-4 space-y-2.5 text-[13px] text-ink-500">
-              <Link to="/organizer" className="block transition-colors hover:text-ember-800">
+              <Link to="/organizer" className="block transition-colors hover:text-action-hover">
                 Organizer dashboard
               </Link>
-              <Link to="/organizer/events" className="block transition-colors hover:text-ember-800">
+              <Link to="/organizer/events" className="block transition-colors hover:text-action-hover">
                 Manage events
               </Link>
-              <Link to="/organizer/tickets" className="block transition-colors hover:text-ember-800">
+              <Link to="/organizer/tickets" className="block transition-colors hover:text-action-hover">
                 Door desk
               </Link>
               <a
                 href="/#how"
-                className="inline-flex items-center gap-1 transition-colors hover:text-ember-800"
+                className="inline-flex items-center gap-1 transition-colors hover:text-action-hover"
               >
                 How EventSync works
                 <ArrowUpRight size={13} />
@@ -87,7 +87,7 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[11px] text-ink-500 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} EventSync. Built for real rooms and real seats.</span>
           <span className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-sun-500" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-volt-strong" aria-hidden="true" />
             Live seat holds and QR tickets · Payments in test mode
           </span>
         </div>

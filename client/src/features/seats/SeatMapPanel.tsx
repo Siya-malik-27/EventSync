@@ -15,14 +15,14 @@ type SeatMapPanelProps = {
 
 const sectionTones = [
   {
-    seat: 'border-ember-300 bg-ember-100 text-ink-950 hover:border-ember-600',
-    dot: 'bg-ember-500',
-    wash: 'bg-ember-50',
+    seat: 'border-accent-line bg-accent-wash-strong text-ink-950 hover:border-accent',
+    dot: 'bg-accent',
+    wash: 'bg-accent-wash-soft',
   },
   {
-    seat: 'border-sun-400 bg-sun-200 text-ink-950 hover:border-sun-600',
-    dot: 'bg-sun-500',
-    wash: 'bg-sun-200/45',
+    seat: 'border-line-strong bg-surface-soft text-ink-950 hover:border-ink-500',
+    dot: 'bg-ink-400',
+    wash: 'bg-surface-soft',
   },
   {
     seat: 'border-clay-500/40 bg-clay-100 text-ink-950 hover:border-clay-500',
@@ -30,9 +30,9 @@ const sectionTones = [
     wash: 'bg-clay-100/50',
   },
   {
-    seat: 'border-line-strong bg-surface-strong text-ink-950 hover:border-ink-500',
-    dot: 'bg-ink-400',
-    wash: 'bg-surface-soft',
+    seat: 'border-line bg-surface text-ink-950 hover:border-ink-500',
+    dot: 'bg-line-strong',
+    wash: 'bg-canvas',
   },
 ];
 
@@ -73,8 +73,7 @@ function SeatButton({
       onClick={onToggle}
       className={cn(
         'tabular relative flex h-8 w-8 items-center justify-center rounded-lg border text-[10px] font-semibold transition duration-150 after:absolute after:-inset-1 after:content-[""]',
-        selected &&
-          'border-ember-900 bg-ember-900 text-white shadow-[0_0_0_2px_var(--color-sun-400)]',
+        selected && 'border-ink-950 bg-ink-950 text-canvas shadow-[0_0_0_2px_var(--color-volt)]',
         !selected &&
           isAvailable &&
           cn(tone.seat, 'hover:-translate-y-0.5 hover:shadow-sm'),
@@ -125,7 +124,7 @@ export function SeatMapPanel({
   const selectedEnd = availablePct + selectedPct;
   const heldEnd = selectedEnd + heldPct;
 
-  const donutBackground = `conic-gradient(var(--color-ember-500) 0 ${availablePct}%, var(--color-sun-400) ${availablePct}% ${selectedEnd}%, var(--color-amber-500) ${selectedEnd}% ${heldEnd}%, var(--color-ink-300) ${heldEnd}% 100%)`;
+  const donutBackground = `conic-gradient(var(--color-accent) 0 ${availablePct}%, var(--color-ink-950) ${availablePct}% ${selectedEnd}%, var(--color-amber-500) ${selectedEnd}% ${heldEnd}%, var(--color-ink-300) ${heldEnd}% 100%)`;
 
   function focusSection(sectionId: string) {
     onSectionChange(sectionId);
@@ -140,7 +139,7 @@ export function SeatMapPanel({
     <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)]">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-5 py-4">
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold text-ember-800">The floor plan</p>
+          <p className="text-[11px] font-semibold text-action-hover">The floor plan</p>
           <p className="mt-1 text-[12px] text-ink-500">
             Pick up to {Math.min(6, seatMap.event.maxSeatsPerOrder)} seats. Every seat is priced
             individually.
@@ -172,21 +171,21 @@ export function SeatMapPanel({
                 className={cn(
                   'shrink-0 rounded-xl border px-3.5 py-2 text-left transition',
                   isActive
-                    ? 'border-ember-900 bg-ember-900 text-white'
-                    : 'border-line bg-surface hover:border-ember-600',
+                    ? 'border-action bg-action text-on-action'
+                    : 'border-line bg-surface hover:border-accent',
                 )}
               >
                 <span className="flex items-center gap-1.5">
                   <span
                     className={cn(
                       'h-2 w-2 rounded-full',
-                      isActive ? 'bg-sun-400' : tone.dot,
+                      isActive ? 'bg-on-action' : tone.dot,
                     )}
                   />
                   <span
                     className={cn(
                       'text-[11px] font-semibold',
-                      isActive ? 'text-white' : 'text-ink-900',
+                      isActive ? 'text-on-action' : 'text-ink-900',
                     )}
                   >
                     {section.name}
@@ -195,7 +194,7 @@ export function SeatMapPanel({
                 <span
                   className={cn(
                     'mt-0.5 block text-[10px]',
-                    isActive ? 'text-white/90' : 'text-ink-500',
+                    isActive ? 'text-on-action/80' : 'text-ink-500',
                   )}
                 >
                   {formatMoney(section.priceMinor, section.currency)} · {seatCount} seats
@@ -216,7 +215,7 @@ export function SeatMapPanel({
 
           <div className="relative overflow-hidden bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] bg-[size:18px_18px]">
             <div
-              className="pointer-events-none absolute left-1/2 top-0 h-40 w-[34rem] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,var(--color-sun-300),transparent_68%)] opacity-45 blur-2xl"
+              className="pointer-events-none absolute left-1/2 top-0 h-40 w-[34rem] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,var(--color-glow-strong),transparent_68%)] opacity-45 blur-2xl"
               aria-hidden="true"
             />
 
@@ -227,8 +226,8 @@ export function SeatMapPanel({
                   seatMap.sections.length > 1 ? 'max-w-xl' : 'max-w-md',
                 )}
               >
-                <div className="h-8 w-full rounded-t-[100%] border-t-2 border-ember-700 bg-linear-to-b from-ember-100 to-transparent" />
-                <p className="mt-1 text-[9px] font-semibold tracking-[0.24em] text-ember-800">
+                <div className="h-8 w-full rounded-t-[100%] border-t-2 border-accent-strong bg-linear-to-b from-accent-wash-strong to-transparent" />
+                <p className="mt-1 text-[9px] font-semibold tracking-[0.24em] text-action-hover">
                   STAGE
                 </p>
               </div>
@@ -256,7 +255,7 @@ export function SeatMapPanel({
                       aria-label={`${section.name} seat map`}
                       className={cn(
                         'scroll-mt-24 min-w-0 rounded-2xl border bg-surface p-3 transition sm:p-4',
-                        isActive ? 'border-ember-700/35 ring-1 ring-ember-700/15' : 'border-line',
+                        isActive ? 'border-accent-strong/35 ring-1 ring-accent-strong/15' : 'border-line',
                       )}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -329,15 +328,15 @@ export function SeatMapPanel({
                 <ul className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1 text-[9px] font-medium text-ink-500">
                   <li className="flex items-center gap-1.5">
                     <span className="grid h-2.5 w-2.5 shrink-0 grid-cols-2 gap-px overflow-hidden rounded-[3px]">
-                      <span className="bg-ember-400" />
-                      <span className="bg-sun-400" />
+                      <span className="bg-accent" />
+                      <span className="bg-ink-400" />
                       <span className="bg-clay-500" />
-                      <span className="bg-ink-300" />
+                      <span className="bg-line-strong" />
                     </span>
                     Open <span className="tabular text-ink-400">{availableCount}</span>
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-[3px] bg-ember-900 ring-1 ring-sun-400" />
+                    <span className="h-2.5 w-2.5 rounded-[3px] bg-ink-950 ring-1 ring-volt" />
                     Selected <span className="tabular text-ink-400">{selectedCount}</span>
                   </li>
                   <li className="flex items-center gap-1.5">

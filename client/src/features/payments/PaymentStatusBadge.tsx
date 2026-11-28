@@ -8,7 +8,7 @@ const styles: Record<PaymentStatus, string> = {
   CAPTURED: 'border-success-600/20 bg-success-100 text-success-700',
   FAILED: 'border-danger-500/25 bg-danger-100 text-danger-600',
   REFUND_REQUIRED: 'border-danger-500/30 bg-danger-100 text-danger-600',
-  REFUNDED: 'border-ember-900/20 bg-ember-50 text-ember-800',
+  REFUNDED: 'border-action/20 bg-accent-wash-soft text-action-hover',
 };
 
 export function PaymentStatusBadge({

@@ -155,15 +155,15 @@ export function BookingsPage() {
                     className={cn(
                       'shrink-0 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors',
                       isActive
-                        ? 'border-ember-900 bg-ember-900 text-white'
-                        : 'border-line bg-surface text-ink-600 hover:border-ember-800 hover:text-ember-800',
+                        ? 'border-action bg-action text-on-action'
+                        : 'border-line bg-surface text-ink-600 hover:border-action-hover hover:text-action-hover',
                     )}
                   >
                     {item.label}
                     <span
                       className={cn(
                         'ml-1.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold',
-                        isActive ? 'bg-white/15 text-white' : 'bg-surface-soft text-ink-500',
+                        isActive ? 'bg-on-action/15 text-on-action' : 'bg-surface-soft text-ink-500',
                       )}
                     >
                       {counts.get(item.key) ?? 0}
@@ -197,7 +197,7 @@ export function BookingsPage() {
           </div>
         ) : bookings.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-16 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-ember-50 text-ember-800">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-wash-soft text-action-hover">
               <Ticket size={22} />
             </div>
             <h2 className="mt-4 font-display text-[26px] font-bold tracking-[-0.03em] text-ink-950">
@@ -260,7 +260,7 @@ export function BookingsPage() {
                           className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-ember-900 text-white/50">
+                        <div className="flex h-full w-full items-center justify-center bg-night text-white/50">
                           <Ticket size={28} />
                         </div>
                       )}
@@ -282,7 +282,7 @@ export function BookingsPage() {
                           <h2 className="mt-1.5 truncate font-display text-[22px] font-extrabold leading-tight tracking-[-0.03em] text-ink-950 sm:text-[26px]">
                             <Link
                               to={`/bookings/${booking.id}`}
-                              className="transition-colors hover:text-ember-800"
+                              className="transition-colors hover:text-action-hover"
                             >
                               {booking.event.title}
                             </Link>
@@ -293,11 +293,11 @@ export function BookingsPage() {
 
                       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ink-500">
                         <span className="inline-flex items-center gap-1.5">
-                          <CalendarDays size={12} className="text-ember-700" />
+                          <CalendarDays size={12} className="text-accent-strong" />
                           {formatEventDateLong(booking.event.startsAt, booking.event.timezone)}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <MapPin size={12} className="text-ember-700" />
+                          <MapPin size={12} className="text-accent-strong" />
                           {booking.event.venueName}, {booking.event.city}
                         </span>
                       </div>

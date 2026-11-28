@@ -25,7 +25,7 @@ function EventImage({
   return (
     <div
       className={cn(
-        'flex h-full w-full items-end bg-ember-900 p-5 text-white',
+        'flex h-full w-full items-end bg-night p-5 text-white',
         className,
       )}
     >
@@ -50,7 +50,7 @@ export function EventCard({
     return (
       <Link
         to={`/events/${event.id}`}
-        className="group relative isolate flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-ember-950 p-6 text-white shadow-[var(--shadow-float)] sm:p-8 md:col-span-2"
+        className="group relative isolate flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-night p-6 text-white shadow-[var(--shadow-float)] sm:p-8 md:col-span-2"
       >
         <EventImage
           event={event}
@@ -59,7 +59,7 @@ export function EventCard({
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/35 to-black/5" />
 
         <div className="absolute left-6 top-6 flex items-center gap-2 sm:left-8 sm:top-8">
-          <span className="rounded-full bg-sun-400 px-3 py-1.5 text-[10px] font-bold text-ember-950">
+          <span className="rounded-full bg-volt px-3 py-1.5 text-[10px] font-bold text-night">
             Featured
           </span>
           <span className="rounded-full bg-black/35 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-sm">
@@ -121,7 +121,7 @@ export function EventCard({
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-[18px] font-bold leading-snug tracking-[-0.025em] text-ink-950 transition-colors group-hover:text-ember-800">
+        <h3 className="font-display text-[18px] font-bold leading-snug tracking-[-0.025em] text-ink-950 transition-colors group-hover:text-action-hover">
           {event.title}
         </h3>
 
@@ -147,7 +147,7 @@ export function EventCard({
             <Users size={13} />
             {event.seatCount.toLocaleString('en-IN')} seats
           </div>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-soft text-ink-700 transition-colors group-hover:bg-ember-900 group-hover:text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-soft text-ink-700 transition-colors group-hover:bg-action group-hover:text-on-action">
             <ArrowUpRight size={15} />
           </span>
         </div>

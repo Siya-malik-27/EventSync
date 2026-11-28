@@ -13,16 +13,16 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-ember-900 text-white shadow-[0_1px_2px_rgba(61,14,4,0.24)] hover:bg-ember-800 active:translate-y-px',
+    'bg-action text-on-action shadow-[0_1px_2px_rgba(23,21,15,0.24)] hover:bg-action-hover active:translate-y-px',
   accent:
-    'bg-sun-400 text-ember-950 shadow-[0_1px_2px_rgba(61,14,4,0.08)] hover:bg-sun-300 active:translate-y-px',
+    'bg-volt text-night shadow-[0_1px_2px_rgba(23,21,15,0.08)] hover:bg-glow-strong active:translate-y-px',
   secondary:
-    'border border-line-strong bg-surface text-ink-900 hover:border-ember-800 hover:text-ember-800',
+    'border border-line-strong bg-surface text-ink-900 hover:border-action-hover hover:text-action-hover',
   ghost: 'bg-transparent text-ink-600 hover:bg-ink-950/5 hover:text-ink-950',
-  danger: 'bg-danger-500 text-white hover:bg-danger-600 active:translate-y-px',
-  paper: 'bg-ink-950 text-white hover:bg-ink-800 active:translate-y-px',
+  danger: 'bg-danger-500 text-on-action hover:bg-danger-600 active:translate-y-px',
+  paper: 'bg-night text-white hover:brightness-110 active:translate-y-px',
   paperOutline:
-    'border border-line-strong bg-transparent text-ink-900 hover:border-ember-800 hover:text-ember-800',
+    'border border-line-strong bg-transparent text-ink-900 hover:border-action-hover hover:text-action-hover',
   paperGhost: 'bg-transparent text-ink-600 hover:bg-ink-950/5 hover:text-ink-950',
 };
 

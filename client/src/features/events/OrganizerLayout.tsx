@@ -57,7 +57,7 @@ export function OrganizerLayout({
           <aside className="lg:sticky lg:top-[96px] lg:h-fit">
             <div className="rounded-2xl border border-line bg-surface p-3 shadow-[var(--shadow-card)]">
               <div className="flex items-center gap-3 px-2 py-2">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ember-900 text-[12px] font-bold text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-action text-[12px] font-bold text-on-action">
                   {initials || 'OR'}
                 </span>
                 <div className="min-w-0">
@@ -81,7 +81,7 @@ export function OrganizerLayout({
                       cn(
                         'flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-[12px] font-semibold transition-colors',
                         isActive
-                          ? 'bg-ember-900 text-white'
+                          ? 'bg-action text-on-action'
                           : 'text-ink-600 hover:bg-surface-soft hover:text-ink-950',
                       )
                     }
@@ -118,8 +118,8 @@ export function OrganizerLayout({
               </Link>
             </div>
 
-            <div className="mt-4 hidden rounded-2xl bg-ember-900 p-5 text-white lg:block">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-sun-300">
+            <div className="mt-4 hidden rounded-2xl bg-night p-5 text-white lg:block">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-glow-strong">
                 <ShieldCheck size={15} />
               </span>
               <p className="mt-3 font-display text-[15px] font-bold leading-snug">
@@ -137,20 +137,20 @@ export function OrganizerLayout({
               {backTo ? (
                 <Link
                   to={backTo}
-                  className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+                  className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500 transition-colors hover:text-action-hover"
                 >
                   <ArrowLeft size={13} />
                   {backLabel}
                 </Link>
               ) : (
                 <p className="inline-flex items-center gap-2 text-[11px] font-medium text-ink-500">
-                  <ShieldCheck size={13} className="text-ember-700" />
+                  <ShieldCheck size={13} className="text-accent-strong" />
                   Organizer workspace
                 </p>
               )}
               <Link
                 to={secondaryTo}
-                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-500 transition-colors hover:text-ember-800"
+                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-500 transition-colors hover:text-action-hover"
               >
                 {secondaryLabel}
                 <ArrowUpRight size={12} />

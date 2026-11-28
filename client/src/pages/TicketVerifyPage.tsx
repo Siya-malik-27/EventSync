@@ -150,7 +150,7 @@ export function TicketVerifyPage() {
                 Paste the entry code
               </h2>
             </div>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ember-50 text-ember-800">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-wash-soft text-action-hover">
               <ScanLine size={19} />
             </span>
           </div>
@@ -169,7 +169,7 @@ export function TicketVerifyPage() {
             spellCheck={false}
             autoComplete="off"
             placeholder="es1.…"
-            className="mt-2 w-full resize-y rounded-xl border border-line-strong bg-surface px-4 py-3 text-[12px] leading-5 text-ink-950 outline-none transition placeholder:text-ink-300 hover:border-ink-300 focus:border-ember-700 focus:ring-2 focus:ring-ember-700/15"
+            className="mt-2 w-full resize-y rounded-xl border border-line-strong bg-surface px-4 py-3 text-[12px] leading-5 text-ink-950 outline-none transition placeholder:text-ink-300 hover:border-ink-300 focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/15"
           />
           <p className="mt-2 text-[10px] leading-5 text-ink-400">
             The token is issued only after payment is verified. It is opaque, signed, and carries
@@ -239,7 +239,7 @@ export function TicketVerifyPage() {
                 tone === 'success'
                   ? 'border-success-600/25 bg-success-100'
                   : tone === 'valid'
-                    ? 'border-ember-700/25 bg-ember-50'
+                    ? 'border-accent-strong/25 bg-accent-wash-soft'
                     : 'border-amber-500/30 bg-amber-100',
               )}
             >
@@ -248,10 +248,10 @@ export function TicketVerifyPage() {
                   className={cn(
                     'flex h-10 w-10 shrink-0 items-center justify-center rounded-full',
                     tone === 'success'
-                      ? 'bg-success-600 text-white'
+                      ? 'bg-success-600 text-on-action'
                       : tone === 'valid'
-                        ? 'bg-ember-800 text-white'
-                        : 'bg-amber-500 text-white',
+                        ? 'bg-action text-on-action'
+                        : 'bg-amber-500 text-night',
                   )}
                 >
                   {tone === 'success' || tone === 'valid' ? (
@@ -341,7 +341,7 @@ export function TicketVerifyPage() {
               className="rounded-2xl border border-danger-500/25 bg-danger-100 p-5 sm:p-6"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-danger-500 text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-danger-500 text-on-action">
                   <AlertTriangle size={20} />
                 </span>
                 <div className="min-w-0">
@@ -375,7 +375,7 @@ export function TicketVerifyPage() {
                         entry.outcome === 'admitted'
                           ? 'bg-success-600'
                           : entry.outcome === 'valid'
-                            ? 'bg-ember-700'
+                            ? 'bg-accent-strong'
                             : entry.outcome === 'already'
                               ? 'bg-amber-500'
                               : 'bg-danger-500',
@@ -396,7 +396,7 @@ export function TicketVerifyPage() {
             </div>
           ) : null}
 
-          <div className="rounded-2xl bg-ember-900 px-5 py-4 text-white">
+          <div className="rounded-2xl bg-night px-5 py-4 text-white">
             <p className="text-[11px] font-semibold">One-time redemption</p>
             <p className="mt-1.5 text-[10px] leading-5 text-white/55">
               The first successful redeem marks the ticket REDEEMED in PostgreSQL under a row lock.

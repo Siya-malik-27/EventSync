@@ -9,7 +9,7 @@ const labels: Record<TicketStatus, string> = {
 
 const styles: Record<TicketStatus, string> = {
   VALID: 'border-success-600/20 bg-success-100 text-success-700',
-  REDEEMED: 'border-ember-900/20 bg-ember-50 text-ember-800',
+  REDEEMED: 'border-action/20 bg-accent-wash-soft text-action-hover',
   VOID: 'border-line bg-surface-soft text-ink-500',
 };
 

@@ -24,7 +24,7 @@ export const PaperTextarea = forwardRef<HTMLTextAreaElement, PaperTextareaProps>
           aria-invalid={Boolean(error)}
           aria-describedby={error || hint ? messageId : undefined}
           className={cn(
-            'min-h-32 w-full resize-y rounded-xl border border-line-strong bg-surface px-3.5 py-3 text-[14px] leading-6 text-ink-950 outline-none transition placeholder:text-ink-400 hover:border-ink-300 focus:border-ember-700 focus:ring-2 focus:ring-ember-700/15',
+            'min-h-32 w-full resize-y rounded-xl border border-line-strong bg-surface px-3.5 py-3 text-[14px] leading-6 text-ink-950 outline-none transition placeholder:text-ink-400 hover:border-ink-300 focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/15',
             error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/15',
             className,
           )}

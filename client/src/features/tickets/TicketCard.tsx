@@ -45,7 +45,7 @@ export function TicketCard({
     >
       <div className="flex items-center justify-between gap-3 border-b border-[#e8e1d5] px-5 py-3.5 sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#a32a0b] text-[10px] font-extrabold text-[#ffd95c]">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#17150f] text-[10px] font-extrabold text-[#d4f000]">
             ES
           </span>
           <div className="min-w-0">
@@ -93,7 +93,7 @@ export function TicketCard({
         </div>
 
         <div className="mt-4 flex items-center gap-1.5 pb-4 text-[10px] text-[#6c6156]">
-          <MapPin size={11} className="shrink-0 text-[#a32a0b]" />
+          <MapPin size={11} className="shrink-0 text-[#17150f]" />
           <span className="truncate">
             {ticket.event.venueName}, {ticket.event.city}
           </span>
@@ -114,7 +114,7 @@ export function TicketCard({
             />
           </div>
           <div className="min-w-0">
-            <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#a32a0b]">
+            <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#17150f]">
               <ScanLine size={12} />
               Signed entry code
             </p>
@@ -128,7 +128,7 @@ export function TicketCard({
             <button
               type="button"
               onClick={() => void copyToken()}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#d3c9ba] px-3 py-1.5 text-[9px] font-semibold text-[#53493f] transition-colors hover:border-[#a32a0b] hover:text-[#a32a0b]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#d3c9ba] px-3 py-1.5 text-[9px] font-semibold text-[#53493f] transition-colors hover:border-[#17150f] hover:text-[#17150f]"
             >
               <Copy size={11} />
               {copied ? 'Copied' : 'Copy entry code'}
@@ -143,7 +143,7 @@ export function TicketCard({
             ? `Redeemed ${new Date(ticket.redeemedAt).toLocaleString('en-IN')}`
             : `QR v${ticket.qrVersion} · Test mode`}
         </span>
-        <span className="text-[9px] font-semibold text-[#a32a0b]">One seat · one scan</span>
+        <span className="text-[9px] font-semibold text-[#17150f]">One seat · one scan</span>
       </div>
     </article>
   );

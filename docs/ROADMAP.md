@@ -1,6 +1,6 @@
 # EventSync — Implementation Roadmap
 
-> Five release-gated milestones. **M1–M5 are implemented and verified locally on 19–25 November 2026; the recorded results are below.** A frontend-only redesign followed on 26–27 November 2026, replacing the original visual system with a light-first ember/sun theme and persistent dark mode while leaving APIs and domain behavior unchanged. No milestone is marked complete without passing checks and a manual acceptance demo. The repository is committed locally; nothing was pushed or deployed to public hosting.
+> Five release-gated milestones. **M1–M5 are implemented and verified locally on 19–25 November 2026; the recorded results are below.** A frontend-only redesign followed on 26–28 November 2026, replacing the original visual system with a light-first ink/chartreuse theme and persistent dark mode while leaving APIs and domain behavior unchanged. No milestone is marked complete without passing checks and a manual acceptance demo. The repository is committed locally; nothing was pushed or deployed to public hosting.
 
 ## Execution rules
 
@@ -24,7 +24,7 @@ Every milestone must leave the application runnable from a clean checkout, with 
 | M3 — Real-Time Seat Booking | Implemented and verified locally (20 Nov 2026) |
 | M4 — Payments + QR Tickets | Implemented and verified locally (21 Nov 2026); real Razorpay test mode unverified without keys |
 | M5 — Dashboards + Testing + Deployment | Implemented and verified locally (25 Nov 2026); production containers validated locally, real Razorpay test mode unverified without keys, no public hosting deployment |
-| Frontend redesign (post-M5) | Implemented and verified locally (26–27 Nov 2026); frontend-only, APIs and data model unchanged |
+| Frontend redesign (post-M5) | Implemented and verified locally (26–28 Nov 2026); frontend-only, APIs and data model unchanged |
 
 ## M1 — Foundation + Authentication
 
@@ -341,19 +341,20 @@ All M4 acceptance items were exercised on 21 November 2026 using the local mock 
 - Production containers start, migrate, and serve the app. **Verified locally.**
 - Real Razorpay test-mode checkout/webhooks/refunds and public hosting remain **not verified**; these are explicit limitations, not completed items.
 
-## Frontend redesign verification — 26–27 Nov 2026
+## Frontend redesign verification — 26–28 Nov 2026
 
-The redesign changed only the client. APIs, schema, authentication, Redis holds, payments, and QR logic were untouched.
+The redesign changed only the client. APIs, schema, authentication, Redis holds, payments, and QR logic were untouched. The palette was revised from the earlier ember/sun system to near-black actions with an electric-chartreuse accent, including a full light/dark inversion pass.
 
 | Check | Result |
 |---|---|
 | Responsive sweep | 80 viewport/full-page captures across 25 routes at 375/768/1440 in light mode, plus dark home, discovery, detail, organizer, and admin pages; 0 console errors or uncaught exceptions |
-| Seat map | Venue-style stage, stacked section blocks, section-colour seats, and a live availability donut; all 12 seats per row visible at 1440 and 768; no horizontal overflow at 375/768/1440; selection updated the summary and counts |
+| Seat map | Venue-style stage, stacked section blocks, lime/sand/slate section seats, and a live availability donut; all 12 seats per row visible at 1440 and 768; no horizontal overflow at 375/768/1440; selecting "Row A, seat 7" updated the summary and counts |
 | Discovery deep link | `/events?city=Bengaluru&category=Live%20Music` preserved filters in the URL and active-filter UI |
 | Door desk | Real signed ticket inspected without redemption: `valid-not-redeemed`, `inspectionOnly: true`; ticket remained `VALID` |
-| Checkout | Mobile order is summary → amount due/payment → explainer; Razorpay theme uses ember |
-| Theme | Toggle persists under `eventsync-theme`; pre-paint script prevents flash; dark captures verified |
-| Code gates | Typecheck and lint passed; client/server production build passed; 18 files / 92 tests passed (156.62s); `npm audit` reported 0 vulnerabilities; live smoke passed 9/9 |
+| Checkout | Mobile order is summary → amount due/payment → explainer; the Razorpay modal uses the near-black brand `#17150f` |
+| Theme | Toggle persists under `eventsync-theme`; pre-paint script prevents flash; computed styles confirm near-black actions in light mode and chartreuse actions with near-black text in dark mode |
+| Palette audit | No `ember-*` or `sun-*` references remain in `client/src`; fixed `night` panels stay dark in both themes |
+| Code gates | Typecheck and lint passed; client/server production build passed; 18 files / 92 tests passed; `npm audit` reported 0 vulnerabilities; live smoke passed 9/9 |
 
 Limitations: the responsive sweep used headless Chrome because the in-app browser could not resize below roughly 1112px. Screenshots were not committed. Real Razorpay test-mode checkout and refunds remain unverified without `rzp_test_...` keys.
 

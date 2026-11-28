@@ -123,15 +123,15 @@ export function AccountPage() {
 
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="relative overflow-hidden rounded-3xl bg-ember-900 p-6 text-white shadow-[var(--shadow-float)] sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl bg-night p-6 text-white shadow-[var(--shadow-float)] sm:p-8">
             <div
-              className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-sun-400/20 blur-3xl"
+              className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-volt/20 blur-3xl"
               aria-hidden="true"
             />
             <div className="relative">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sun-400 font-display text-[18px] font-extrabold text-ember-950">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-volt font-display text-[18px] font-extrabold text-night">
                     {initials}
                   </span>
                   <div className="min-w-0">
@@ -155,7 +155,7 @@ export function AccountPage() {
                 <div>
                   <p className="text-[10px] font-medium text-white/45">Account status</p>
                   <p className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold">
-                    <span className="h-1.5 w-1.5 rounded-full bg-sun-400" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-volt" aria-hidden="true" />
                     Active
                   </p>
                 </div>
@@ -166,7 +166,7 @@ export function AccountPage() {
               </div>
 
               <div className="mt-7 flex items-start gap-2.5 rounded-xl bg-white/[0.07] px-4 py-3">
-                <ShieldCheck size={15} className="mt-0.5 shrink-0 text-sun-300" />
+                <ShieldCheck size={15} className="mt-0.5 shrink-0 text-glow-strong" />
                 <p className="text-[11px] leading-5 text-white/65">
                   Your access token is short-lived. The refresh token is rotated on every use and
                   kept in an httpOnly cookie, never in localStorage.
@@ -184,7 +184,7 @@ export function AccountPage() {
                     Where to next?
                   </p>
                 </div>
-                <Sparkles size={18} className="text-ember-700" aria-hidden="true" />
+                <Sparkles size={18} className="text-accent-strong" aria-hidden="true" />
               </div>
 
               <div className="mt-4 divide-y divide-line border-t border-line">
@@ -192,20 +192,20 @@ export function AccountPage() {
                   <Link
                     key={to}
                     to={to}
-                    className="group flex items-center gap-3.5 py-3.5 transition-colors hover:text-ember-800"
+                    className="group flex items-center gap-3.5 py-3.5 transition-colors hover:text-action-hover"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ember-50 text-ember-800 transition-colors group-hover:bg-ember-900 group-hover:text-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-wash-soft text-action-hover transition-colors group-hover:bg-action group-hover:text-on-action">
                       <Icon size={16} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[13px] font-semibold text-ink-900 group-hover:text-ember-800">
+                      <span className="block text-[13px] font-semibold text-ink-900 group-hover:text-action-hover">
                         {title}
                       </span>
                       <span className="mt-0.5 block text-[11px] leading-4 text-ink-500">{body}</span>
                     </span>
                     <ArrowUpRight
                       size={15}
-                      className="shrink-0 text-ink-300 transition-colors group-hover:text-ember-800"
+                      className="shrink-0 text-ink-300 transition-colors group-hover:text-action-hover"
                     />
                   </Link>
                 ))}
@@ -214,7 +214,7 @@ export function AccountPage() {
 
             <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
               <p className="inline-flex items-center gap-2 text-[11px] font-semibold text-ink-500">
-                <UserRound size={14} className="text-ember-700" />
+                <UserRound size={14} className="text-accent-strong" />
                 Profile details
               </p>
               <dl className="mt-4 space-y-3 text-[12px]">
