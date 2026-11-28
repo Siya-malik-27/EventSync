@@ -27,16 +27,8 @@ export const organizerEventRouter = Router();
 organizerEventRouter.use(authenticate, requireRole('ORGANIZER'));
 
 organizerEventRouter.get('/', asyncHandler(listOwnEvents));
-organizerEventRouter.post(
-  '/',
-  validateBody(createEventInputSchema),
-  asyncHandler(createOwnEvent),
-);
-organizerEventRouter.get(
-  '/:id',
-  validateParams(eventIdParamsSchema),
-  asyncHandler(getOwnEvent),
-);
+organizerEventRouter.post('/', validateBody(createEventInputSchema), asyncHandler(createOwnEvent));
+organizerEventRouter.get('/:id', validateParams(eventIdParamsSchema), asyncHandler(getOwnEvent));
 organizerEventRouter.patch(
   '/:id',
   validateParams(eventIdParamsSchema),

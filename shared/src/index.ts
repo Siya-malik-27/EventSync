@@ -26,11 +26,7 @@ export const paymentStatusSchema = z.enum([
 ]);
 export type PaymentStatus = z.infer<typeof paymentStatusSchema>;
 
-const emailSchema = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .pipe(z.email('Enter a valid email address'));
+const emailSchema = z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address'));
 
 const passwordSchema = z
   .string()
@@ -1031,4 +1027,3 @@ export type OrganizerDashboardResponse = {
 export type OrganizerEventAnalyticsResponse = {
   analytics: OrganizerEventAnalytics;
 };
-

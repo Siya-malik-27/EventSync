@@ -12,10 +12,7 @@ export type WebhookPayment = {
   status?: string;
 };
 
-export function webhookBody(
-  event: string,
-  payment: WebhookPayment,
-): string {
+export function webhookBody(event: string, payment: WebhookPayment): string {
   return JSON.stringify({
     event,
     payload: {

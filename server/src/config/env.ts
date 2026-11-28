@@ -31,9 +31,7 @@ const envSchema = z.object({
   RAZORPAY_KEY_ID: z.string().trim().optional(),
   RAZORPAY_KEY_SECRET: z.string().trim().optional(),
   RAZORPAY_WEBHOOK_SECRET: z.string().trim().optional(),
-  LOG_LEVEL: z
-    .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
-    .default('info'),
+  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -46,11 +44,24 @@ if (!parsed.success) {
 
 export const env = parsed.data;
 
+function isPlaceholderSecret(value: string): boolean {
+  return /replace|change[-_ ]?me|example/i.test(value);
+}
+
 if (
   env.NODE_ENV === 'production' &&
-  (env.JWT_ACCESS_SECRET.includes('replace') || env.JWT_REFRESH_SECRET.includes('replace'))
+  [
+    env.JWT_ACCESS_SECRET,
+    env.JWT_REFRESH_SECRET,
+    env.QR_SIGNING_SECRET,
+    env.MOCK_PAYMENT_SECRET,
+  ].some(isPlaceholderSecret)
 ) {
-  throw new Error('Production JWT secrets must not use example placeholder values');
+  throw new Error('Production secrets must not use example or placeholder values');
+}
+
+if (env.NODE_ENV === 'production' && !env.COOKIE_SECURE) {
+  throw new Error('COOKIE_SECURE must be true in production');
 }
 
 const hasRazorpayKeyId = Boolean(env.RAZORPAY_KEY_ID);
@@ -75,10 +86,11 @@ function resolvePaymentProviderMode(): PaymentProviderMode {
       throw new Error('Razorpay test mode requires RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET');
     }
 
-    // M4 is intentionally test-mode only. Rejecting live keys prevents an
-    // accidental real charge even if the wrong credentials are pasted in.
+    // Test mode is intentionally the only real gateway mode. Rejecting live
+    // keys prevents an accidental real charge even if the wrong credentials are
+    // pasted in.
     if (!env.RAZORPAY_KEY_ID!.startsWith('rzp_test_')) {
-      throw new Error('Only Razorpay test keys (rzp_test_...) are allowed in M4');
+      throw new Error('Only Razorpay test keys (rzp_test_...) are allowed');
     }
 
     if (!env.RAZORPAY_WEBHOOK_SECRET) {
@@ -97,13 +109,6 @@ function resolvePaymentProviderMode(): PaymentProviderMode {
 
 export const paymentProviderMode = resolvePaymentProviderMode();
 
-if (
-  env.NODE_ENV === 'production' &&
-  (env.QR_SIGNING_SECRET.includes('replace') || env.MOCK_PAYMENT_SECRET.includes('replace'))
-) {
-  throw new Error('Production signing secrets must not use example placeholder values');
-}
-
 export const clientOrigins = env.CLIENT_ORIGIN.split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -113,4 +118,3 @@ if (env.NODE_ENV === 'production' && clientOrigins.includes('*')) {
 }
 
 export const isProduction = env.NODE_ENV === 'production';
-export const isTest = env.NODE_ENV === 'test';

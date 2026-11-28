@@ -102,9 +102,9 @@ describe('seat holds', () => {
     expect(hold.id).toEqual(expect.any(String));
     expect(hold.expiresAt).toEqual(expect.any(String));
     expect(new Date(hold.expiresAt).getTime()).toBeGreaterThan(new Date(hold.createdAt).getTime());
-    expect(new Date(hold.expiresAt).getTime() - new Date(hold.serverTime).getTime()).toBeGreaterThan(
-      294_000,
-    );
+    expect(
+      new Date(hold.expiresAt).getTime() - new Date(hold.serverTime).getTime(),
+    ).toBeGreaterThan(294_000);
 
     const ttl = await redis.pttl(seatKey(event.id, selected[0]));
     expect(ttl).toBeGreaterThan(294_000);
@@ -145,10 +145,7 @@ describe('seat holds', () => {
         expect(response.body.data.hold.seatIds).toEqual(selected);
       });
 
-    await request(app)
-      .get(`/api/v1/holds/${hold.id}`)
-      .set('Authorization', other.auth)
-      .expect(404);
+    await request(app).get(`/api/v1/holds/${hold.id}`).set('Authorization', other.auth).expect(404);
   });
 
   it('never leaves a partial hold when one seat is already taken', async () => {

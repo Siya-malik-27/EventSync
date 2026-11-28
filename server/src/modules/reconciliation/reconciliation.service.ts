@@ -154,9 +154,7 @@ export async function runReconciliation(): Promise<ReconciliationResult> {
   };
 }
 
-export function startReconciliationWorker(
-  intervalMs = env.RECONCILIATION_INTERVAL_MS,
-): () => void {
+export function startReconciliationWorker(intervalMs = env.RECONCILIATION_INTERVAL_MS): () => void {
   const timer = setInterval(() => {
     void runReconciliation().catch((error) => {
       logger.error({ error }, 'Booking reconciliation failed');

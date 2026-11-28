@@ -30,13 +30,10 @@ describe('event seat availability', () => {
     expect(seatMap.version).toBe(0);
     expect(seatMap.serverTime).toEqual(expect.any(String));
     expect(seatMap.sections).toHaveLength(1);
-    expect(seatMap.sections[0].rows.map((row: { label: string }) => row.label)).toEqual([
-      'A',
-      'B',
-    ]);
-    expect(
-      seatMap.sections[0].rows.flatMap((row: { seats: unknown[] }) => row.seats),
-    ).toHaveLength(4);
+    expect(seatMap.sections[0].rows.map((row: { label: string }) => row.label)).toEqual(['A', 'B']);
+    expect(seatMap.sections[0].rows.flatMap((row: { seats: unknown[] }) => row.seats)).toHaveLength(
+      4,
+    );
     expect(
       seatMap.sections[0].rows
         .flatMap((row: { seats: Array<{ status: string; heldByMe: boolean }> }) => row.seats)

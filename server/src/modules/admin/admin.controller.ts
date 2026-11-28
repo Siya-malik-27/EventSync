@@ -68,12 +68,7 @@ export const getBooking: RequestHandler = async (req, res) => {
 export const cancelBooking: RequestHandler = async (req, res) => {
   const { id } = req.validatedParams as { id: string };
   const { reason } = req.validatedBody as { reason: string };
-  const result = await cancelPendingBooking(
-    req.user!.id,
-    id,
-    reason,
-    requestAuditMeta(req),
-  );
+  const result = await cancelPendingBooking(req.user!.id, id, reason, requestAuditMeta(req));
 
   res.status(200).json({ data: result });
 };
@@ -90,11 +85,7 @@ export const getReview: RequestHandler = async (req, res) => {
 
 export const recheckReview: RequestHandler = async (req, res) => {
   const { paymentId } = req.validatedParams as { paymentId: string };
-  const result = await recheckPaymentReview(
-    req.user!.id,
-    paymentId,
-    requestAuditMeta(req),
-  );
+  const result = await recheckPaymentReview(req.user!.id, paymentId, requestAuditMeta(req));
 
   res.status(200).json({ data: result });
 };

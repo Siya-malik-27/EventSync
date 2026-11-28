@@ -15,11 +15,7 @@ export function formatMoney(minor: number, currency = 'INR'): string {
   return formatter.format(minor / 100);
 }
 
-export function formatVenueLine(
-  venueName: string,
-  address: string | null,
-  city: string,
-): string {
+export function formatVenueLine(venueName: string, address: string | null, city: string): string {
   const parts = [venueName];
 
   if (address) parts.push(address);
@@ -51,7 +47,10 @@ export function formatEventDateLong(iso: string, timeZone = 'Asia/Kolkata'): str
   }).format(new Date(iso));
 }
 
-export function formatEventDay(iso: string, timeZone = 'Asia/Kolkata'): {
+export function formatEventDay(
+  iso: string,
+  timeZone = 'Asia/Kolkata',
+): {
   day: string;
   month: string;
 } {

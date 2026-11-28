@@ -3,11 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app';
 import { prisma } from '../src/lib/prisma';
 import { resetDatabase } from './helpers/db';
-import {
-  createPublishedEvent,
-  createTestUser,
-  futureDate,
-} from './helpers/events';
+import { createPublishedEvent, createTestUser, futureDate } from './helpers/events';
 
 describe('public event discovery and detail', () => {
   const app = createApp();
@@ -178,10 +174,7 @@ describe('public event discovery and detail', () => {
       startsAt: futureDate(5),
     });
 
-    const bySearch = await request(app)
-      .get('/api/v1/events')
-      .query({ q: 'humming' })
-      .expect(200);
+    const bySearch = await request(app).get('/api/v1/events').query({ q: 'humming' }).expect(200);
     expect(bySearch.body.data.events.map((event: { title: string }) => event.title)).toEqual([
       'Midnight Frequencies',
     ]);
@@ -221,10 +214,7 @@ describe('public event discovery and detail', () => {
       createdIds.push(event.id);
     }
 
-    const first = await request(app)
-      .get('/api/v1/events')
-      .query({ limit: 2 })
-      .expect(200);
+    const first = await request(app).get('/api/v1/events').query({ limit: 2 }).expect(200);
     expect(first.body.data.events).toHaveLength(2);
     expect(first.body.data.nextCursor).toEqual(expect.any(String));
 
@@ -285,10 +275,7 @@ describe('public event discovery and detail', () => {
   });
 
   it('rejects invalid filters and malformed cursors', async () => {
-    await request(app)
-      .get('/api/v1/events')
-      .query({ category: 'Not A Category' })
-      .expect(422);
+    await request(app).get('/api/v1/events').query({ category: 'Not A Category' }).expect(422);
 
     await request(app).get('/api/v1/events').query({ limit: 100 }).expect(422);
     await request(app).get('/api/v1/events').query({ cursor: 'nonsense' }).expect(422);

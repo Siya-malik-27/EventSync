@@ -24,7 +24,7 @@ export type ProviderPayment = {
   method: string | null;
 };
 
-export type ProviderRefundStatus = 'pending' | 'processed' | 'failed';
+type ProviderRefundStatus = 'pending' | 'processed' | 'failed';
 
 export type ProviderRefund = {
   id: string;
@@ -70,11 +70,11 @@ export function getWebhookSecret(): string | null {
   return env.RAZORPAY_WEBHOOK_SECRET || null;
 }
 
-export function mockPaymentKey(paymentId: string): string {
+function mockPaymentKey(paymentId: string): string {
   return `mock:payment:${paymentId}`;
 }
 
-export function mockRefundKey(refundId: string): string {
+function mockRefundKey(refundId: string): string {
   return `mock:refund:${refundId}`;
 }
 
@@ -163,9 +163,7 @@ export async function createProviderOrder(input: {
  * local secret so real Razorpay credentials stay isolated.
  */
 function checkoutSignatureSecret(): string {
-  return paymentProviderMode === 'razorpay'
-    ? env.RAZORPAY_KEY_SECRET!
-    : env.MOCK_PAYMENT_SECRET;
+  return paymentProviderMode === 'razorpay' ? env.RAZORPAY_KEY_SECRET! : env.MOCK_PAYMENT_SECRET;
 }
 
 export function signProviderPayment(orderId: string, paymentId: string): string {
@@ -254,8 +252,7 @@ export async function fetchProviderPayment(paymentId: string): Promise<ProviderP
   }
 
   const payload = (await razorpayRequest(`/payments/${encodeURIComponent(paymentId)}`)) as
-    | RazorpayPaymentResponse
-    | undefined;
+    RazorpayPaymentResponse | undefined;
 
   if (
     !payload ||
@@ -353,14 +350,17 @@ export async function createProviderRefund(input: {
     };
   }
 
-  const payload = (await razorpayRequest(`/payments/${encodeURIComponent(input.paymentId)}/refund`, {
-    method: 'POST',
-    body: JSON.stringify({
-      amount: input.amountMinor,
-      speed: 'normal',
-      notes: input.notes ?? {},
-    }),
-  })) as RazorpayRefundResponse;
+  const payload = (await razorpayRequest(
+    `/payments/${encodeURIComponent(input.paymentId)}/refund`,
+    {
+      method: 'POST',
+      body: JSON.stringify({
+        amount: input.amountMinor,
+        speed: 'normal',
+        notes: input.notes ?? {},
+      }),
+    },
+  )) as RazorpayRefundResponse;
 
   return parseProviderRefund(payload);
 }
@@ -401,8 +401,7 @@ export async function fetchProviderRefund(refundId: string): Promise<ProviderRef
   }
 
   const payload = (await razorpayRequest(`/refunds/${encodeURIComponent(refundId)}`)) as
-    | RazorpayRefundResponse
-    | undefined;
+    RazorpayRefundResponse | undefined;
 
   return parseProviderRefund(payload);
 }

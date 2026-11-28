@@ -95,7 +95,11 @@ export function AdminLayout({
               <div className="mt-2 border-t border-line pt-2">
                 <Link
                   to="/events"
-                  className={buttonStyles({ size: 'sm', variant: 'secondary', className: 'w-full' })}
+                  className={buttonStyles({
+                    size: 'sm',
+                    variant: 'secondary',
+                    className: 'w-full',
+                  })}
                 >
                   Customer view
                   <ArrowUpRight size={13} />
@@ -115,7 +119,9 @@ export function AdminLayout({
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-glow-strong">
                 <ShieldCheck size={15} />
               </span>
-              <p className="mt-3 font-display text-[15px] font-bold leading-snug">Audited actions</p>
+              <p className="mt-3 font-display text-[15px] font-bold leading-snug">
+                Audited actions
+              </p>
               <p className="mt-1.5 text-[11px] leading-5 text-white/55">
                 Every privileged action is appended to the audit trail. Nothing here silently
                 changes a record.
@@ -145,7 +151,9 @@ export function AdminLayout({
                   {title}
                 </h1>
                 {description ? (
-                  <p className="mt-2.5 max-w-2xl text-[12px] leading-6 text-ink-500">{description}</p>
+                  <p className="mt-2.5 max-w-2xl text-[12px] leading-6 text-ink-500">
+                    {description}
+                  </p>
                 ) : null}
               </div>
               {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}

@@ -151,9 +151,13 @@ export async function createSeatHold(
   }
 
   if (Number(result[0]) === 0) {
-    throw conflict('Some of these seats were just taken. Pick a different seat.', 'SEATS_UNAVAILABLE', {
-      seatIds: [String(result[1])],
-    });
+    throw conflict(
+      'Some of these seats were just taken. Pick a different seat.',
+      'SEATS_UNAVAILABLE',
+      {
+        seatIds: [String(result[1])],
+      },
+    );
   }
 
   const expiresAt = Number(result[1]);
@@ -180,7 +184,8 @@ export async function createSeatHold(
   };
 }
 
-export async function getSeatHold(userId: string, holdId: string): Promise<SeatHold> {  let row: Record<string, string>;
+export async function getSeatHold(userId: string, holdId: string): Promise<SeatHold> {
+  let row: Record<string, string>;
 
   try {
     row = await redis.hgetall(holdKey(holdId));
@@ -224,10 +229,7 @@ export async function holdStillOwnsSeats(input: {
   seatIds: string[];
 }): Promise<boolean> {
   try {
-    const [row, now] = await Promise.all([
-      redis.hgetall(holdKey(input.holdId)),
-      redis.time(),
-    ]);
+    const [row, now] = await Promise.all([redis.hgetall(holdKey(input.holdId)), redis.time()]);
     const hold = parseHold(row);
     const nowMs = Number(now[0]) * 1000 + Math.floor(Number(now[1]) / 1000);
 
@@ -247,9 +249,7 @@ export async function holdStillOwnsSeats(input: {
       return false;
     }
 
-    const tokens = await redis.mget(
-      hold.seatIds.map((seatId) => seatKey(input.eventId, seatId)),
-    );
+    const tokens = await redis.mget(hold.seatIds.map((seatId) => seatKey(input.eventId, seatId)));
 
     return tokens.every((token) => token === input.holdId);
   } catch (error) {
@@ -317,9 +317,13 @@ export async function extendSeatHoldForCheckout(
   }
 
   if (Number(result[0]) === -2) {
-    throw conflict('Some of these seats are no longer held by this checkout.', 'SEATS_UNAVAILABLE', {
-      seatIds: [String(result[1])],
-    });
+    throw conflict(
+      'Some of these seats are no longer held by this checkout.',
+      'SEATS_UNAVAILABLE',
+      {
+        seatIds: [String(result[1])],
+      },
+    );
   }
 
   return {
@@ -332,7 +336,8 @@ export async function extendSeatHoldForCheckout(
 export async function releaseSeatHold(
   userId: string,
   holdId: string,
-): Promise<SeatHoldRelease | null> {  let result: unknown;
+): Promise<SeatHoldRelease | null> {
+  let result: unknown;
 
   try {
     result = await redis.eval(

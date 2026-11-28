@@ -95,10 +95,7 @@ describe('admin dashboards and moderation', () => {
       .send({ role: 'CUSTOMER', note: 'Access cleanup' })
       .expect(200);
 
-    await request(app)
-      .get('/api/v1/admin/overview')
-      .set('Authorization', demoted.auth)
-      .expect(403);
+    await request(app).get('/api/v1/admin/overview').set('Authorization', demoted.auth).expect(403);
 
     await request(app)
       .patch(`/api/v1/admin/users/${admin.user.id}/role`)

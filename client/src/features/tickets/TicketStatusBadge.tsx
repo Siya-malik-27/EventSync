@@ -13,7 +13,13 @@ const styles: Record<TicketStatus, string> = {
   VOID: 'border-line bg-surface-soft text-ink-500',
 };
 
-export function TicketStatusBadge({ status, className }: { status: TicketStatus; className?: string }) {
+export function TicketStatusBadge({
+  status,
+  className,
+}: {
+  status: TicketStatus;
+  className?: string;
+}) {
   return (
     <span
       className={cn(

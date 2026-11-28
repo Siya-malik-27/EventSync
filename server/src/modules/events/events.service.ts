@@ -2,7 +2,12 @@ import { Prisma } from '@prisma/client';
 import type { EventDetail, EventListQuery, EventListResponse } from '@eventsync/shared';
 import { notFound, unprocessable } from '../../lib/errors';
 import { prisma } from '../../lib/prisma';
-import { publicDetailInclude, publicSummaryInclude, toEventDetail, toEventSummary } from './event.mapper';
+import {
+  publicDetailInclude,
+  publicSummaryInclude,
+  toEventDetail,
+  toEventSummary,
+} from './event.mapper';
 
 type Cursor = {
   startsAt: Date;
@@ -27,9 +32,7 @@ function decodeCursor(raw: string): Cursor {
       !startsAt ||
       Number.isNaN(startsAt.getTime()) ||
       typeof parsed.id !== 'string' ||
-      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
-        parsed.id,
-      )
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(parsed.id)
     ) {
       throw new Error('Invalid cursor');
     }

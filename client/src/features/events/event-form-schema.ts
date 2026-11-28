@@ -21,7 +21,8 @@ export const eventFormSchema = z
     maxSeatsPerOrder: z.number().int().min(1).max(6),
   })
   .refine(
-    (value) => !value.endsAt || new Date(value.endsAt).getTime() > new Date(value.startsAt).getTime(),
+    (value) =>
+      !value.endsAt || new Date(value.endsAt).getTime() > new Date(value.startsAt).getTime(),
     {
       message: 'End time must be after the start time',
       path: ['endsAt'],

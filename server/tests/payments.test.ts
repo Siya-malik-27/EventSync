@@ -125,9 +125,9 @@ describe('payment verification and confirmation', () => {
       .send({ orderId: captured.orderId, paymentId: captured.paymentId, signature: forged })
       .expect(422);
     expect(forgedResponse.body.error.code).toBe('VALIDATION_ERROR');
-    expect((await prisma.booking.findUniqueOrThrow({ where: { id: checkout.booking.id } })).status).toBe(
-      'PENDING_PAYMENT',
-    );
+    expect(
+      (await prisma.booking.findUniqueOrThrow({ where: { id: checkout.booking.id } })).status,
+    ).toBe('PENDING_PAYMENT');
 
     await request(app)
       .post('/api/v1/payments/verify')
@@ -383,14 +383,21 @@ describe('payment verification and confirmation', () => {
     };
 
     const [first, second] = await Promise.all([
-      request(app).post('/api/v1/payments/verify').set('Authorization', customer.auth).send(payload),
-      request(app).post('/api/v1/payments/verify').set('Authorization', customer.auth).send(payload),
+      request(app)
+        .post('/api/v1/payments/verify')
+        .set('Authorization', customer.auth)
+        .send(payload),
+      request(app)
+        .post('/api/v1/payments/verify')
+        .set('Authorization', customer.auth)
+        .send(payload),
     ]);
 
     expect([first.status, second.status]).toEqual([200, 200]);
-    expect(
-      [first.body.data.outcome, second.body.data.outcome].sort(),
-    ).toEqual(['ALREADY_CONFIRMED', 'CONFIRMED']);
+    expect([first.body.data.outcome, second.body.data.outcome].sort()).toEqual([
+      'ALREADY_CONFIRMED',
+      'CONFIRMED',
+    ]);
 
     expect(await prisma.booking.count()).toBe(1);
     expect(await prisma.payment.count()).toBe(1);

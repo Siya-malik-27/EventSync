@@ -97,7 +97,9 @@ async function login(credentials) {
 
 function flattenSeats(event) {
   return event.sections.flatMap((section) =>
-    section.rows.flatMap((row) => row.seats.map((seat) => ({ ...seat, sectionName: section.name }))),
+    section.rows.flatMap((row) =>
+      row.seats.map((seat) => ({ ...seat, sectionName: section.name })),
+    ),
   );
 }
 

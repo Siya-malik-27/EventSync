@@ -56,7 +56,7 @@ async function api(path, { method = 'GET', token, body } = {}) {
     status: response.status,
     durationMs: performance.now() - started,
     payload,
-    error: response.ok ? null : payload?.error?.message ?? `HTTP ${response.status}`,
+    error: response.ok ? null : (payload?.error?.message ?? `HTTP ${response.status}`),
   };
 }
 

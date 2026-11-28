@@ -9,11 +9,7 @@ import { PaperField } from '../../components/ui/PaperField';
 import { PaperSelect } from '../../components/ui/PaperSelect';
 import { PaperTextarea } from '../../components/ui/PaperTextarea';
 import { defaultStartLocal } from './event-format';
-import {
-  eventFormSchema,
-  toEventPayload,
-  type EventFormValues,
-} from './event-form-schema';
+import { eventFormSchema, toEventPayload, type EventFormValues } from './event-form-schema';
 
 type EventFormProps = {
   defaultValues?: Partial<EventFormValues>;

@@ -27,9 +27,7 @@ export function verifyAccessToken(token: string): AccessTokenPayload {
       payload === null ||
       payload.type !== 'access' ||
       typeof payload.sub !== 'string' ||
-      (payload.role !== 'CUSTOMER' &&
-        payload.role !== 'ORGANIZER' &&
-        payload.role !== 'ADMIN')
+      (payload.role !== 'CUSTOMER' && payload.role !== 'ORGANIZER' && payload.role !== 'ADMIN')
     ) {
       throw unauthorized('Invalid access token', 'INVALID_TOKEN');
     }

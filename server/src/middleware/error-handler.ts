@@ -12,10 +12,7 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
   const requestId = req.id ?? 'unknown';
 
   if (error instanceof AppError) {
-    logger.warn(
-      { requestId, code: error.code, statusCode: error.statusCode },
-      error.message,
-    );
+    logger.warn({ requestId, code: error.code, statusCode: error.statusCode }, error.message);
     res.status(error.statusCode).json({
       error: {
         code: error.code,

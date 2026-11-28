@@ -9,9 +9,7 @@ import type {
 } from '@eventsync/shared';
 import { api } from '../../lib/api';
 
-export function createBookingCheckout(
-  input: CreateBookingInput,
-): Promise<BookingCheckoutResponse> {
+export function createBookingCheckout(input: CreateBookingInput): Promise<BookingCheckoutResponse> {
   return api.post<BookingCheckoutResponse>('/bookings', input);
 }
 

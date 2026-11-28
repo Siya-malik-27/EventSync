@@ -6,7 +6,7 @@ import { logger } from '../lib/logger';
 
 let io: Server | null = null;
 
-export const eventRoom = (eventId: string) => `event:${eventId}`;
+const eventRoom = (eventId: string) => `event:${eventId}`;
 
 export function initSocket(httpServer: HttpServer): Server {
   io = new Server(httpServer, {

@@ -4,13 +4,7 @@ import type { EventSummary } from '@eventsync/shared';
 import { cn } from '../../lib/cn';
 import { formatEventDate, formatEventDay, formatMoney } from './event-format';
 
-function EventImage({
-  event,
-  className,
-}: {
-  event: EventSummary;
-  className?: string;
-}) {
+function EventImage({ event, className }: { event: EventSummary; className?: string }) {
   if (event.imageUrl) {
     return (
       <img
@@ -23,12 +17,7 @@ function EventImage({
   }
 
   return (
-    <div
-      className={cn(
-        'flex h-full w-full items-end bg-night p-5 text-white',
-        className,
-      )}
-    >
+    <div className={cn('flex h-full w-full items-end bg-night p-5 text-white', className)}>
       <div>
         <p className="text-[11px] font-medium text-white/60">{event.category}</p>
         <p className="mt-1 font-display text-lg font-bold leading-tight">{event.title}</p>
@@ -102,10 +91,7 @@ export function EventCard({
       className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[var(--shadow-float)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-surface-soft">
-        <EventImage
-          event={event}
-          className="transition duration-700 group-hover:scale-[1.04]"
-        />
+        <EventImage event={event} className="transition duration-700 group-hover:scale-[1.04]" />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
 
         <span className="absolute left-3 top-3 rounded-full bg-surface/95 px-2.5 py-1 text-[10px] font-semibold text-ink-800">

@@ -2,11 +2,7 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app';
 import { resetDatabase } from './helpers/db';
-import {
-  createTestUser,
-  futureIso,
-  validEventPayload,
-} from './helpers/events';
+import { createTestUser, futureIso, validEventPayload } from './helpers/events';
 
 describe('organizer event creation and ownership', () => {
   const app = createApp();
@@ -41,10 +37,7 @@ describe('organizer event creation and ownership', () => {
   it('requires authentication and the organizer role', async () => {
     const customer = await createTestUser('CUSTOMER');
 
-    await request(app)
-      .post('/api/v1/organizer/events')
-      .send(validEventPayload())
-      .expect(401);
+    await request(app).post('/api/v1/organizer/events').send(validEventPayload()).expect(401);
 
     const forbidden = await request(app)
       .post('/api/v1/organizer/events')

@@ -3,11 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app';
 import { prisma } from '../src/lib/prisma';
 import { resetDatabase } from './helpers/db';
-import {
-  createTestUser,
-  validEventPayload,
-  validSectionPayload,
-} from './helpers/events';
+import { createTestUser, validEventPayload, validSectionPayload } from './helpers/events';
 
 async function createDraft(
   app: ReturnType<typeof createApp>,
@@ -37,7 +33,9 @@ describe('organizer seat sections, layout, and pricing', () => {
     const response = await request(app)
       .post(`/api/v1/organizer/events/${eventId}/sections`)
       .set('Authorization', organizer.auth)
-      .send(validSectionPayload({ name: 'Stalls', priceMinor: 175_000, rowCount: 27, seatsPerRow: 2 }))
+      .send(
+        validSectionPayload({ name: 'Stalls', priceMinor: 175_000, rowCount: 27, seatsPerRow: 2 }),
+      )
       .expect(200);
 
     const event = response.body.data.event;
@@ -201,7 +199,9 @@ describe('organizer seat sections, layout, and pricing', () => {
     const updateLocked = await request(app)
       .patch(`/api/v1/organizer/events/${eventId}/sections/${sectionId}`)
       .set('Authorization', organizer.auth)
-      .send(validSectionPayload({ name: 'Floor', priceMinor: 999_000, rowCount: 2, seatsPerRow: 4 }))
+      .send(
+        validSectionPayload({ name: 'Floor', priceMinor: 999_000, rowCount: 2, seatsPerRow: 4 }),
+      )
       .expect(409);
     expect(updateLocked.body.error.code).toBe('EVENT_LAYOUT_LOCKED');
 

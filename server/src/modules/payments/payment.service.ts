@@ -1,8 +1,5 @@
 import { Prisma } from '@prisma/client';
-import type {
-  MockPaymentResult,
-  PaymentVerifyResponse,
-} from '@eventsync/shared';
+import type { MockPaymentResult, PaymentVerifyResponse } from '@eventsync/shared';
 import { conflict, notFound, serviceUnavailable, unprocessable } from '../../lib/errors';
 import { logger } from '../../lib/logger';
 import { prisma } from '../../lib/prisma';
@@ -208,7 +205,10 @@ export async function confirmVerifiedPayment(
 
   if (payment.providerPaymentId && payment.providerPaymentId !== input.paymentId) {
     if (booking.status === 'CONFIRMED') {
-      throw conflict('This booking is already confirmed with a different payment.', 'PAYMENT_CONFLICT');
+      throw conflict(
+        'This booking is already confirmed with a different payment.',
+        'PAYMENT_CONFLICT',
+      );
     }
   }
 
@@ -536,40 +536,4 @@ export async function markPaymentFailed(
   });
 
   return true;
-}
-
-/** Used by reconciliation; kept separate so webhook/verify dedupe stays shared. */
-export async function flagCapturedUnconfirmedPayments(): Promise<number> {
-  const payments = await prisma.payment.findMany({
-    where: {
-      status: 'CAPTURED',
-      booking: { status: { not: 'CONFIRMED' } },
-    },
-    take: 50,
-    select: {
-      providerOrderId: true,
-      providerPaymentId: true,
-      amountMinor: true,
-      currency: true,
-      method: true,
-    },
-  });
-
-  let flagged = 0;
-
-  for (const payment of payments) {
-    if (!payment.providerPaymentId) continue;
-
-    const reviewed = await markPaymentReview({
-      orderId: payment.providerOrderId,
-      paymentId: payment.providerPaymentId,
-      amountMinor: payment.amountMinor,
-      currency: payment.currency,
-      method: payment.method,
-    });
-
-    if (reviewed) flagged += 1;
-  }
-
-  return flagged;
 }

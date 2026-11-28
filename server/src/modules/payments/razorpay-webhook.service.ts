@@ -6,11 +6,7 @@ import { logger } from '../../lib/logger';
 import { prisma } from '../../lib/prisma';
 import { hmacSha256Hex, signaturesMatch } from './payment.crypto';
 import { getWebhookSecret } from './payment.provider';
-import {
-  confirmVerifiedPayment,
-  markPaymentFailed,
-  markPaymentReview,
-} from './payment.service';
+import { confirmVerifiedPayment, markPaymentFailed, markPaymentReview } from './payment.service';
 
 type WebhookPaymentEntity = {
   id?: unknown;
@@ -195,7 +191,7 @@ async function processWebhook(type: string, body: RazorpayWebhookPayload): Promi
   return 'ignored';
 }
 
-export async function processRazorpayWebhook(input: {
+async function processRazorpayWebhook(input: {
   rawBody: Buffer | undefined;
   signature: string | undefined;
   eventId: string | undefined;

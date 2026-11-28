@@ -1,10 +1,6 @@
 import type { RequestHandler } from 'express';
 import type { SeatHoldInput } from '@eventsync/shared';
-import {
-  createSeatHold,
-  getSeatHold,
-  releaseSeatHold,
-} from './seat-hold.service';
+import { createSeatHold, getSeatHold, releaseSeatHold } from './seat-hold.service';
 import { getEventSeatMap } from './seat-map.service';
 
 export const getSeatMap: RequestHandler = async (req, res) => {

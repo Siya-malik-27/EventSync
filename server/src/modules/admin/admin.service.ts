@@ -44,7 +44,6 @@ import {
 } from '../payments/payment.provider';
 import {
   listAuditForEntities,
-  listAuditForEntity,
   listRecentAudit,
   recordAudit,
   type RequestAuditMeta,
@@ -287,17 +286,20 @@ export async function moderateEvent(
         throw conflict('Only an unpublished event can be restored.', 'INVALID_EVENT_STATE');
       }
 
-      const seatCount = event.sections.reduce(
-        (total, section) => total + section._count.seats,
-        0,
-      );
+      const seatCount = event.sections.reduce((total, section) => total + section._count.seats, 0);
 
       if (event.startsAt <= new Date()) {
-        throw conflict('This event has already started and cannot be republished.', 'EVENT_STARTED');
+        throw conflict(
+          'This event has already started and cannot be republished.',
+          'EVENT_STARTED',
+        );
       }
 
       if (seatCount === 0) {
-        throw conflict('This event has no seats, so it cannot be republished.', 'EVENT_WITHOUT_SEATS');
+        throw conflict(
+          'This event has no seats, so it cannot be republished.',
+          'EVENT_WITHOUT_SEATS',
+        );
       }
 
       nextStatus = 'PUBLISHED';
@@ -312,9 +314,7 @@ export async function moderateEvent(
       where: { id: event.id },
       data: {
         status: nextStatus,
-        ...(nextStatus === 'PUBLISHED' && !event.publishedAt
-          ? { publishedAt: new Date() }
-          : {}),
+        ...(nextStatus === 'PUBLISHED' && !event.publishedAt ? { publishedAt: new Date() } : {}),
       },
       include: adminEventInclude,
     });
@@ -483,9 +483,7 @@ function toTicketSummary(ticket: AdminBookingWithPayment['tickets'][number]): Ti
 function bookingSearchWhere(query: AdminBookingListQuery): Prisma.BookingWhereInput {
   return {
     ...(query.status ? { status: query.status } : {}),
-    ...(query.paymentStatus
-      ? { payments: { some: { status: query.paymentStatus } } }
-      : {}),
+    ...(query.paymentStatus ? { payments: { some: { status: query.paymentStatus } } } : {}),
     ...(query.q
       ? {
           OR: [
@@ -594,7 +592,10 @@ export async function cancelPendingBooking(
     });
 
     if (booking.status !== 'PENDING_PAYMENT') {
-      throw conflict('Only a pending-payment booking can be cancelled here.', 'INVALID_BOOKING_STATE');
+      throw conflict(
+        'Only a pending-payment booking can be cancelled here.',
+        'INVALID_BOOKING_STATE',
+      );
     }
 
     const paymentStatus = booking.payments[0]?.status ?? null;
@@ -932,7 +933,8 @@ export async function initiateRefund(
         amountMinor: existing.amountMinor,
         currency: existing.currency,
       },
-      message: 'A provider refund already exists for this payment. Verify it before closing the review.',
+      message:
+        'A provider refund already exists for this payment. Verify it before closing the review.',
     };
   }
 
@@ -1026,10 +1028,7 @@ export async function verifyRefund(
     throw conflict('The refund belongs to a different provider payment.', 'REFUND_MISMATCH');
   }
 
-  if (
-    refund.amountMinor !== row.refundAmountMinor ||
-    refund.currency !== row.currency
-  ) {
+  if (refund.amountMinor !== row.refundAmountMinor || refund.currency !== row.currency) {
     throw conflict('The refund amount or currency does not match this payment.', 'REFUND_MISMATCH');
   }
 
@@ -1179,8 +1178,4 @@ export async function getAdminOverview(): Promise<AdminOverview> {
     reviews: { open: openReviews },
     recentAudit,
   };
-}
-
-export async function getAdminAuditForBooking(bookingId: string) {
-  return listAuditForEntity('BOOKING', bookingId);
 }

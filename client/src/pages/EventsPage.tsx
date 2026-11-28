@@ -9,11 +9,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import {
-  eventCategories,
-  type EventCategory,
-  type EventSummary,
-} from '@eventsync/shared';
+import { eventCategories, type EventCategory, type EventSummary } from '@eventsync/shared';
 import { EventCard } from '../features/events/EventCard';
 import { listPublicEvents, type PublicEventQuery } from '../features/events/event-api';
 import { buttonStyles } from '../components/ui/button-styles';
@@ -251,9 +247,7 @@ export function EventsPage() {
               />
               <select
                 value={filters.range}
-                onChange={(event) =>
-                  updateFilters({ range: event.target.value as DateRange })
-                }
+                onChange={(event) => updateFilters({ range: event.target.value as DateRange })}
                 className="h-11 w-full rounded-xl border border-transparent bg-surface pl-10 pr-8 text-[13px] font-medium text-ink-800 outline-none transition focus:border-accent-strong lg:w-[170px]"
               >
                 <option value="all">Any upcoming</option>
@@ -376,7 +370,9 @@ export function EventsPage() {
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
           <div>
             <p className="text-[13px] font-semibold text-ink-900">
-              {loading ? 'Loading events…' : `${events.length} event${events.length === 1 ? '' : 's'} in view`}
+              {loading
+                ? 'Loading events…'
+                : `${events.length} event${events.length === 1 ? '' : 's'} in view`}
             </p>
             <p className="mt-1 text-[11px] text-ink-500">Sorted by the soonest start time.</p>
           </div>

@@ -3,3 +3,5 @@ dist
 coverage
 server/prisma/migrations
 package-lock.json
+README.md
+docs

@@ -73,13 +73,7 @@ export function moderateEvent(
 export type AdminBookingQuery = {
   q?: string;
   status?: 'PENDING_PAYMENT' | 'CONFIRMED' | 'EXPIRED' | 'CANCELLED' | 'PAYMENT_REVIEW';
-  paymentStatus?:
-    | 'CREATED'
-    | 'AUTHORIZED'
-    | 'CAPTURED'
-    | 'FAILED'
-    | 'REFUND_REQUIRED'
-    | 'REFUNDED';
+  paymentStatus?: 'CREATED' | 'AUTHORIZED' | 'CAPTURED' | 'FAILED' | 'REFUND_REQUIRED' | 'REFUNDED';
   limit?: number;
   offset?: number;
 };
@@ -112,34 +106,22 @@ export type AdminReviewQuery = {
 export function listPaymentReviews(
   query: AdminReviewQuery = {},
 ): Promise<AdminPaymentReviewListResponse> {
-  return api.get<AdminPaymentReviewListResponse>(
-    `/admin/payment-reviews${queryString(query)}`,
-  );
+  return api.get<AdminPaymentReviewListResponse>(`/admin/payment-reviews${queryString(query)}`);
 }
 
-export function getPaymentReview(
-  paymentId: string,
-): Promise<AdminPaymentReviewDetailResponse> {
+export function getPaymentReview(paymentId: string): Promise<AdminPaymentReviewDetailResponse> {
   return api.get<AdminPaymentReviewDetailResponse>(`/admin/payment-reviews/${paymentId}`);
 }
 
 export function recheckPaymentReview(paymentId: string): Promise<AdminReviewRecheckResponse> {
-  return api.post<AdminReviewRecheckResponse>(
-    `/admin/payment-reviews/${paymentId}/recheck`,
-  );
+  return api.post<AdminReviewRecheckResponse>(`/admin/payment-reviews/${paymentId}/recheck`);
 }
 
-export function initiateReviewRefund(
-  paymentId: string,
-): Promise<AdminRefundInitiationResponse> {
-  return api.post<AdminRefundInitiationResponse>(
-    `/admin/payment-reviews/${paymentId}/refund`,
-  );
+export function initiateReviewRefund(paymentId: string): Promise<AdminRefundInitiationResponse> {
+  return api.post<AdminRefundInitiationResponse>(`/admin/payment-reviews/${paymentId}/refund`);
 }
 
-export function verifyReviewRefund(
-  paymentId: string,
-): Promise<AdminRefundVerificationResponse> {
+export function verifyReviewRefund(paymentId: string): Promise<AdminRefundVerificationResponse> {
   return api.post<AdminRefundVerificationResponse>(
     `/admin/payment-reviews/${paymentId}/refund/verify`,
   );

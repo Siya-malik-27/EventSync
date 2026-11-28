@@ -37,11 +37,7 @@ adminRouter.use(authenticate, requireCurrentRole('ADMIN'));
 
 adminRouter.get('/overview', asyncHandler(adminOverview));
 
-adminRouter.get(
-  '/users',
-  validateQuery(adminUserListQuerySchema),
-  asyncHandler(listUsers),
-);
+adminRouter.get('/users', validateQuery(adminUserListQuerySchema), asyncHandler(listUsers));
 adminRouter.patch(
   '/users/:id/role',
   validateParams(adminUserParamsSchema),
@@ -49,11 +45,7 @@ adminRouter.patch(
   asyncHandler(changeUserRole),
 );
 
-adminRouter.get(
-  '/events',
-  validateQuery(adminEventListQuerySchema),
-  asyncHandler(listEvents),
-);
+adminRouter.get('/events', validateQuery(adminEventListQuerySchema), asyncHandler(listEvents));
 adminRouter.post(
   '/events/:id/moderate',
   validateParams(adminEventParamsSchema),

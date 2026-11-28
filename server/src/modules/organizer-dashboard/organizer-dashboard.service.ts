@@ -62,7 +62,13 @@ async function eventStats(eventIds: string[]): Promise<Map<string, EventStatsRow
 const organizerEventInclude = {
   sections: {
     orderBy: { sortOrder: 'asc' as const },
-    select: { id: true, name: true, priceMinor: true, currency: true, _count: { select: { seats: true } } },
+    select: {
+      id: true,
+      name: true,
+      priceMinor: true,
+      currency: true,
+      _count: { select: { seats: true } },
+    },
   },
 } as const;
 
@@ -115,10 +121,7 @@ export async function getOrganizerDashboard(
   const now = Date.now();
   const performances: OrganizerEventPerformance[] = events.map((event) => {
     const row = stats.get(event.id);
-    const capacity = event.sections.reduce(
-      (total, section) => total + section._count.seats,
-      0,
-    );
+    const capacity = event.sections.reduce((total, section) => total + section._count.seats, 0);
     const base = metricsFrom(row);
 
     return {
@@ -210,76 +213,66 @@ export async function getOrganizerEventAnalytics(
 
   if (!event) throw notFound('Event not found');
 
-  const [
-    bookingGroups,
-    seatsSold,
-    ticketGroups,
-    revenue,
-    sectionSales,
-    bookings,
-    attendees,
-  ] = await Promise.all([
-    prisma.booking.groupBy({
-      by: ['status'],
-      where: { eventId },
-      _count: { _all: true },
-    }),
-    prisma.bookingSeat.count({
-      where: { status: 'CONFIRMED', booking: { eventId } },
-    }),
-    prisma.ticket.groupBy({
-      by: ['status'],
-      where: { eventId },
-      _count: { _all: true },
-    }),
-    prisma.payment.aggregate({
-      where: { status: 'CAPTURED', booking: { eventId } },
-      _sum: { amountMinor: true },
-    }),
-    prisma.$queryRaw<SectionSoldRow[]>`
+  const [bookingGroups, seatsSold, ticketGroups, revenue, sectionSales, bookings, attendees] =
+    await Promise.all([
+      prisma.booking.groupBy({
+        by: ['status'],
+        where: { eventId },
+        _count: { _all: true },
+      }),
+      prisma.bookingSeat.count({
+        where: { status: 'CONFIRMED', booking: { eventId } },
+      }),
+      prisma.ticket.groupBy({
+        by: ['status'],
+        where: { eventId },
+        _count: { _all: true },
+      }),
+      prisma.payment.aggregate({
+        where: { status: 'CAPTURED', booking: { eventId } },
+        _sum: { amountMinor: true },
+      }),
+      prisma.$queryRaw<SectionSoldRow[]>`
       SELECT s."sectionId" AS "sectionId", COUNT(a."id")::int AS "sold"
       FROM "SeatAllocation" a
       JOIN "Seat" s ON s."id" = a."seatId"
       WHERE s."eventId" = CAST(${eventId} AS uuid)
       GROUP BY s."sectionId"
     `,
-    prisma.booking.findMany({
-      where: { eventId },
-      orderBy: { createdAt: 'desc' },
-      take: 100,
-      include: {
-        user: { select: { id: true, name: true, email: true } },
-        seats: { select: { id: true } },
-        tickets: { select: { status: true } },
-        payments: { take: 1, select: { status: true } },
-      },
-    }),
-    prisma.ticket.findMany({
-      where: { eventId },
-      orderBy: { issuedAt: 'desc' },
-      take: 500,
-      include: {
-        seat: {
-          select: {
-            rowLabel: true,
-            seatNumber: true,
-            section: { select: { name: true } },
+      prisma.booking.findMany({
+        where: { eventId },
+        orderBy: { createdAt: 'desc' },
+        take: 100,
+        include: {
+          user: { select: { id: true, name: true, email: true } },
+          seats: { select: { id: true } },
+          tickets: { select: { status: true } },
+          payments: { take: 1, select: { status: true } },
+        },
+      }),
+      prisma.ticket.findMany({
+        where: { eventId },
+        orderBy: { issuedAt: 'desc' },
+        take: 500,
+        include: {
+          seat: {
+            select: {
+              rowLabel: true,
+              seatNumber: true,
+              section: { select: { name: true } },
+            },
+          },
+          booking: {
+            select: {
+              reference: true,
+              user: { select: { name: true, email: true } },
+            },
           },
         },
-        booking: {
-          select: {
-            reference: true,
-            user: { select: { name: true, email: true } },
-          },
-        },
-      },
-    }),
-  ]);
+      }),
+    ]);
 
-  const capacity = event.sections.reduce(
-    (total, section) => total + section._count.seats,
-    0,
-  );
+  const capacity = event.sections.reduce((total, section) => total + section._count.seats, 0);
   const bookingCount = (status: string) =>
     bookingGroups.find((group) => group.status === status)?._count._all ?? 0;
   const ticketCount = (status: string) =>

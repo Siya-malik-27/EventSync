@@ -207,9 +207,10 @@ describe('QR tickets and redemption', () => {
     ]);
 
     expect([first.status, second.status]).toEqual([200, 200]);
-    expect(
-      [first.body.data.redeemedNow, second.body.data.redeemedNow].sort(),
-    ).toEqual([false, true]);
+    expect([first.body.data.redeemedNow, second.body.data.redeemedNow].sort()).toEqual([
+      false,
+      true,
+    ]);
 
     const stored = await prisma.ticket.findUniqueOrThrow({ where: { id: ticket.id } });
     expect(stored.status).toBe('REDEEMED');

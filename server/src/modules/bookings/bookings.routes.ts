@@ -11,8 +11,4 @@ bookingRouter.use(authenticate);
 
 bookingRouter.post('/', validateBody(createBookingInputSchema), asyncHandler(createBooking));
 bookingRouter.get('/me', asyncHandler(listBookings));
-bookingRouter.get(
-  '/:id',
-  validateParams(bookingIdParamsSchema),
-  asyncHandler(getMyBooking),
-);
+bookingRouter.get('/:id', validateParams(bookingIdParamsSchema), asyncHandler(getMyBooking));

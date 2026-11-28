@@ -1,14 +1,7 @@
 import { cn } from '../../lib/cn';
 
 export type ButtonVariant =
-  | 'primary'
-  | 'accent'
-  | 'secondary'
-  | 'ghost'
-  | 'danger'
-  | 'paper'
-  | 'paperOutline'
-  | 'paperGhost';
+  'primary' | 'accent' | 'secondary' | 'ghost' | 'danger' | 'paper' | 'paperOutline' | 'paperGhost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const variants: Record<ButtonVariant, string> = {

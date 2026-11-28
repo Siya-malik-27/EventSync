@@ -111,7 +111,9 @@ describe('organizer dashboard analytics', () => {
     });
     expect(analytics.bookings).toHaveLength(2);
     expect(analytics.attendees).toHaveLength(2);
-    expect(analytics.attendees.filter((row: { status: string }) => row.status === 'REDEEMED')).toHaveLength(1);
+    expect(
+      analytics.attendees.filter((row: { status: string }) => row.status === 'REDEEMED'),
+    ).toHaveLength(1);
     expect(analytics.event.id).toBe(event.id);
   });
 

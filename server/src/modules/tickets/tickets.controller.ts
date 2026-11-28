@@ -11,12 +11,7 @@ export const getTicket: RequestHandler = async (req, res) => {
 
 export const verifyTicket: RequestHandler = async (req, res) => {
   const { token, redeem } = req.validatedBody as TicketVerifyInput;
-  const response = await verifyOrRedeemTicket(
-    req.user!.id,
-    req.user!.role,
-    token,
-    redeem,
-  );
+  const response = await verifyOrRedeemTicket(req.user!.id, req.user!.role, token, redeem);
 
   res.status(200).json({ data: response });
 };

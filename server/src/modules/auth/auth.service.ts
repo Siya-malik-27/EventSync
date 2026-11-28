@@ -185,19 +185,3 @@ export async function getUserById(userId: string): Promise<PublicUser> {
 
   return toPublicUser(user);
 }
-
-export async function listUsers(): Promise<PublicUser[]> {
-  const users = await prisma.user.findMany({
-    orderBy: { createdAt: 'desc' },
-    take: 100,
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      role: true,
-      createdAt: true,
-    },
-  });
-
-  return users.map(toPublicUser);
-}

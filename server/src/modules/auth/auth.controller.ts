@@ -4,7 +4,6 @@ import { clearRefreshCookie, REFRESH_COOKIE_NAME, setRefreshCookie } from '../..
 import { unauthorized } from '../../lib/errors';
 import {
   getUserById,
-  listUsers,
   login as loginService,
   logout as revokeSession,
   register as createAccount,
@@ -65,9 +64,4 @@ export const logout: RequestHandler = async (req, res) => {
 export const me: RequestHandler = async (req, res) => {
   const user = await getUserById(req.user!.id);
   res.status(200).json({ data: { user } });
-};
-
-export const adminListUsers: RequestHandler = async (_req, res) => {
-  const users = await listUsers();
-  res.status(200).json({ data: { users } });
 };

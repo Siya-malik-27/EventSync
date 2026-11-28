@@ -20,7 +20,7 @@ type RateLimitOptions = {
  * authentication, and a Redis outage should not make login impossible.
  * Failures are logged for operators either way.
  */
-export function createRateLimiter({
+function createRateLimiter({
   name,
   windowMs,
   max,
@@ -44,11 +44,7 @@ export function createRateLimiter({
       if (count > max) {
         res.setHeader('Retry-After', String(Math.max(1, Math.ceil(ttlMs / 1_000))));
         next(
-          new AppError(
-            429,
-            'RATE_LIMITED',
-            'Too many requests. Please wait before trying again.',
-          ),
+          new AppError(429, 'RATE_LIMITED', 'Too many requests. Please wait before trying again.'),
         );
         return;
       }
@@ -57,13 +53,7 @@ export function createRateLimiter({
     } catch (error) {
       if (failClosed) {
         logger.warn({ error, limiter: name }, 'Rate limiter unavailable; failing closed');
-        next(
-          new AppError(
-            503,
-            'SERVICE_UNAVAILABLE',
-            'Seat holds are temporarily unavailable',
-          ),
-        );
+        next(new AppError(503, 'SERVICE_UNAVAILABLE', 'Seat holds are temporarily unavailable'));
         return;
       }
 

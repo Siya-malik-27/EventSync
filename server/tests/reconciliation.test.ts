@@ -130,7 +130,8 @@ describe('booking reconciliation', () => {
     const repeated = await runReconciliation();
     expect(repeated.flagged).toBe(0);
     expect(
-      (await prisma.payment.findUniqueOrThrow({ where: { bookingId: checkout.booking.id } })).status,
+      (await prisma.payment.findUniqueOrThrow({ where: { bookingId: checkout.booking.id } }))
+        .status,
     ).toBe('REFUND_REQUIRED');
   });
 

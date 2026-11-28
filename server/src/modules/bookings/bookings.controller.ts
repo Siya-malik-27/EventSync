@@ -1,10 +1,6 @@
 import type { RequestHandler } from 'express';
 import type { CreateBookingInput } from '@eventsync/shared';
-import {
-  createBookingCheckout,
-  getBookingDetail,
-  listMyBookings,
-} from './booking.service';
+import { createBookingCheckout, getBookingDetail, listMyBookings } from './booking.service';
 
 export const createBooking: RequestHandler = async (req, res) => {
   const { holdId, idempotencyKey } = req.validatedBody as CreateBookingInput;

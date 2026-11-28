@@ -1,8 +1,5 @@
 import type { RequestHandler } from 'express';
-import {
-  getOrganizerDashboard,
-  getOrganizerEventAnalytics,
-} from './organizer-dashboard.service';
+import { getOrganizerDashboard, getOrganizerEventAnalytics } from './organizer-dashboard.service';
 
 export const dashboard: RequestHandler = async (req, res) => {
   const response = await getOrganizerDashboard(req.user!.id);

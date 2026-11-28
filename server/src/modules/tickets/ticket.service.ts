@@ -142,11 +142,7 @@ export async function getTicketForUser(
   };
 }
 
-function assertCanVerify(
-  ticket: TicketWithRelations,
-  userId: string,
-  role: UserRole,
-): void {
+function assertCanVerify(ticket: TicketWithRelations, userId: string, role: UserRole): void {
   if (role === 'ADMIN') return;
 
   if (role !== 'ORGANIZER' || ticket.event.organizerId !== userId) {

@@ -12,9 +12,7 @@ export function getOrganizerDashboard(): Promise<OrganizerDashboard> {
     .then((response) => response.dashboard);
 }
 
-export function getOrganizerEventAnalytics(
-  eventId: string,
-): Promise<OrganizerEventAnalytics> {
+export function getOrganizerEventAnalytics(eventId: string): Promise<OrganizerEventAnalytics> {
   return api
     .get<OrganizerEventAnalyticsResponse>(`/organizer/events/${eventId}/analytics`)
     .then((response) => response.analytics);

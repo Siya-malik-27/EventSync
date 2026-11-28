@@ -28,10 +28,7 @@ describe('security hardening', () => {
 
   it('echoes only allow-listed CORS origins', async () => {
     const allowed = clientOrigins[0];
-    const allowedResponse = await request(app)
-      .get('/health')
-      .set('Origin', allowed)
-      .expect(200);
+    const allowedResponse = await request(app).get('/health').set('Origin', allowed).expect(200);
     expect(allowedResponse.headers['access-control-allow-origin']).toBe(allowed);
     expect(allowedResponse.headers['access-control-allow-credentials']).toBe('true');
 

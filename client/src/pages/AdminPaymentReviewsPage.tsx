@@ -94,8 +94,8 @@ export function AdminPaymentReviewsPage() {
       }
     >
       <PaperNotice tone="info" className="mb-5">
-        There is intentionally no “mark refunded” button. Every closure is based on a fresh
-        provider response and is written to the audit trail.
+        There is intentionally no “mark refunded” button. Every closure is based on a fresh provider
+        response and is written to the audit trail.
       </PaperNotice>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -140,7 +140,10 @@ export function AdminPaymentReviewsPage() {
       ) : loading ? (
         <div className="mt-4 space-y-2" aria-hidden="true">
           {[0, 1, 2, 3].map((row) => (
-            <div key={row} className="h-24 animate-pulse rounded-xl border border-line bg-surface-soft" />
+            <div
+              key={row}
+              className="h-24 animate-pulse rounded-xl border border-line bg-surface-soft"
+            />
           ))}
         </div>
       ) : reviews.length === 0 ? (
@@ -247,8 +250,7 @@ export function AdminPaymentReviewsPage() {
           Previous
         </button>
         <p className="text-[10px] text-ink-400">
-          Page {Math.floor(offset / PAGE_SIZE) + 1} of{' '}
-          {Math.max(1, Math.ceil(total / PAGE_SIZE))}
+          Page {Math.floor(offset / PAGE_SIZE) + 1} of {Math.max(1, Math.ceil(total / PAGE_SIZE))}
         </p>
         <button
           type="button"

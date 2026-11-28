@@ -65,7 +65,10 @@ export function OrganizerEventsPage() {
       description="Create an event, shape the room, and publish only when the details are ready. Seat layout and pricing freeze after publishing."
       actions={
         <>
-          <Link to="/organizer/tickets" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+          <Link
+            to="/organizer/tickets"
+            className={buttonStyles({ variant: 'secondary', size: 'sm' })}
+          >
             <ScanLine size={14} />
             Door desk
           </Link>
@@ -111,7 +114,9 @@ export function OrganizerEventsPage() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-[12px] font-semibold text-ink-700">
-              {loading ? 'Loading rooms…' : `${events.length} ${events.length === 1 ? 'room' : 'rooms'}`}
+              {loading
+                ? 'Loading rooms…'
+                : `${events.length} ${events.length === 1 ? 'room' : 'rooms'}`}
             </p>
             <p className="mt-0.5 text-[10px] text-ink-400">Newest edit first</p>
           </div>
@@ -135,7 +140,10 @@ export function OrganizerEventsPage() {
             ))}
           </div>
         ) : error ? (
-          <div role="alert" className="mt-4 rounded-2xl border border-danger-500/25 bg-danger-100 p-5">
+          <div
+            role="alert"
+            className="mt-4 rounded-2xl border border-danger-500/25 bg-danger-100 p-5"
+          >
             <p className="text-[12px] leading-5 text-danger-600">{error}</p>
             <button
               type="button"

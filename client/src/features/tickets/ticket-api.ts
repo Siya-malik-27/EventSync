@@ -1,8 +1,4 @@
-import type {
-  TicketResponse,
-  TicketVerifyInput,
-  TicketVerifyResponse,
-} from '@eventsync/shared';
+import type { TicketResponse, TicketVerifyInput, TicketVerifyResponse } from '@eventsync/shared';
 import { api } from '../../lib/api';
 
 export function getTicket(ticketId: string): Promise<TicketResponse> {

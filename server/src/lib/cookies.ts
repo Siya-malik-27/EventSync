@@ -2,7 +2,7 @@ import type { Response } from 'express';
 import { env } from '../config/env';
 
 export const REFRESH_COOKIE_NAME = 'eventsync_refresh';
-export const REFRESH_COOKIE_PATH = '/api/v1/auth';
+const REFRESH_COOKIE_PATH = '/api/v1/auth';
 
 const refreshMaxAgeMs = env.REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1_000;
 

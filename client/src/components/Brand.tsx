@@ -1,13 +1,7 @@
 import { Link } from 'react-router-dom';
 import { cn } from '../lib/cn';
 
-export function Brand({
-  className,
-  inverse = false,
-}: {
-  className?: string;
-  inverse?: boolean;
-}) {
+export function Brand({ className, inverse = false }: { className?: string; inverse?: boolean }) {
   return (
     <Link
       to="/"

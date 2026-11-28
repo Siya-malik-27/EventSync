@@ -239,7 +239,11 @@ export function AppShell() {
                   <Link
                     to="/login"
                     onClick={closeMenu}
-                    className={buttonStyles({ variant: 'secondary', size: 'sm', className: 'flex-1' })}
+                    className={buttonStyles({
+                      variant: 'secondary',
+                      size: 'sm',
+                      className: 'flex-1',
+                    })}
                   >
                     Sign in
                   </Link>

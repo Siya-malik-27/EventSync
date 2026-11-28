@@ -255,14 +255,16 @@ describe('Razorpay webhook processing', () => {
     }).expect(200);
     expect(authorized.body.data.result).toBe('payment_authorized');
     expect(
-      (await prisma.payment.findUniqueOrThrow({ where: { bookingId: checkout.booking.id } })).status,
+      (await prisma.payment.findUniqueOrThrow({ where: { bookingId: checkout.booking.id } }))
+        .status,
     ).toBe('AUTHORIZED');
 
     const failedBody = webhookBody('payment.failed', { ...base, status: 'failed' });
     const failed = await sendWebhook(app, failedBody, { eventId: 'evt_failed_1' }).expect(200);
     expect(failed.body.data.result).toBe('payment_failed');
     expect(
-      (await prisma.payment.findUniqueOrThrow({ where: { bookingId: checkout.booking.id } })).status,
+      (await prisma.payment.findUniqueOrThrow({ where: { bookingId: checkout.booking.id } }))
+        .status,
     ).toBe('FAILED');
     expect(
       (await prisma.booking.findUniqueOrThrow({ where: { id: checkout.booking.id } })).status,

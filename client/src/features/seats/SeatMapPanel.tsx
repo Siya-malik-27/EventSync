@@ -74,9 +74,7 @@ function SeatButton({
       className={cn(
         'tabular relative flex h-8 w-8 items-center justify-center rounded-lg border text-[10px] font-semibold transition duration-150 after:absolute after:-inset-1 after:content-[""]',
         selected && 'border-ink-950 bg-ink-950 text-canvas shadow-[0_0_0_2px_var(--color-volt)]',
-        !selected &&
-          isAvailable &&
-          cn(tone.seat, 'hover:-translate-y-0.5 hover:shadow-sm'),
+        !selected && isAvailable && cn(tone.seat, 'hover:-translate-y-0.5 hover:shadow-sm'),
         !selected &&
           seat.status === 'HELD' &&
           (seat.heldByMe
@@ -105,9 +103,7 @@ export function SeatMapPanel({
   const activeSection =
     seatMap.sections.find((section) => section.id === activeSectionId) ?? seatMap.sections[0];
 
-  const allSeats = seatMap.sections.flatMap((section) =>
-    section.rows.flatMap((row) => row.seats),
-  );
+  const allSeats = seatMap.sections.flatMap((section) => section.rows.flatMap((row) => row.seats));
   const selectedSet = new Set(selectedSeatIds);
   const totalSeats = allSeats.length;
   const selectedCount = allSeats.filter((seat) => selectedSet.has(seat.id)).length;
@@ -177,10 +173,7 @@ export function SeatMapPanel({
               >
                 <span className="flex items-center gap-1.5">
                   <span
-                    className={cn(
-                      'h-2 w-2 rounded-full',
-                      isActive ? 'bg-on-action' : tone.dot,
-                    )}
+                    className={cn('h-2 w-2 rounded-full', isActive ? 'bg-on-action' : tone.dot)}
                   />
                   <span
                     className={cn(
@@ -255,7 +248,9 @@ export function SeatMapPanel({
                       aria-label={`${section.name} seat map`}
                       className={cn(
                         'scroll-mt-24 min-w-0 rounded-2xl border bg-surface p-3 transition sm:p-4',
-                        isActive ? 'border-accent-strong/35 ring-1 ring-accent-strong/15' : 'border-line',
+                        isActive
+                          ? 'border-accent-strong/35 ring-1 ring-accent-strong/15'
+                          : 'border-line',
                       )}
                     >
                       <div className="flex items-start justify-between gap-2">

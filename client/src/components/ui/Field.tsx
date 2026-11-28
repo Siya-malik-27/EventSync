@@ -10,16 +10,7 @@ type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
 };
 
 export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
-  {
-    label,
-    error,
-    hint,
-    showPasswordToggle = false,
-    type = 'text',
-    className,
-    id,
-    ...props
-  },
+  { label, error, hint, showPasswordToggle = false, type = 'text', className, id, ...props },
   ref,
 ) {
   const generatedId = useId();

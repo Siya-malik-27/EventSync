@@ -108,9 +108,7 @@ export async function createPublishedEvent(
 
   const rowCount = overrides.rowCount ?? 2;
   const seatsPerRow = overrides.seatsPerRow ?? 2;
-  const rows = Array.from({ length: rowCount }, (_, index) =>
-    String.fromCharCode(65 + index),
-  );
+  const rows = Array.from({ length: rowCount }, (_, index) => String.fromCharCode(65 + index));
 
   const section = await prisma.seatSection.create({
     data: {

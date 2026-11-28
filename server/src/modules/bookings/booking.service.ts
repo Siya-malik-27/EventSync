@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { Prisma, type Booking, type Payment } from '@prisma/client';
 import type {
   BookingCheckoutResponse,
@@ -77,7 +77,9 @@ const bookingDetailInclude = {
 } satisfies Prisma.BookingInclude;
 
 type BookingWithRelations = Prisma.BookingGetPayload<{ include: typeof bookingInclude }>;
-type BookingDetailWithRelations = Prisma.BookingGetPayload<{ include: typeof bookingDetailInclude }>;
+type BookingDetailWithRelations = Prisma.BookingGetPayload<{
+  include: typeof bookingDetailInclude;
+}>;
 
 function seatSummary(seat: {
   id: string;
@@ -448,59 +450,4 @@ export async function listMyBookings(userId: string): Promise<BookingListRespons
   });
 
   return { bookings: bookings.map(serializeSummary) };
-}
-
-/** Exposed for tests and internal lookups that must never trust a client price. */
-export function checkoutTotal(seats: Array<{ priceMinor: number }>): number {
-  return seats.reduce((total, seat) => total + seat.priceMinor, 0);
-}
-
-/** Used only by the reconciliation service. */
-export async function expireBookingRecord(bookingId: string): Promise<{
-  expired: boolean;
-  holdId: string;
-  eventId: string;
-  userId: string;
-  seatIds: string[];
-}> {
-  return prisma.$transaction(async (tx) => {
-    const booking = await tx.booking.findUnique({
-      where: { id: bookingId },
-      include: { seats: { select: { seatId: true } } },
-    });
-
-    if (
-      !booking ||
-      booking.status !== 'PENDING_PAYMENT' ||
-      booking.expiresAt > new Date()
-    ) {
-      return { expired: false, holdId: '', eventId: '', userId: '', seatIds: [] };
-    }
-
-    const updated = await tx.booking.updateMany({
-      where: { id: booking.id, status: 'PENDING_PAYMENT', expiresAt: { lte: new Date() } },
-      data: { status: 'EXPIRED' },
-    });
-
-    if (updated.count === 0) {
-      return { expired: false, holdId: '', eventId: '', userId: '', seatIds: [] };
-    }
-
-    await tx.bookingSeat.updateMany({
-      where: { bookingId: booking.id, status: 'PENDING' },
-      data: { status: 'RELEASED' },
-    });
-
-    return {
-      expired: true,
-      holdId: booking.holdId,
-      eventId: booking.eventId,
-      userId: booking.userId,
-      seatIds: booking.seats.map((seat) => seat.seatId),
-    };
-  });
-}
-
-export function newIdempotencyKey(): string {
-  return randomUUID();
 }

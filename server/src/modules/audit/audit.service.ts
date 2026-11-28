@@ -59,7 +59,7 @@ const auditInclude = {
 
 type AuditRow = Prisma.AuditLogGetPayload<{ include: typeof auditInclude }>;
 
-export function toAuditEntry(row: AuditRow): AuditLogEntry {
+function toAuditEntry(row: AuditRow): AuditLogEntry {
   return {
     id: row.id,
     action: row.action,
