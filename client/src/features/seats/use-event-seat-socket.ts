@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
 
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL?.trim();
+
 export type SeatConnectionState = 'connecting' | 'live' | 'offline';
 
 type SeatSocket = {
@@ -25,7 +27,10 @@ export function useEventSeatSocket(eventId: string | undefined, onRefresh: () =>
   useEffect(() => {
     if (!eventId) return;
 
-    const socket = io();
+    // In production the frontend and API live on different origins, so connect
+    // directly to the API host. Locally this stays empty and io() uses the Vite
+    // /socket.io proxy on the current origin.
+    const socket = SOCKET_URL ? io(SOCKET_URL) : io();
     socketRef.current = socket;
     setConnection('connecting');
 

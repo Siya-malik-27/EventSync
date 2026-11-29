@@ -1,0 +1,48 @@
+# Render Blueprint for the EventSync API.
+#
+# The free plan does not support pre-deploy commands, so migrations run as the
+# final build step. If a migration fails, the build fails and the currently
+# live instance keeps serving traffic. Use the direct (non-pooled) Neon
+# connection string for DATABASE_URL so `prisma migrate deploy` can run.
+services:
+  - type: web
+    name: eventsync-api
+    runtime: node
+    plan: free
+    # Optional: choose the region closest to your Neon database and users.
+    # region: singapore
+    # Keep one instance: Socket.IO uses the in-memory adapter and the hold and
+    # reconciliation workers run inside the API process.
+    numInstances: 1
+    buildCommand: npm ci --include=dev && npm run db:generate -w server && npm run build -w server && npm run db:deploy -w server
+    startCommand: npm run start -w server
+    healthCheckPath: /health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: RAZORPAY_MODE
+        value: test
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: QR_SIGNING_SECRET
+        sync: false
+      - key: MOCK_PAYMENT_SECRET
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
