@@ -43,7 +43,6 @@ ENV NODE_ENV=production
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=deps /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=build /app/server/dist ./server/dist
-COPY --from=deps /app/server/prisma ./server/prisma
 COPY --from=deps /app/server/package.json ./server/package.json
 USER node
 EXPOSE 4000

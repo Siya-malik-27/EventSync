@@ -48,16 +48,20 @@ function isPlaceholderSecret(value: string): boolean {
   return /replace|change[-_ ]?me|example/i.test(value);
 }
 
-if (
-  env.NODE_ENV === 'production' &&
-  [
+if (env.NODE_ENV === 'production') {
+  const productionSecrets = [
     env.JWT_ACCESS_SECRET,
     env.JWT_REFRESH_SECRET,
     env.QR_SIGNING_SECRET,
     env.MOCK_PAYMENT_SECRET,
-  ].some(isPlaceholderSecret)
-) {
-  throw new Error('Production secrets must not use example or placeholder values');
+    env.RAZORPAY_KEY_ID,
+    env.RAZORPAY_KEY_SECRET,
+    env.RAZORPAY_WEBHOOK_SECRET,
+  ].filter((value): value is string => Boolean(value));
+
+  if (productionSecrets.some(isPlaceholderSecret)) {
+    throw new Error('Production secrets must not use example or placeholder values');
+  }
 }
 
 if (env.NODE_ENV === 'production' && !env.COOKIE_SECURE) {
@@ -113,8 +117,24 @@ export const clientOrigins = env.CLIENT_ORIGIN.split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-if (env.NODE_ENV === 'production' && clientOrigins.includes('*')) {
-  throw new Error('CLIENT_ORIGIN must list explicit HTTPS origins in production');
+if (env.NODE_ENV === 'production') {
+  if (clientOrigins.length === 0) {
+    throw new Error('CLIENT_ORIGIN must list at least one explicit HTTPS origin in production');
+  }
+
+  for (const origin of clientOrigins) {
+    let parsedOrigin: URL;
+
+    try {
+      parsedOrigin = new URL(origin);
+    } catch {
+      throw new Error('CLIENT_ORIGIN must list valid HTTPS origins in production');
+    }
+
+    if (parsedOrigin.protocol !== 'https:' || parsedOrigin.origin !== origin) {
+      throw new Error('CLIENT_ORIGIN must list explicit HTTPS origins in production');
+    }
+  }
 }
 
 export const isProduction = env.NODE_ENV === 'production';

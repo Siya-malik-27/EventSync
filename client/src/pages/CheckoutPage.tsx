@@ -23,7 +23,7 @@ import type {
 import { Button } from '../components/ui/Button';
 import { buttonStyles } from '../components/ui/button-styles';
 import { BookingStatusBadge } from '../features/bookings/BookingStatusBadge';
-import { completeMockPayment, getBooking, verifyPayment } from '../features/bookings/booking-api';
+import { getBooking, verifyPayment } from '../features/bookings/booking-api';
 import { formatCountdown, secondsRemaining } from '../features/bookings/booking-format';
 import { formatEventDateLong, formatMoney } from '../features/events/event-format';
 import { loadRazorpayCheckout } from '../features/payments/razorpay';
@@ -263,12 +263,13 @@ export function CheckoutPage() {
   }
 
   async function handleMockPayment(outcome: 'success' | 'failure') {
-    if (!booking || isPaying) return;
+    if (!import.meta.env.DEV || !booking || isPaying) return;
 
     setIsPaying(true);
     setNotice(null);
 
     try {
+      const { completeMockPayment } = await import('../features/bookings/mock-payment-api');
       const mock = await completeMockPayment(booking.id, outcome);
 
       if (mock.result === 'failed') {

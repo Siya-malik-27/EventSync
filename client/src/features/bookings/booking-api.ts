@@ -3,7 +3,6 @@ import type {
   BookingDetailResponse,
   BookingListResponse,
   CreateBookingInput,
-  MockPaymentResult,
   PaymentVerifyInput,
   PaymentVerifyResponse,
 } from '@eventsync/shared';
@@ -19,13 +18,6 @@ export function getBooking(bookingId: string): Promise<BookingDetailResponse> {
 
 export function listMyBookings(): Promise<BookingListResponse> {
   return api.get<BookingListResponse>('/bookings/me');
-}
-
-export function completeMockPayment(
-  bookingId: string,
-  outcome: 'success' | 'failure',
-): Promise<MockPaymentResult> {
-  return api.post<MockPaymentResult>('/payments/mock/complete', { bookingId, outcome });
 }
 
 export function verifyPayment(input: PaymentVerifyInput): Promise<PaymentVerifyResponse> {

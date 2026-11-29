@@ -421,7 +421,7 @@ export type AvailabilityRefreshPayload = {
 };
 
 /* ------------------------------------------------------------------------- */
-/* M4 — bookings, payments, and QR tickets                                    */
+/* Bookings, payments, and QR tickets */
 /* ------------------------------------------------------------------------- */
 
 export const createBookingInputSchema = z.object({
@@ -581,7 +581,7 @@ export type TicketVerifyResponse = {
 };
 
 /* ------------------------------------------------------------------------- */
-/* M5 - dashboards, moderation, and payment-review operations                  */
+/* Dashboards, moderation, and payment-review operations */
 /* ------------------------------------------------------------------------- */
 
 const optionalQueryText = z.string().trim().max(100).optional();
