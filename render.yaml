@@ -14,6 +14,8 @@ services:
     # Keep one instance: Socket.IO uses the in-memory adapter and the hold and
     # reconciliation workers run inside the API process.
     numInstances: 1
+    # Verified against the committed lockfile. `--include=dev` keeps the Prisma
+    # CLI and TypeScript build tooling available while NODE_ENV=production.
     buildCommand: npm ci --include=dev && npm run db:generate -w server && npm run build -w server && npm run db:deploy -w server
     startCommand: npm run start -w server
     healthCheckPath: /health/ready

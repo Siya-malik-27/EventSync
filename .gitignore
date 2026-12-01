@@ -7,7 +7,6 @@ coverage/
 .env.*
 !**/.env.example
 !.env.example
-!**/.env.production.example
 !**/.env.test
 *.log
 *.tsbuildinfo

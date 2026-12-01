@@ -13,19 +13,21 @@ EventSync is a TypeScript modular monolith for event discovery, reserved-seat bo
 ```text
 Customer / Organizer / Admin browser
                 |
+                | HTTPS
                 v
-        React single-page app
+        React single-page app on Vercel
                 |
-                | REST /api/v1 + Socket.IO
+                | REST /api/v1 through the Vercel proxy
+                | Socket.IO over WSS directly to Render
                 v
-        Express API + Socket.IO
+        Express API + Socket.IO on Render
           |         |          |
           |         |          +--> Razorpay test API
           |         |          +--> Razorpay webhooks
           |         |
-          |         +--> Redis 7 (holds, rate limits, mock provider)
+          |         +--> Managed Redis (holds, rate limits)
           |
-          +--> PostgreSQL 16 (users, events, bookings, payments, tickets, audit)
+          +--> Neon PostgreSQL (users, events, bookings, payments, tickets, audit)
 ```
 
 The repository is an npm workspace with three packages:
@@ -49,31 +51,39 @@ Vite serves the client on port `5173` and proxies `/api`, `/health`, and `/socke
 ```text
 Internet
    |
+   | HTTPS
    v
-TLS reverse proxy / load balancer (not included)
-   |
-   v
-nginx web container :80
-   |-- static SPA files
-   |-- /api/      --> api:4000
-   |-- /socket.io/ --> api:4000 (WebSocket upgrade)
-   |-- /health    --> api:4000
-                         |
-                         +-- postgres:5432
-                         +-- redis:6379
+Vercel
+   |-- static SPA assets
+   |-- /api/*        --> Render web service /api/*
+   |-- SPA routes    --> index.html
+                              |
+                              +-- Neon PostgreSQL (durable store)
+                              +-- Managed Redis (holds, rate limits)
+                              +-- Razorpay test API and webhooks
+
+Browser <---- Socket.IO over WSS (direct) ----> Render web service
 ```
 
-The production Compose stack contains:
+The production environment is split across managed platforms:
 
-| Service | Role |
-| --- | --- |
-| `web` | nginx serving the built SPA and proxying API, health, and Socket.IO traffic |
-| `api` | Express and Socket.IO process, plus the hold-expiry and reconciliation workers |
-| `migrate` | One-shot `prisma migrate deploy` job that runs before the API starts |
-| `postgres` | PostgreSQL with a persistent named volume |
-| `redis` | Redis with persistence disabled |
+| Component | Platform | Role |
+| --- | --- | --- |
+| Web application | Vercel | Serves the built SPA, rewrites client-side routes, and proxies `/api/*` to Render |
+| API | Render | Runs the Express API, Socket.IO server, hold-expiry worker, and reconciliation worker |
+| Database | Neon PostgreSQL | Durable source of truth for users, events, bookings, payments, tickets, and audit logs |
+| Coordination | Managed Redis | Temporary seat holds, rate limits, and short-lived coordination state |
+| Payments | Razorpay test mode | Test orders, payment verification, webhooks, and refunds |
 
-Only the web container is published, through `${WEB_PORT:-8080}`. PostgreSQL, Redis, and the API remain on an internal Docker network. TLS is deliberately external to the Compose file; the deployment must place the web container behind an HTTPS reverse proxy or load balancer and forward WebSocket upgrades.
+Vercel builds the client with `npm run build -w client` and publishes `client/dist`. `vercel.json` proxies `/api/*` to `${RENDER_API_URL}/api/*` and rewrites all other routes to `index.html`. `VITE_API_BASE_URL` defaults to `/api/v1`; `VITE_SOCKET_URL` points the browser directly at the Render origin because the Vercel route proxy does not forward WebSocket upgrades.
+
+Render builds the API from the repository root with:
+
+```bash
+npm ci --include=dev && npm run db:generate -w server && npm run build -w server && npm run db:deploy -w server
+```
+
+It starts the compiled server with `npm run start -w server`, runs one instance on Node 24, and uses `/health/ready` as its health check. The single instance is required because Socket.IO uses the in-memory adapter and the hold-expiry and reconciliation workers run inside the API process.
 
 The API refuses to start in production unless the environment is safe: `COOKIE_SECURE=true`, explicit HTTPS origins, non-placeholder signing secrets, and Razorpay test credentials with a webhook secret. Mock payments and live Razorpay keys are rejected.
 
@@ -87,7 +97,8 @@ The API refuses to start in production unless the environment is safe: `COOKIE_S
 | Server-computed pricing | The client submits seat IDs and a hold ID, not a price. The server reads current seat prices and the event currency from PostgreSQL. | A price change requires re-reading inventory and is rejected if the booking no longer matches. |
 | HMAC-signed QR tokens | Tickets can be verified without storing a separate random token per scan, and payloads contain no personal data. | The signing secret must be protected and rotated with a planned reissue strategy. |
 | One confirmation service for browser and webhook | Both payment paths must produce the same allocation, ticket, and booking state. | The service must be idempotent and safe under concurrent calls. |
-| Razorpay test mode only | Prevents accidental real charges and makes the payment boundary explicit. | The project cannot process live payments without additional provider and compliance work. |
+| Razorpay test mode only | Prevents accidental real charges and makes the payment boundary explicit. | The product cannot process live payments without additional provider and compliance work. |
+| Managed platforms instead of self-hosted containers | Vercel handles static delivery and TLS, Render runs the API, and Neon and managed Redis provide state without operating hosts. | The deployment inherits free-tier limits, and Socket.IO needs a direct connection rather than the Vercel proxy. |
 | In-process background workers | Hold expiry and reconciliation are simple, low-volume jobs in a single-region deployment. | Horizontal scaling requires shared coordination and a Socket.IO adapter. |
 | Raw-body webhook route before JSON parsing | Razorpay signs the exact request bytes, so parsing before verification would invalidate the signature. | The webhook route needs its own body parser and must stay mounted before global JSON middleware. |
 
@@ -284,41 +295,77 @@ Socket.IO is intentionally not the source of truth. If a message is missed or an
 
 ### Transport and application hardening
 
+- Vercel and Render terminate TLS for the web application and API.
 - Helmet applies defensive headers to API responses.
-- nginx applies a restrictive CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy`.
 - CORS and Socket.IO origins are restricted to the configured client origins.
-- Request bodies are limited to 100 KB, and the web server limits request bodies to 1 MB.
+- Request bodies are limited to 100 KB.
 - Errors return a stable code and request ID without exposing internal details.
 - Production startup rejects placeholder secrets, live Razorpay keys, mock payments, insecure cookies, and unsafe origins.
 
 ## 10. Deployment and operations
 
+### Deployment flow
+
+Vercel and Render deploy independently from the `main` branch.
+
+1. Render installs dependencies, generates the Prisma client, compiles the API, and runs `prisma migrate deploy`.
+2. The build must succeed before Render deploys the new instance.
+3. Render routes traffic to the instance only after `/health/ready` reports PostgreSQL and Redis as available.
+4. Vercel builds the SPA with its configured `VITE_*` values and publishes the static output.
+5. Post-deployment checks cover the web application, readiness probe, and public event API.
+
+The Vercel proxy and the direct Socket.IO connection are configured separately. `RENDER_API_URL` is used by the `/api/*` rewrite; `VITE_SOCKET_URL` is compiled into the client for Socket.IO.
+
 ### Migrations
 
-The production `migrate` service runs `prisma migrate deploy` with the schema and migration files. The API waits for successful completion. Migration folders are immutable once applied; changing an applied migration would break Prisma's checksum history.
+Production migrations run as the final Render build step through `npm run db:deploy -w server`. The free plan does not support pre-deploy commands, so the migration and build share one step. If a migration fails, the build fails and the previous instance remains live.
+
+`DATABASE_URL` must use the direct Neon connection string, not a pooled connection, because Prisma migrations require a direct session. Migration folders are immutable once applied; editing an applied migration would break Prisma's checksum history. New migrations are created locally with `npm run db:migrate -w server`, committed with the schema change, and applied by the next Render build. `npm run db:reset` is never used against production.
+
+### Production seeding
+
+`server/prisma/seed-production.ts` creates the initial accounts, events, sections, and seats. It is a one-time operational step, not part of the build.
+
+- Accounts are matched by email and skipped when they already exist.
+- Events are matched by fixed ID and title and skipped when they already exist.
+- Existing users, events, sections, and seats are never updated or deleted.
+- A role mismatch on an existing account stops the script.
+- Passwords omitted from the environment are generated and written to a credentials file outside the repository.
+- The script requires `SEED_TARGET=production`, `SEED_CONFIRM=eventsync-production-seed`, and `PROD_DATABASE_URL`.
+
+`SEED_ENV_FILE` and `SEED_CREDENTIALS_FILE` must resolve outside the repository. The script refuses a local database unless `SEED_ALLOW_LOCAL=true` is set with a non-production `NODE_ENV`. Re-running the seed is safe but unnecessary once the production database is initialized.
+
+### Environment ownership
+
+| Configuration | Platform |
+| --- | --- |
+| `DATABASE_URL`, `REDIS_URL`, `CLIENT_ORIGIN`, signing secrets, Razorpay test credentials | Render environment variables |
+| `RENDER_API_URL` | Vercel server-side environment variable |
+| `VITE_API_BASE_URL`, `VITE_SOCKET_URL` | Vercel build-time environment variables |
+
+No production environment file or credential is tracked in Git. The repository contains only local and test templates.
 
 ### Health checks
 
 - `GET /health/live` reports process liveness.
 - `GET /health` and `GET /health/ready` check PostgreSQL and Redis and return `503` if either dependency is unavailable.
-- The API container and web container have Docker health checks.
+- Render uses `/health/ready` as the deployment health check.
 - Graceful shutdown stops workers, closes Socket.IO and HTTP connections, and disconnects Prisma and Redis.
 
 ### Data and state
 
-- PostgreSQL uses a named volume and is the durable store.
-- Redis has persistence disabled. Holds and rate limits are reconstructible or intentionally ephemeral.
-- The runtime API image excludes seed data, tests, and Prisma migration tooling.
-- The migration image includes the schema and migrations but not the seed script.
-- The production Compose file reads secrets from `docker/.env.production`, which is ignored by Git.
+- Neon PostgreSQL is the durable store.
+- Managed Redis holds temporary seat holds and rate limits. Redis loss makes availability checks fail closed but does not compromise durable bookings.
+- The Render API process includes the hold-expiry and reconciliation workers.
+- The Vercel deployment contains only static client assets and routing configuration.
 
 ### Backups and monitoring
 
-The repository does not include automated database backups, metrics, tracing, alerting, or log aggregation. A real deployment should add PostgreSQL backups and restore testing, centralised logs, uptime checks, error tracking, and resource monitoring.
+The repository does not configure automated database backups, restore testing, metrics, tracing, alerting, or log aggregation. Neon and Render platform defaults apply, but a production deployment should add provider backups with restore tests, centralised logs, uptime checks, error tracking, and resource monitoring.
 
 ## 11. Scaling limits
 
-The current topology is designed for a single API instance in one region.
+The deployed topology runs one Render API instance in one region.
 
 To run multiple API instances safely, the following would be required:
 
@@ -329,14 +376,15 @@ To run multiple API instances safely, the following would be required:
 - Connection-pool and PostgreSQL capacity planning for the expected confirmation throughput.
 - A queue or outbox pattern if payment, notification, or refund side effects grow beyond the current synchronous workflows.
 
-The current implementation also has no multi-region strategy, CDN, object storage, search service, or autoscaling configuration. Those are deployment concerns rather than properties of the application code.
+Vercel provides managed static delivery, but the repository does not configure a custom CDN, WAF, autoscaling policy, object storage, search service, or multi-region strategy. Those remain deployment concerns rather than properties of the application code.
 
 ## 12. Known boundaries
 
 - Payments are limited to Razorpay test mode and the local mock adapter.
 - No live settlement, live refunds, or production payment compliance work is included.
+- The Render free instance can spin down after inactivity, so the first request after an idle period may be slow.
+- No high-availability guarantee, automated backups, restore test, or alerting is configured in the repository.
 - No email verification, password reset, or notification delivery exists.
 - Event images are external URLs; there is no upload or media-processing pipeline.
 - The product is INR-first even though currency fields exist in the schema.
 - Automated tests do not drive the Razorpay-hosted browser checkout; that flow requires manual verification with test credentials.
-- The repository does not include a hosted environment or TLS termination.
